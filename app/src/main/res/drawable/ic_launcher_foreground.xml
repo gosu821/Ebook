@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing-style dot grid: 4x4 white dots, one red dot. Viewport 108dp, safe zone 66dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F2F2F2"
+        android:pathData="M32.5,36a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M44.5,36a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M56.5,36a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M68.5,36a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M32.5,48a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M44.5,48a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M56.5,48a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M68.5,48a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M32.5,60a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M44.5,60a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M68.5,60a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M32.5,72a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M44.5,72a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M56.5,72a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z
+            M68.5,72a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z" />
+    <path
+        android:fillColor="#D71921"
+        android:pathData="M56.5,60a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z" />
+</vector>
