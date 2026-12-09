@@ -1,0 +1,10 @@
+build/
+.gradle/
+local.properties
+*.jks
+*.keystore
+.idea/
+*.iml
+app/src/main/assets/content/
+__pycache__/
+.pytest_cache/
