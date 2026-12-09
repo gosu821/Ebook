@@ -12,6 +12,7 @@ interface ProgressStore {
     val log: Flow<ProgressLog>
     suspend fun update(transform: (Progress) -> Progress)
     suspend fun replaceLog(log: ProgressLog)
+    suspend fun mergeRemote(remote: ProgressLog)
 }
 
 private val Context.progressDataStore by preferencesDataStore(name = "progress")
@@ -34,5 +35,12 @@ class DataStoreProgressStore(private val context: Context) : ProgressStore {
 
     override suspend fun replaceLog(log: ProgressLog) {
         context.progressDataStore.edit { it[LOG_KEY] = log.toJson() }
+    }
+
+    override suspend fun mergeRemote(remote: ProgressLog) {
+        context.progressDataStore.edit { prefs ->
+            val current = prefs[LOG_KEY]?.let(ProgressLog::fromJson) ?: ProgressLog()
+            prefs[LOG_KEY] = current.merge(remote).toJson()
+        }
     }
 }

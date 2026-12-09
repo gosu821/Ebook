@@ -7,6 +7,10 @@ import kotlinx.serialization.json.jsonPrimitive
 
 data class ReleaseInfo(val tag: String, val apkUrl: String, val notes: String)
 
+fun interface ReleaseSource {
+    suspend fun latest(): ReleaseInfo?
+}
+
 const val RELEASES_LATEST_URL = "https://api.github.com/repos/gosu821/ebook/releases/latest"
 
 object ReleaseChecker {

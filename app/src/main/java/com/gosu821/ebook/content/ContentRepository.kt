@@ -10,6 +10,11 @@ sealed interface UpdateResult {
     data class Failed(val reason: String) : UpdateResult
 }
 
+interface ContentGateway {
+    fun load(): ContentSet
+    suspend fun update(): UpdateResult
+}
+
 /**
  * Serves the active content set: the downloaded copy in [localDir]/current when complete and valid,
  * otherwise the [bundled] copy from the APK. [update] downloads into a staging folder and swaps it in
@@ -19,14 +24,14 @@ class ContentRepository(
     private val bundled: ContentSource,
     private val localDir: File,
     private val remote: ContentSource,
-) {
+) : ContentGateway {
     private val current get() = File(localDir, "current")
     private val staging get() = File(localDir, "staging")
 
-    fun load(): ContentSet =
+    override fun load(): ContentSet =
         runCatching { readSet(DirContentSource(current)) }.getOrNull() ?: readSet(bundled)
 
-    suspend fun update(): UpdateResult = withContext(Dispatchers.IO) {
+    override suspend fun update(): UpdateResult = withContext(Dispatchers.IO) {
         val remoteManifestText = remote.read("manifest.json") ?: return@withContext UpdateResult.Failed("Không tải được nội dung (mất mạng?)")
         val remoteManifest = try {
             ContentParser.manifest(remoteManifestText)

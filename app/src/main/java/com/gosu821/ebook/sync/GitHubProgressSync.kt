@@ -23,19 +23,23 @@ sealed interface SyncResult {
     data class Failed(val message: String) : SyncResult
 }
 
+fun interface ProgressSyncer {
+    suspend fun sync(local: ProgressLog, token: String?): SyncResult
+}
+
 /** Two-way sync of [ProgressLog] with a JSON file in a private GitHub repo via the Contents API. */
 class GitHubProgressSync(
     private val client: OkHttpClient,
     private val apiBase: String = "https://api.github.com",
     private val repo: String = "gosu821/ebook-progress",
     private val path: String = "progress.json",
-) {
+) : ProgressSyncer {
     private val url get() = "${apiBase.trimEnd('/')}/repos/$repo/contents/$path"
 
     private class Remote(val log: ProgressLog, val sha: String?)
     private class HttpError(val code: Int) : Exception()
 
-    suspend fun sync(local: ProgressLog, token: String?): SyncResult = withContext(Dispatchers.IO) {
+    override suspend fun sync(local: ProgressLog, token: String?): SyncResult = withContext(Dispatchers.IO) {
         if (token.isNullOrBlank()) return@withContext SyncResult.NoToken
         try {
             repeat(2) { attempt ->

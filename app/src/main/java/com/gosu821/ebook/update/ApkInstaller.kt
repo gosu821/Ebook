@@ -10,9 +10,9 @@ import okhttp3.Request
 import java.io.File
 
 /** Downloads a release APK into the cache and opens the system installer. */
-class ApkInstaller(private val context: Context, private val client: OkHttpClient) {
+class ApkInstaller(private val context: Context, private val client: OkHttpClient) : ReleaseSource {
 
-    suspend fun fetchLatest(): ReleaseInfo? = withContext(Dispatchers.IO) {
+    override suspend fun latest(): ReleaseInfo? = withContext(Dispatchers.IO) {
         runCatching {
             client.newCall(Request.Builder().url(RELEASES_LATEST_URL).header("Accept", "application/vnd.github+json").build())
                 .execute().use { r -> if (r.isSuccessful) ReleaseChecker.parse(r.body!!.string()) else null }
