@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -26,7 +27,12 @@ import androidx.compose.ui.unit.dp
 import com.gosu821.ebook.content.BlockType
 import com.gosu821.ebook.content.Lesson
 import com.gosu821.ebook.content.LessonKind
+import com.gosu821.ebook.progress.Marks
 import com.gosu821.ebook.progress.Progress
+import com.gosu821.ebook.ui.components.MarkEditorDialog
+import com.gosu821.ebook.ui.components.MarkdownBlocks
+import com.gosu821.ebook.ui.components.MdBlock
+import com.gosu821.ebook.ui.components.markdownPlainText
 import com.gosu821.ebook.progress.ProgressRules
 import com.gosu821.ebook.ui.AppViewModel
 import com.gosu821.ebook.ui.UiState
@@ -214,18 +220,45 @@ fun LessonScreen(
     openMentor: (String) -> Unit, shareToApp: (Lesson) -> Unit,
 ) {
     val done = lesson.id in s.progress.doneLessons
+    var marking by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    fun marksAt(b: Int, p: Int) = Marks.decode(s.progress.marks[Progress.key(lesson.id, "$b.$p")].orEmpty())
+
+    editing?.let { (b, p) ->
+        val block = lesson.blocks.getOrNull(b)
+        val raw = block?.let { MarkdownBlocks.parse(it.markdown).getOrNull(p) }
+        val text = when (raw) {
+            is MdBlock.Paragraph -> raw.text
+            is MdBlock.Bullet -> raw.text
+            is MdBlock.Numbered -> raw.text
+            else -> null
+        }
+        val plain = block?.let { markdownPlainText(it.markdown, p) }
+        if (text == null || plain == null) editing = null
+        else MarkEditorDialog(
+            markdown = text, plain = plain, initial = marksAt(b, p),
+            onDone = { vm.setMarks(lesson.id, "$b.$p", it); editing = null },
+            onDismiss = { editing = null },
+        )
+    }
+
     LazyColumn(contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 32.dp)) {
         item {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Label(if (lesson.kind == LessonKind.NOTE) "Ghi chú Babypips" else "Lộ trình")
                 Text(lesson.title, style = MaterialTheme.typography.titleMedium.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize * 1.25))
+                NButton(if (marking) "✎ Đang đánh dấu – chạm đoạn văn" else "✎ Bút đánh dấu", accent = marking) { marking = !marking }
                 DotDivider()
             }
         }
-        items(lesson.blocks) { block ->
+        itemsIndexed(lesson.blocks) { b, block ->
             Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 blockLabel(block.type, lesson.kind)?.let { Label(it) }
-                MarkdownText(block.markdown)
+                MarkdownText(
+                    block.markdown,
+                    marks = { p -> marksAt(b, p) },
+                    onParagraphClick = if (marking) { p -> editing = b to p } else null,
+                )
             }
         }
         if (lesson.tasks.isNotEmpty()) item {

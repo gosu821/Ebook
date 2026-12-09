@@ -24,6 +24,7 @@ data class ProgressLog(val schema: Int = 1, val entries: Map<String, Entry> = em
             doneLessons = ids(LESSON),
             doneMilestones = ids(MILESTONE),
             pinnedLessonId = live[PIN]?.v,
+            marks = live.filterKeys { it.startsWith(MARK) }.mapKeys { it.key.removePrefix(MARK) }.mapValues { it.value.v },
         )
     }
 
@@ -51,6 +52,7 @@ data class ProgressLog(val schema: Int = 1, val entries: Map<String, Entry> = em
         private const val LESSON = "lesson:"
         private const val MILESTONE = "milestone:"
         private const val PIN = "pin"
+        private const val MARK = "mark:"
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
         /** Strict parse: throws on bad JSON, so sync never overwrites a remote file it could not read. */
@@ -66,6 +68,7 @@ data class ProgressLog(val schema: Int = 1, val entries: Map<String, Entry> = em
             p.doneLessons.forEach { put(LESSON + it, "1") }
             p.doneMilestones.forEach { put(MILESTONE + it, "1") }
             p.pinnedLessonId?.let { put(PIN, it) }
+            p.marks.forEach { (k, v) -> if (v.isNotEmpty()) put(MARK + k, v) }
         }
 
         /** Records the difference between [old] and [new] into [log] at time [now]. */

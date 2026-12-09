@@ -131,7 +131,7 @@ private fun Picker(label: String, options: List<Pair<String, String>>, onPick: (
 fun SettingsScreen(
     s: UiState, vm: AppViewModel, mentor: MentorViewModel,
     token: String?, saveToken: (String) -> Unit, versionName: String,
-    installUpdate: () -> Unit, exportProgress: () -> Unit,
+    installUpdate: () -> Unit, exportProgress: () -> Unit, setEink: (Boolean) -> Unit,
 ) {
     val ms by mentor.state.collectAsStateCompat()
     var tokenDraft by remember(token) { mutableStateOf(token.orEmpty()) }
@@ -139,6 +139,16 @@ fun SettingsScreen(
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
         ScreenHeader("SETTINGS", "Cài đặt")
+        Section("Chế độ đọc") {
+            Text(
+                "E-ink: nền giấy ngà, chữ đen, độ tương phản dịu như máy đọc sách. Đỡ mỏi mắt khi học buổi tối.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                NButton("Tối (Nothing)", accent = !N.eink) { setEink(false) }
+                NButton("E-ink", accent = N.eink) { setEink(true) }
+            }
+        }
         Section("Đồng bộ tiến độ (repo ebook-progress)") {
             Text(
                 "GitHub token fine-grained: chỉ repo ebook-progress, quyền Contents: Read and write. Token chỉ lưu trên máy (mã hóa).",

@@ -9,6 +9,8 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -54,6 +56,7 @@ class AppActions(
     val exportProgress: () -> Unit,
     val onboarded: Boolean,
     val setOnboarded: () -> Unit,
+    val setEink: (Boolean) -> Unit,
 )
 
 private data class Tab(val route: String, val label: String, val icon: DotIconKind)
@@ -82,8 +85,11 @@ fun AppNav(vm: AppViewModel, mentor: MentorViewModel, actions: AppActions) {
     Scaffold(
         containerColor = N.Black,
         topBar = {
-            if (route != "onboarding") Box(Modifier.padding(top = 8.dp, end = 8.dp).let { it }, contentAlignment = Alignment.CenterEnd) {
-                IconButton(onClick = { nav.navigate("settings") }, modifier = Modifier.align(Alignment.CenterEnd)) {
+            if (route != "onboarding") Box(
+                Modifier.fillMaxWidth().statusBarsPadding().padding(top = 4.dp, end = 8.dp),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                IconButton(onClick = { nav.navigate("settings") }) {
                     DotIcon(DotIconKind.SETTINGS)
                 }
             }
@@ -130,7 +136,7 @@ fun AppNav(vm: AppViewModel, mentor: MentorViewModel, actions: AppActions) {
             composable("settings") {
                 SettingsScreen(
                     s, vm, mentor, actions.token(), actions.saveToken, actions.versionName,
-                    actions.installUpdate, actions.exportProgress,
+                    actions.installUpdate, actions.exportProgress, actions.setEink,
                 )
             }
         }

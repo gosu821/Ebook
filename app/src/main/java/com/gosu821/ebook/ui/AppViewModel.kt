@@ -139,4 +139,11 @@ class AppViewModel(
     fun toggleMilestone(id: String) = change { p ->
         p.copy(doneMilestones = if (id in p.doneMilestones) p.doneMilestones - id else p.doneMilestones + id)
     }
+
+    /** Saves highlights for one paragraph; [address] is "<block>.<para>". */
+    fun setMarks(lessonId: String, address: String, marks: List<com.gosu821.ebook.progress.Mark>) = change { p ->
+        val k = key(lessonId, address)
+        val enc = com.gosu821.ebook.progress.Marks.encode(marks)
+        p.copy(marks = if (enc.isEmpty()) p.marks - k else p.marks + (k to enc))
+    }
 }

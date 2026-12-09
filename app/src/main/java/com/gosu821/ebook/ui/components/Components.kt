@@ -27,7 +27,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextDecoration
+import com.gosu821.ebook.progress.Mark
+import com.gosu821.ebook.progress.MarkStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -215,19 +220,29 @@ fun DotCheck(text: String, checked: Boolean, onToggle: () -> Unit) {
     }
 }
 
+/**
+ * Renders lesson Markdown. [marks] returns the reader's highlights for paragraph number `i`;
+ * when [onParagraphClick] is set, tapping a paragraph, bullet or numbered line calls it with that number.
+ */
 @Composable
-fun MarkdownText(markdown: String, modifier: Modifier = Modifier) {
+fun MarkdownText(
+    markdown: String,
+    modifier: Modifier = Modifier,
+    marks: (Int) -> List<Mark> = { emptyList() },
+    onParagraphClick: ((Int) -> Unit)? = null,
+) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MarkdownBlocks.parse(markdown).forEach { block ->
+        MarkdownBlocks.parse(markdown).forEachIndexed { i, block ->
+            val tap = if (onParagraphClick != null) Modifier.clickable { onParagraphClick(i) } else Modifier
             when (block) {
-                is MdBlock.Paragraph -> RichText(block.text)
+                is MdBlock.Paragraph -> RichText(block.text, marks(i), tap)
                 is MdBlock.Bullet -> Row(Modifier.padding(start = (block.level * 16).dp)) {
                     Text("•  ", style = MaterialTheme.typography.bodyMedium, color = N.Grey)
-                    RichText(block.text)
+                    RichText(block.text, marks(i), tap)
                 }
                 is MdBlock.Numbered -> Row {
                     Text("${block.number}.  ", style = MaterialTheme.typography.bodyMedium, color = N.Grey)
-                    RichText(block.text)
+                    RichText(block.text, marks(i), tap)
                 }
                 is MdBlock.Code -> Box(
                     Modifier.fillMaxWidth().border(BorderStroke(1.dp, N.Line), RoundedCornerShape(6.dp))
@@ -239,14 +254,39 @@ fun MarkdownText(markdown: String, modifier: Modifier = Modifier) {
     }
 }
 
-@Composable
-private fun RichText(text: String) {
-    val annotated = buildAnnotatedString {
-        MarkdownBlocks.spans(text).forEach { span ->
-            if (span.bold) withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(span.text) } else append(span.text)
-        }
+/** Text of a Markdown block line with `**` removed; mark offsets index this string. */
+fun markdownPlainText(markdown: String, index: Int): String? = when (val b = MarkdownBlocks.parse(markdown).getOrNull(index)) {
+    is MdBlock.Paragraph -> MarkdownBlocks.spans(b.text).joinToString("") { it.text }
+    is MdBlock.Bullet -> MarkdownBlocks.spans(b.text).joinToString("") { it.text }
+    is MdBlock.Numbered -> MarkdownBlocks.spans(b.text).joinToString("") { it.text }
+    else -> null
+}
+
+/** Builds styled text: Markdown bold plus the reader's highlights. */
+fun markedText(text: String, marks: List<Mark>): AnnotatedString = buildAnnotatedString {
+    var pos = 0
+    MarkdownBlocks.spans(text).forEach { span ->
+        if (span.bold) withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(span.text) } else append(span.text)
+        pos += span.text.length
     }
-    Text(annotated, style = MaterialTheme.typography.bodyMedium)
+    marks.forEach { m ->
+        val s = m.start.coerceIn(0, length)
+        val e = m.end.coerceIn(0, length)
+        if (e > s) addStyle(markStyle(m.style), s, e)
+    }
+}
+
+fun markStyle(style: MarkStyle): SpanStyle = when (style) {
+    MarkStyle.BOLD -> SpanStyle(fontWeight = FontWeight.Bold)
+    MarkStyle.ITALIC -> SpanStyle(fontStyle = FontStyle.Italic)
+    MarkStyle.UNDERLINE -> SpanStyle(textDecoration = TextDecoration.Underline)
+    MarkStyle.RED -> SpanStyle(color = N.Red, fontWeight = FontWeight.SemiBold)
+    MarkStyle.GREEN -> SpanStyle(color = N.Green, fontWeight = FontWeight.SemiBold)
+}
+
+@Composable
+private fun RichText(text: String, marks: List<Mark>, modifier: Modifier = Modifier) {
+    Text(markedText(text, marks), modifier, style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable

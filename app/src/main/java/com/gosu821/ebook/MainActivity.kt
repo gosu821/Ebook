@@ -25,6 +25,7 @@ import com.gosu821.ebook.sync.SyncSettings
 import com.gosu821.ebook.ui.AppViewModel
 import com.gosu821.ebook.ui.nav.AppActions
 import com.gosu821.ebook.ui.nav.AppNav
+import com.gosu821.ebook.ui.theme.N
 import com.gosu821.ebook.ui.theme.XauTheme
 import com.gosu821.ebook.update.ApkInstaller
 import kotlinx.coroutines.launch
@@ -90,7 +91,9 @@ class MainActivity : ComponentActivity() {
             },
             onboarded = prefs.getBoolean("onboarded", false),
             setOnboarded = { prefs.edit().putBoolean("onboarded", true).apply() },
+            setEink = { on -> N.eink = on; prefs.edit().putBoolean("eink", on).apply() },
         )
+        N.eink = prefs.getBoolean("eink", false)
         setContent { XauTheme { AppNav(appVm, mentorVm, actions) } }
     }
 

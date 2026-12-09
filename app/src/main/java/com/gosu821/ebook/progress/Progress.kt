@@ -12,6 +12,8 @@ data class Progress(
     val doneLessons: Set<String> = emptySet(),
     val doneMilestones: Set<String> = emptySet(),
     val pinnedLessonId: String? = null,
+    /** Reader highlights: "<lessonId>/<block>.<para>" → [Marks.encode] string. */
+    val marks: Map<String, String> = emptyMap(),
 ) {
     fun toJson(): String = json.encodeToString(serializer(), this)
 
