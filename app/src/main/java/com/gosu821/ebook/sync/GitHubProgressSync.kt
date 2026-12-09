@@ -71,8 +71,8 @@ class GitHubProgressSync(
                 !r.isSuccessful -> throw HttpError(r.code)
                 else -> {
                     val obj = Json.parseToJsonElement(r.body!!.string()).jsonObject
-                    val b64 = obj["content"]!!.jsonPrimitive.content.replace("\n", "")
-                    Remote(ProgressLog.fromJson(String(Base64.getDecoder().decode(b64))), obj["sha"]!!.jsonPrimitive.content)
+                    val b64 = obj["content"]!!.jsonPrimitive.content
+                    Remote(ProgressLog.fromJson(String(Base64.getMimeDecoder().decode(b64))), obj["sha"]!!.jsonPrimitive.content)
                 }
             }
         }
