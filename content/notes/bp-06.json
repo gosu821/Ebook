@@ -1,0 +1,27 @@
+{
+  "id": "bp-06",
+  "title": "Babypips 6 – Lời và lỗ đến từ đâu",
+  "kind": "note",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "- Long = mua, kỳ vọng giá lên. Short = bán, kỳ vọng giá xuống. Flat (hay square) = không có lệnh nào đang mở.\n- Sàn luôn báo 2 giá: Bid là giá bạn bán ra, Ask là giá bạn mua vào. Spread = Ask − Bid, là phí ẩn mỗi lần vào lệnh.\n- Lời khi mua rồi giá lên, hoặc bán rồi giá xuống. Lỗ khi ngược lại.\n- Thực tế: có người kiếm được tiền, nhưng phần lớn trader nhỏ lẻ bị lỗ. Đây là lý do lộ trình đặt nặng quản lý vốn."
+    },
+    {
+      "type": "example",
+      "markdown": "EUR/USD Bid 1.34568, Ask 1.34588. Spread là 0.0002, tức 2 pip. Mua rồi đóng ngay là mất 2 pip."
+    },
+    {
+      "type": "apply_gold",
+      "markdown": "Giống Bài 1.3 trong lộ trình: mua XAU/USD khớp ở Ask, bán khớp ở Bid, spread vàng bình thường vài chục cent."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn vừa đóng hết lệnh, tài khoản không còn lệnh nào mở. Trạng thái này gọi là gì?",
+      "answer": "Flat (hoặc square): không đứng ở phía mua hay phía bán."
+    }
+  ]
+}

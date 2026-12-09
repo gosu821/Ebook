@@ -1,0 +1,40 @@
+{
+  "id": "w2-l2.6",
+  "title": "2.6 – Tỷ lệ lời/lỗ (R:R) và tỷ lệ thắng",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "R là số tiền bạn chấp nhận mất. R:R = 1:2 nghĩa là liều mất 1 phần để lấy 2 phần."
+    },
+    {
+      "type": "why",
+      "markdown": "R:R quyết định bạn cần thắng bao nhiêu % để không lỗ. Với 1:2, chỉ cần thắng hơn 1/3 số lệnh (chưa tính phí và spread). Đây là lý do bạn không cần đoán đúng mọi lần."
+    },
+    {
+      "type": "formula",
+      "markdown": "Tỷ lệ thắng hòa vốn = 1 ÷ (1 + R:R)"
+    },
+    {
+      "type": "example",
+      "markdown": "SL 8 USD, TP 16 USD. 10 lệnh thắng 4 thua 6: +64 − 48 = +16 USD dù thua nhiều hơn thắng."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Xem lại các lệnh demo đã đặt, tính R:R từng lệnh"
+    },
+    {
+      "id": "t2",
+      "text": "Đặt quy tắc riêng: chỉ vào lệnh khi R:R từ 1:1,5 trở lên"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Với R:R 1:1, bạn cần thắng tối thiểu bao nhiêu % để hòa vốn (chưa tính phí)?",
+      "answer": "50%: 1 ÷ (1 + 1)."
+    }
+  ]
+}

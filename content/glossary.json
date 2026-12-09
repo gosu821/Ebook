@@ -1,0 +1,262 @@
+[
+  {
+    "term": "Demo / Paper Trading",
+    "meaning": "Tài khoản tập bằng tiền ảo, giá thật",
+    "source": "1.1"
+  },
+  {
+    "term": "XAU/USD",
+    "meaning": "Giá 1 ounce vàng tính bằng đô la Mỹ",
+    "source": "1.2"
+  },
+  {
+    "term": "Ounce (oz)",
+    "meaning": "Đơn vị vàng quốc tế, khoảng 31,1 gram",
+    "source": "1.2"
+  },
+  {
+    "term": "CFD",
+    "meaning": "Hợp đồng ăn chênh lệch giá; không sở hữu vàng thật",
+    "source": "1.2"
+  },
+  {
+    "term": "Bid",
+    "meaning": "Giá bạn bán ra (thấp hơn)",
+    "source": "1.3"
+  },
+  {
+    "term": "Ask",
+    "meaning": "Giá bạn mua vào (cao hơn)",
+    "source": "1.3"
+  },
+  {
+    "term": "Spread",
+    "meaning": "Ask − Bid; phí ẩn mỗi lần vào lệnh",
+    "source": "1.3"
+  },
+  {
+    "term": "Phiên (session)",
+    "meaning": "Khoảng giờ một khu vực giao dịch: Á, London, New York",
+    "source": "1.4"
+  },
+  {
+    "term": "Non-Farm Payrolls (NFP)",
+    "meaning": "Báo cáo việc làm Mỹ, thường thứ Sáu đầu tháng; vàng hay giật mạnh",
+    "source": "1.4, 6.1"
+  },
+  {
+    "term": "Buy / Long",
+    "meaning": "Cược giá lên",
+    "source": "2.1"
+  },
+  {
+    "term": "Sell / Short",
+    "meaning": "Cược giá xuống",
+    "source": "2.1"
+  },
+  {
+    "term": "Lệnh thị trường (Market)",
+    "meaning": "Khớp ngay ở giá hiện tại",
+    "source": "2.2"
+  },
+  {
+    "term": "Lệnh chờ (Limit, Stop)",
+    "meaning": "Chỉ khớp khi giá chạm mức bạn đặt",
+    "source": "2.2"
+  },
+  {
+    "term": "Stop Loss (SL)",
+    "meaning": "Mức tự đóng lệnh khi sai",
+    "source": "2.3"
+  },
+  {
+    "term": "Take Profit (TP)",
+    "meaning": "Mức tự đóng lệnh khi đạt mục tiêu",
+    "source": "2.3"
+  },
+  {
+    "term": "Lot",
+    "meaning": "Đơn vị khối lượng; với vàng thường 1 lot = 100 oz, 0,01 lot = 1 oz",
+    "source": "2.4"
+  },
+  {
+    "term": "Đòn bẩy (leverage)",
+    "meaning": "Mở lệnh lớn hơn số tiền có; chỉ giảm tiền giữ chỗ, không giảm rủi ro",
+    "source": "2.4"
+  },
+  {
+    "term": "Ký quỹ (margin)",
+    "meaning": "Tiền bị tạm giữ để mở lệnh",
+    "source": "2.4"
+  },
+  {
+    "term": "Cháy tài khoản (stop out)",
+    "meaning": "Sàn tự đóng lệnh vì không đủ ký quỹ",
+    "source": "2.4"
+  },
+  {
+    "term": "Quy tắc 1%",
+    "meaning": "Mỗi lệnh thua chỉ mất khoảng 1% tài khoản",
+    "source": "2.5"
+  },
+  {
+    "term": "R",
+    "meaning": "Số tiền bạn chấp nhận mất trong 1 lệnh",
+    "source": "2.6"
+  },
+  {
+    "term": "R:R",
+    "meaning": "Tỷ lệ mất : được, ví dụ 1:2",
+    "source": "2.6"
+  },
+  {
+    "term": "Tỷ lệ thắng (win rate)",
+    "meaning": "Phần trăm số lệnh thắng",
+    "source": "2.6"
+  },
+  {
+    "term": "Nến",
+    "meaning": "Tóm tắt giá mở, cao, thấp, đóng cửa trong một khoảng thời gian",
+    "source": "4.1"
+  },
+  {
+    "term": "Râu nến",
+    "meaning": "Phần giá đã chạm tới rồi bị đẩy lại",
+    "source": "4.1"
+  },
+  {
+    "term": "Khung thời gian (D1, H4, H1, M15)",
+    "meaning": "Mỗi nến dài 1 ngày, 4 giờ, 1 giờ, 15 phút",
+    "source": "4.2"
+  },
+  {
+    "term": "Xu hướng",
+    "meaning": "Hướng đi chung: đỉnh đáy cao dần (tăng) hoặc thấp dần (giảm)",
+    "source": "4.3"
+  },
+  {
+    "term": "Đi ngang (sideway)",
+    "meaning": "Không có xu hướng rõ",
+    "source": "4.3"
+  },
+  {
+    "term": "Hỗ trợ",
+    "meaning": "Vùng giá bên dưới hay bật lên",
+    "source": "5.1"
+  },
+  {
+    "term": "Kháng cự",
+    "meaning": "Vùng giá bên trên hay quay đầu",
+    "source": "5.1"
+  },
+  {
+    "term": "EMA",
+    "meaning": "Đường giá trung bình, nghiêng về nến mới",
+    "source": "5.2"
+  },
+  {
+    "term": "RSI",
+    "meaning": "Thước 0–100 đo giá vừa chạy mạnh tới đâu; trên 70 tăng nóng, dưới 30 giảm sâu",
+    "source": "5.3"
+  },
+  {
+    "term": "Lịch kinh tế",
+    "meaning": "Danh sách giờ ra các tin kinh tế",
+    "source": "6.1"
+  },
+  {
+    "term": "CPI",
+    "meaning": "Chỉ số lạm phát Mỹ",
+    "source": "6.1"
+  },
+  {
+    "term": "FOMC",
+    "meaning": "Cuộc họp quyết định lãi suất của Mỹ",
+    "source": "6.1"
+  },
+  {
+    "term": "Pullback (kéo về)",
+    "meaning": "Giá tạm lùi ngược xu hướng trước khi đi tiếp",
+    "source": "7.1"
+  },
+  {
+    "term": "Kỳ vọng (expectancy)",
+    "meaning": "Trung bình mỗi lệnh lời/lỗ bao nhiêu R",
+    "source": "7.2"
+  },
+  {
+    "term": "MT5 (MetaTrader 5)",
+    "meaning": "Phần mềm đặt lệnh phần lớn sàn vàng dùng",
+    "source": "9.1"
+  },
+  {
+    "term": "Margin Level",
+    "meaning": "(Vốn hiện có ÷ ký quỹ đang dùng) × 100%; càng thấp càng gần cháy",
+    "source": "9.1"
+  },
+  {
+    "term": "Forex",
+    "meaning": "Thị trường mua bán tiền tệ các nước",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Cặp tiền (currency pair)",
+    "meaning": "Hai đồng tiền giao dịch cùng lúc: mua đồng này, bán đồng kia (EUR/USD, XAU/USD)",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Đồng cơ sở (base)",
+    "meaning": "Đồng đứng trước trong cặp; mua cặp = mua đồng này. Với XAU/USD là vàng",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Đồng định giá (quote)",
+    "meaning": "Đồng đứng sau; giá cặp = cần bao nhiêu đồng này để mua 1 đồng cơ sở; lời lỗ tính bằng đồng này",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Cặp chính (majors)",
+    "meaning": "Các cặp có USD một bên, giao dịch nhiều nhất, spread hẹp",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Phân tích cơ bản",
+    "meaning": "Xem lãi suất, lạm phát, tăng trưởng để đoán đồng tiền (hay vàng) mạnh hay yếu",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Thanh khoản",
+    "meaning": "Mua bán số lượng lớn mà giá gần như không bị đẩy; cao thì spread hẹp",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Phi tập trung (OTC)",
+    "meaning": "Không có sàn trung tâm; các bên giao dịch trực tiếp qua mạng lưới",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Hợp đồng tương lai (futures)",
+    "meaning": "Hợp đồng chuẩn hóa mua/bán ở giá định trước vào ngày tương lai, trên sàn tập trung",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Quyền chọn (options)",
+    "meaning": "Quyền, không phải nghĩa vụ, mua/bán ở giá định trước",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Pip",
+    "meaning": "Bước giá nhỏ chuẩn của cặp tiền; với đa số cặp là 0.0001",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Flat / Square",
+    "meaning": "Không có lệnh nào đang mở",
+    "source": "Babypips Preschool"
+  },
+  {
+    "term": "Rollover / Swap",
+    "meaning": "Tiền lãi bị trừ hoặc được cộng khi giữ lệnh qua giờ chốt mỗi ngày (khoảng 5h sáng VN mùa đông)",
+    "source": "Babypips Preschool"
+  }
+]

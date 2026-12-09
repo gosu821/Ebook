@@ -1,0 +1,36 @@
+{
+  "id": "w4-l4.1",
+  "title": "4.1 – Nến",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Mỗi cây nến tóm tắt giá trong một khoảng thời gian bằng 4 con số: giá mở cửa, cao nhất, thấp nhất, đóng cửa. Thân nến là đoạn từ mở cửa đến đóng cửa; râu nến là phần giá đã chạm tới rồi bị đẩy lại. Nến xanh: đóng cửa cao hơn mở cửa. Nến đỏ: ngược lại."
+    },
+    {
+      "type": "why",
+      "markdown": "Nhìn nến biết bên mua hay bên bán đang thắng. Râu dưới dài nghĩa là giá bị kéo xuống nhưng bên mua đẩy lên lại."
+    },
+    {
+      "type": "example",
+      "markdown": "Nến 15 phút mở 4.500, xuống 4.493, lên 4.506, đóng 4.504. Đây là nến xanh, râu dưới 7 USD: bên bán thử đẩy xuống nhưng thất bại."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Chụp 5 cây nến 15 phút có râu dài, ghi bên nào thắng"
+    },
+    {
+      "id": "t2",
+      "text": "Hỏi mentor nếu cây nào bạn chưa chắc"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Nến có thân rất nhỏ và hai râu dài nói lên điều gì?",
+      "answer": "Bên mua và bên bán giằng co, chưa bên nào thắng. Thị trường đang lưỡng lự."
+    }
+  ]
+}

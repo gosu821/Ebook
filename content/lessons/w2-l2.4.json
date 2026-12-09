@@ -1,0 +1,36 @@
+{
+  "id": "w2-l2.4",
+  "title": "2.4 – Lot, đòn bẩy và ký quỹ",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "- **Lot:** đơn vị khối lượng. Ở đa số sàn, 1 lot vàng = 100 ounce, 0,01 lot = 1 ounce. Trên TradingView, khối lượng ghi thẳng bằng ounce.\n- **Đòn bẩy:** sàn cho bạn mở lệnh lớn hơn số tiền mình có. Đòn bẩy 1:100 nghĩa là 1 USD của bạn \"giữ chỗ\" cho lệnh 100 USD.\n- **Ký quỹ (margin):** số tiền bị tạm giữ để mở lệnh. Hết tiền ký quỹ thì sàn tự đóng lệnh của bạn (cháy tài khoản)."
+    },
+    {
+      "type": "why",
+      "markdown": "Đòn bẩy chỉ làm giảm tiền giữ chỗ, không làm giảm rủi ro. Lời lỗ thật sự do khối lượng và khoảng cách SL quyết định. Người mới hay hiểu nhầm đòn bẩy cao là \"được đánh to\", và đó là đường cháy nhanh nhất."
+    },
+    {
+      "type": "example",
+      "markdown": "Giá 4.500, mở 1 ounce là lệnh trị giá 4.500 USD. Với đòn bẩy 1:100, ký quỹ khoảng 45 USD. Nếu TradingView báo không đủ ký quỹ, chỉnh đòn bẩy trong bánh răng cài đặt tài khoản."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Mở 1 lệnh 1 ounce, tìm con số Margin trong bảng tài khoản"
+    },
+    {
+      "id": "t2",
+      "text": "Mở thêm 1 lệnh 3 ounce, xem ký quỹ và tốc độ lời/lỗ thay đổi thế nào"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Đổi đòn bẩy từ 1:50 lên 1:200, giữ nguyên 1 ounce và SL 8 USD. Số tiền mất khi chạm SL thay đổi thế nào?",
+      "answer": "Không đổi, vẫn 8 USD. Đòn bẩy chỉ đổi tiền ký quỹ bị giữ, không đổi lời lỗ trên mỗi USD giá chạy."
+    }
+  ]
+}

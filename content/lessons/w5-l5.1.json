@@ -1,0 +1,36 @@
+{
+  "id": "w5-l5.1",
+  "title": "5.1 – Vùng hỗ trợ và kháng cự",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Hỗ trợ là vùng giá bên dưới mà giá đã nhiều lần bật lên. Kháng cự là vùng bên trên mà giá đã nhiều lần quay đầu. Vẽ thành vùng rộng vài USD, không phải một đường mảnh."
+    },
+    {
+      "type": "why",
+      "markdown": "Nhiều người nhớ và đặt lệnh ở cùng các vùng này, nên giá hay phản ứng ở đó. Đây là nơi đặt điểm vào và SL có lý do."
+    },
+    {
+      "type": "example",
+      "markdown": "Giá đã 3 lần bật lên quanh 4.488–4.492. Đó là vùng hỗ trợ. Mua gần vùng này thì SL đặt dưới 4.488 vài USD."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Trên H1, vẽ 2 vùng hỗ trợ và 2 vùng kháng cự gần giá nhất (công cụ Rectangle)"
+    },
+    {
+      "id": "t2",
+      "text": "Đến 22h, ghi lại giá có phản ứng ở vùng nào không"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao nên vẽ hỗ trợ thành một vùng thay vì một đường chính xác?",
+      "answer": "Giá hiếm khi chạm đúng một con số. Nó thường xuyên qua hoặc dừng sớm vài USD. Vẽ vùng giúp bạn không vào quá sớm và đặt SL ngoài vùng, không bị quét vì vài USD lệch."
+    }
+  ]
+}

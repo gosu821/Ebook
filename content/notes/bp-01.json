@@ -1,0 +1,27 @@
+{
+  "id": "bp-01",
+  "title": "Babypips 1 – Forex là gì",
+  "kind": "note",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "- Forex (foreign exchange) là thị trường mua bán tiền tệ của các nước.\n- Tiền luôn giao dịch theo cặp: mua đồng này nghĩa là bán đồng kia cùng lúc. Ví dụ EUR/USD.\n- Thị trường mở 24 giờ, 5 ngày mỗi tuần. Sôi động hay yên ắng tùy phiên Sydney, Tokyo, London, New York đang mở hay đóng.\n- Ba thứ làm giá tiền tệ thay đổi:\n    - Lãi suất: cao thì hút nhà đầu tư, đồng tiền dễ mạnh lên.\n    - Lạm phát: cao thì tiền mất sức mua, ngân hàng trung ương có thể tăng lãi suất.\n    - Tăng trưởng kinh tế: mạnh thì hút vốn nước ngoài, đồng tiền dễ mạnh lên.\n- Nghiên cứu các yếu tố trên gọi là phân tích cơ bản. Đọc biểu đồ giá gọi là phân tích kỹ thuật (học ở tuần 4–6)."
+    },
+    {
+      "type": "example",
+      "markdown": "GBP/USD = 1.3400 nghĩa là 1 bảng Anh giá 1,34 USD."
+    },
+    {
+      "type": "apply_gold",
+      "markdown": "Lãi suất Mỹ tăng thì USD thường mạnh lên, còn vàng thường giảm, vì vàng không trả lãi. Đó là lý do tin lãi suất Mỹ (FOMC) hay làm vàng giật mạnh."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Lãi suất Mỹ tăng bất ngờ. USD và giá vàng thường phản ứng thế nào?",
+      "answer": "USD thường mạnh lên, vàng thường giảm. Chữ \"thường\" quan trọng: thị trường có lúc phản ứng khác, nên luôn cần SL."
+    }
+  ]
+}

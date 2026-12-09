@@ -1,0 +1,26 @@
+{
+  "id": "w3-practice",
+  "title": "Tuần 3 – Thực hành thao tác",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "text",
+      "markdown": "Tuần 3 chưa cần phân tích. Mục tiêu là thao tác cho thật trơn tru."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "10 lệnh demo, lệnh nào cũng có kế hoạch viết trước (mẫu ở bài \"Mẫu kế hoạch lệnh\")"
+    },
+    {
+      "id": "t2",
+      "text": "Mỗi lệnh rủi ro đúng khoảng 1%, R:R từ 1:1,5"
+    },
+    {
+      "id": "t3",
+      "text": "Gửi mentor 3 kế hoạch lệnh để chấm trước khi bấm"
+    }
+  ],
+  "quiz": []
+}

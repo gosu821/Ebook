@@ -1,0 +1,36 @@
+{
+  "id": "w8-l8.1",
+  "title": "8.1 – Tâm lý và quy tắc dừng",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "3 bẫy hay gặp nhất là vào lệnh để gỡ sau khi thua, dời SL khi sắp chạm, và đánh to khi vừa thắng liền mấy lệnh."
+    },
+    {
+      "type": "why",
+      "markdown": "Sau khi thua, não muốn lấy lại ngay. Sau khi thắng, não thấy mình giỏi hơn thực tế. Cả hai đều làm bạn phá quy tắc. Quy tắc viết sẵn từ trước để quyết định thay cảm xúc."
+    },
+    {
+      "type": "example",
+      "markdown": "Thua 2 lệnh liên tiếp lúc 21h00, mất 20 USD. Đúng quy tắc là tắt máy, ghi nhật ký. Vào thêm lệnh 3 ounce \"cho nhanh gỡ\" mà thua tiếp sẽ mất thêm khoảng 24 USD, bằng tổng lỗ cả tối trước đó."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Thêm cột \"Cảm xúc trước lệnh\" và \"Có phá quy tắc không\" vào nhật ký"
+    },
+    {
+      "id": "t2",
+      "text": "Cuối tuần, đếm số lệnh phá quy tắc và gửi mentor cùng nhật ký"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao thua 2 lệnh liên tiếp thì dừng cả tối, dù cơ hội lệnh thứ 3 trông rất đẹp?",
+      "answer": "Sau 2 lệnh thua, khả năng phán đoán bị cảm xúc kéo lệch, nên lệnh thứ 3 \"trông đẹp\" thường vì bạn muốn gỡ. Dừng lại giới hạn thiệt hại mỗi tối ở khoảng 2% tài khoản."
+    }
+  ]
+}

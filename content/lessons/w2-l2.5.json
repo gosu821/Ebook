@@ -1,0 +1,40 @@
+{
+  "id": "w2-l2.5",
+  "title": "2.5 – Quy tắc 1% và cách tính khối lượng",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Trước mỗi lệnh, quyết định trước số tiền tối đa chấp nhận mất (khoảng 1% tài khoản). Sau đó tính khối lượng. Kết quả lẻ thì làm tròn xuống."
+    },
+    {
+      "type": "formula",
+      "markdown": "Khối lượng (ounce) = Số tiền chấp nhận mất (USD) ÷ Khoảng cách từ giá vào đến SL (USD)"
+    },
+    {
+      "type": "why",
+      "markdown": "Người giỏi vẫn có thể thua 5–8 lệnh liền. Mỗi lệnh mất 1% thì thua 8 lệnh còn khoảng 92% tài khoản. Mỗi lệnh mất 10% thì thua 8 lệnh còn khoảng 43% và gần như hết đường gỡ."
+    },
+    {
+      "type": "example",
+      "markdown": "Tài khoản 1.000 USD, 1% = 10 USD. Vào 4.500, SL 4.492 (cách 8 USD). Khối lượng = 10 ÷ 8 = 1,25, làm tròn xuống 1 ounce."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Làm 5 bài tính khối lượng tự đặt, nhờ mentor chấm"
+    },
+    {
+      "id": "t2",
+      "text": "Từ hôm nay, lệnh demo nào cũng ghi \"rủi ro bao nhiêu USD\" trước khi bấm"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Tài khoản 1.000 USD, rủi ro 1%, SL cách 4 USD. Khối lượng bao nhiêu ounce?",
+      "answer": "10 ÷ 4 = 2,5, làm tròn xuống 2 ounce. Rủi ro thật là 8 USD, dưới mức 10 USD."
+    }
+  ]
+}

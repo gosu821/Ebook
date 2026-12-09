@@ -1,0 +1,40 @@
+{
+  "id": "w2-l2.2",
+  "title": "2.2 – Lệnh thị trường và lệnh chờ",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Lệnh thị trường (Market) khớp ngay ở giá hiện tại. Lệnh chờ chỉ khớp khi giá chạm mức bạn đặt."
+    },
+    {
+      "type": "table",
+      "markdown": "| Lệnh chờ | Đặt ở đâu | Dùng khi bạn nghĩ |\n| --- | --- | --- |\n| Buy Limit | Dưới giá hiện tại | Giá sẽ giảm về đó rồi bật lên |\n| Sell Limit | Trên giá hiện tại | Giá sẽ lên tới đó rồi quay đầu |\n| Buy Stop | Trên giá hiện tại | Giá vượt qua đó thì sẽ đi tiếp lên |\n| Sell Stop | Dưới giá hiện tại | Giá thủng qua đó thì sẽ đi tiếp xuống |"
+    },
+    {
+      "type": "why",
+      "markdown": "Lệnh chờ cho bạn vào lệnh theo kế hoạch, không phải ngồi canh và không vào vội theo cảm xúc. Với người chỉ có 3 tiếng buổi tối, đây là công cụ chính."
+    },
+    {
+      "type": "example",
+      "markdown": "Giá đang 4.500, bạn thấy 4.490 là vùng giá hay bật lên. Bạn đặt Buy Limit ở 4.491, rồi đi ghi nhật ký; nếu giá về thì lệnh tự khớp."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Trên TradingView, đặt thử 1 lệnh Limit và 1 lệnh Stop, quan sát cái nào khớp"
+    },
+    {
+      "id": "t2",
+      "text": "Hủy 1 lệnh chờ chưa khớp để biết cách hủy"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Giá đang 4.500. Bạn muốn mua nếu giá vượt lên 4.512. Bạn dùng lệnh gì?",
+      "answer": "Buy Stop ở 4.512: mua, và mức đặt nằm trên giá hiện tại."
+    }
+  ]
+}

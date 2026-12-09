@@ -1,0 +1,36 @@
+{
+  "id": "w4-l4.2",
+  "title": "4.2 – Khung thời gian",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Cùng một giá vàng có thể xem bằng nến 1 ngày (D1), 4 giờ (H4), 1 giờ (H1), 15 phút (M15). Khung lớn cho thấy hướng đi chung, khung nhỏ cho thấy chi tiết để vào lệnh."
+    },
+    {
+      "type": "why",
+      "markdown": "Trên M15 giá có thể đang giảm trong khi H1 đang tăng. Người mới hay vào ngược hướng lớn vì chỉ nhìn khung nhỏ."
+    },
+    {
+      "type": "example",
+      "markdown": "Cách của lộ trình: H1 để xem hướng, M15 để chọn điểm vào. Chỉ vào lệnh cùng hướng H1."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Mở 2 bảng XAUUSD cạnh nhau: H1 và M15"
+    },
+    {
+      "id": "t2",
+      "text": "Mỗi 30 phút ghi \"H1 đang lên / xuống / ngang\" và \"M15 đang lên / xuống / ngang\""
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "H1 đang tăng rõ, M15 vừa có 3 nến đỏ. Theo cách của lộ trình, bạn tìm cơ hội mua hay bán?",
+      "answer": "Tìm cơ hội mua. Ba nến đỏ trên M15 có thể là nhịp giảm ngắn trong xu hướng tăng; đó là lúc chờ giá về vùng đẹp để mua, không phải để bán ngược."
+    }
+  ]
+}

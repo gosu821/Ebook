@@ -1,0 +1,44 @@
+{
+  "id": "w9-l9.1",
+  "title": "9.1 – Làm quen MT5 demo",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "MT5 là phần mềm đặt lệnh cài trên máy tính hoặc điện thoại. Cùng một chiến lược, nhưng giờ bạn đặt khối lượng bằng lot (0,01 lot = 1 ounce) và thấy spread, ký quỹ, mức ký quỹ (margin level) giống hệt khi có tiền thật."
+    },
+    {
+      "type": "why",
+      "markdown": "Nhiều người làm tốt trên demo rồi bấm nhầm khi lên tiền thật chỉ vì giao diện lạ. Tuần 9 là để bàn tay quen trước khi có tiền thật."
+    },
+    {
+      "type": "example",
+      "markdown": "Trong cửa sổ lệnh MT5, mã có thể tên XAUUSD hoặc GOLD tùy sàn. Nhập Volume 0.01, Stop Loss và Take Profit theo giá, rồi bấm Buy hoặc Sell. Tab History lưu lại toàn bộ lệnh."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Tải MT5 từ trang metatrader5.com, mở tài khoản demo (File → Open an Account). Không nạp tiền, bỏ qua mọi lời mời nạp"
+    },
+    {
+      "id": "t2",
+      "text": "Đặt số dư demo 1.000 USD nếu được chọn"
+    },
+    {
+      "id": "t3",
+      "text": "Đặt lại 5 lệnh theo đúng checklist, so spread và cách tính lời lỗ với TradingView"
+    },
+    {
+      "id": "t4",
+      "text": "Tìm mức ký quỹ (Margin Level %) trong tab Trade, ghi lại sau mỗi lệnh"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Trên MT5, bạn muốn rủi ro 10 USD với SL cách 5 USD. Ô Volume nhập bao nhiêu?",
+      "answer": "10 ÷ 5 = 2 ounce = 0,02 lot."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "w10-l10.1",
+  "title": "10.1 – Kiểm tra mốc",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "text",
+      "markdown": "Cộng dồn từ tuần 7 đến hết tuần 10. Đạt đủ mới tính đến tiền thật. Chưa đạt thì kéo dài demo, không có gì phải vội."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Ít nhất 30 lệnh demo theo checklist, có nhật ký đầy đủ"
+    },
+    {
+      "id": "t2",
+      "text": "Ít nhất 90% số lệnh không phá quy tắc"
+    },
+    {
+      "id": "t3",
+      "text": "Tài khoản demo không âm quá 10% so với lúc bắt đầu tuần 7"
+    },
+    {
+      "id": "t4",
+      "text": "Kỳ vọng mỗi lệnh (bài 7.2) từ 0R trở lên ở 20 lệnh gần nhất"
+    },
+    {
+      "id": "t5",
+      "text": "Trả lời đúng ít nhất 80% số câu quiz mà không mở đáp án"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn có 35 lệnh, lãi 8%, nhưng 9 lệnh phá quy tắc. Đã đạt mốc chưa?",
+      "answer": "Chưa. 9/35 là khoảng 26% số lệnh phá quy tắc, vượt mức 10%. Lãi lúc này có thể là may mắn; thói quen phá quy tắc mới là thứ sẽ mang theo khi lên tiền thật."
+    }
+  ]
+}

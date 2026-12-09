@@ -1,0 +1,40 @@
+{
+  "id": "w1-l1.2",
+  "title": "1.2 – Vàng và XAU/USD là gì",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "XAU là ký hiệu quốc tế của vàng. XAU/USD = giá 1 ounce vàng (khoảng 31,1 gram) tính bằng đô la Mỹ. Nếu XAU/USD là 4.500 thì 1 ounce vàng giá 4.500 USD."
+    },
+    {
+      "type": "why",
+      "markdown": "Vàng thế giới được định giá bằng USD, nên giá vàng hay đi ngược đồng USD. USD mạnh lên thì vàng thường giảm, và ngược lại."
+    },
+    {
+      "type": "example",
+      "markdown": "Bạn mua 1 ounce ở 4.500, giá lên 4.510 thì lời 10 USD. Nếu giá xuống 4.495 thì lỗ 5 USD. Trên sàn CFD, bạn không cầm vàng thật, chỉ ăn chênh lệch giá."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Mở XAUUSD, quan sát giá nhảy trong 30 phút từ 20h30"
+    },
+    {
+      "id": "t2",
+      "text": "Ghi lại giá cao nhất và thấp nhất trong 30 phút đó, tính chênh lệch bằng USD"
+    },
+    {
+      "id": "t3",
+      "text": "Đọc tiếp Preschool trên Babypips"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn mua 1 ounce ở 4.520, giá rơi về 4.508. Bạn lời hay lỗ, bao nhiêu USD?",
+      "answer": "Lỗ 12 USD: 4.508 − 4.520 = −12, nhân 1 ounce."
+    }
+  ]
+}

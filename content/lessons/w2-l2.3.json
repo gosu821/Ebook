@@ -1,0 +1,36 @@
+{
+  "id": "w2-l2.3",
+  "title": "2.3 – Cắt lỗ và chốt lời",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Cắt lỗ (Stop Loss, SL) là mức giá tự đóng lệnh khi bạn sai. Chốt lời (Take Profit, TP) là mức giá tự đóng lệnh khi đạt mục tiêu."
+    },
+    {
+      "type": "why",
+      "markdown": "Khi lệnh đang lỗ, não người luôn muốn \"chờ thêm chút nữa\". SL quyết định thay bạn từ lúc còn tỉnh táo. Quy tắc của lộ trình: **không có SL thì không vào lệnh, và không nới SL ra xa khi đang lỗ.**"
+    },
+    {
+      "type": "example",
+      "markdown": "Mua ở 4.500, SL 4.492, TP 4.516. Sai thì mất 8 USD, đúng thì được 16 USD."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Đặt 3 lệnh demo, lệnh nào cũng có SL và TP ngay khi vào"
+    },
+    {
+      "id": "t2",
+      "text": "Ghi vào nhật ký: lệnh nào chạm SL, lệnh nào chạm TP"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn bán ở 4.500. SL nên nằm trên hay dưới 4.500?",
+      "answer": "Trên. Lệnh bán thua khi giá lên, nên mức thoát khi sai phải nằm phía trên giá vào."
+    }
+  ]
+}

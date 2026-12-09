@@ -1,0 +1,21 @@
+{
+  "id": "w0-guide",
+  "title": "Cách dùng lộ trình",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "text",
+      "markdown": "Trong 10 tuần, bạn học giao dịch vàng (XAU/USD) từ con số 0, chỉ trên tài khoản demo. Mỗi tối 3 tiếng, có mentor kèm. Chưa dùng tiền thật cho đến khi qua các mốc ở tuần 9–10."
+    },
+    {
+      "type": "table",
+      "markdown": "| Mục | Thiết lập |\n| --- | --- |\n| Thị trường | Vàng XAU/USD |\n| Nơi tập | TradingView Paper Trading (tuần 1–8), MT5 demo (tuần 9–10) |\n| Thời gian | 19h30–22h30 mỗi tối |\n| Vốn thật dự kiến | Khoảng 2 triệu đồng, chỉ dùng sau tuần 10 |\n| Điểm dừng cứng | Tài khoản thật còn 1 triệu thì dừng, quay lại demo |\n| Mục tiêu demo | 30–50 lệnh có ghi chép, đúng quy tắc, không lỗ quá 10% |\n| Mục tiêu tiền thật đầu tiên | Lãi khoảng 10% (khoảng 200 nghìn) sau 3 tháng, không phá quy tắc |"
+    },
+    {
+      "type": "text",
+      "markdown": "**Một buổi tối chuẩn**\n\n1. 19h30–20h15: học 1 bài và bài Babypips đi kèm.\n2. 20h15–22h00: mở biểu đồ vàng, quan sát giờ Mỹ, làm bài tập hoặc đặt lệnh demo.\n3. 22h00–22h30: ghi nhật ký theo mẫu.\n4. Hỏi mentor: gửi \"Ngày X\" kèm nhật ký hoặc kế hoạch lệnh để được chấm.\n\n**Mỗi bài có 5 phần:** giải thích đơn giản · tại sao lại vậy · ví dụ với vàng · việc làm tối nay · 1 câu quiz. Tự trả lời quiz trước rồi mới xem đáp án.\n\n**Về \"dự đoán cách đặt lệnh\":** bạn tự viết kế hoạch lệnh trước khi bấm (vào ở đâu, cắt lỗ ở đâu, chốt lời ở đâu, khối lượng, vì sao). Mentor chấm kế hoạch, không đưa tín hiệu mua bán. Mentor không phải nhà tư vấn tài chính có giấy phép.\n\n**Lưu ý pháp lý:** giao dịch vàng CFD qua sàn nước ngoài chưa được cấp phép ở Việt Nam, và chuyển tiền ra nước ngoài cho việc này không được phép. Vì vậy 10 tuần này chỉ dùng demo; kênh tiền thật sẽ quyết ở tuần 9–10."
+    }
+  ],
+  "tasks": [],
+  "quiz": []
+}

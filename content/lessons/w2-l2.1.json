@@ -1,0 +1,36 @@
+{
+  "id": "w2-l2.1",
+  "title": "2.1 – Mua và bán",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Mua (Buy, Long) là cược giá lên. Bán (Sell, Short) là cược giá xuống. Với CFD, bạn bán được cả khi chưa có gì trong tay."
+    },
+    {
+      "type": "why",
+      "markdown": "Bạn không mua vàng thật mà ký một hợp đồng ăn chênh lệch giá với sàn. Vì thế giá lên hay xuống đều có cơ hội, và đều có rủi ro."
+    },
+    {
+      "type": "example",
+      "markdown": "Bán 1 ounce ở 4.500, giá xuống 4.490 thì lời 10 USD; giá lên 4.506 thì lỗ 6 USD."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Đặt 1 lệnh mua và 1 lệnh bán 1 ounce, mỗi lệnh giữ 10–15 phút"
+    },
+    {
+      "id": "t2",
+      "text": "Tự tính lời/lỗ trước khi nhìn con số TradingView báo, so sánh"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn bán 1 ounce ở 4.480, đóng lệnh ở 4.492. Lời hay lỗ, bao nhiêu?",
+      "answer": "Lỗ 12 USD. Lệnh bán lời khi giá xuống; ở đây giá lên 12 USD."
+    }
+  ]
+}

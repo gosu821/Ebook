@@ -1,0 +1,27 @@
+{
+  "id": "w10-l10.2",
+  "title": "10.2 – Chọn hướng cho vốn 2 triệu",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "text",
+      "markdown": "**Vấn đề:** lệnh vàng nhỏ nhất là 1 ounce. Với SL 8 USD, một lệnh thua mất khoảng 8 USD, tức khoảng 210 nghìn đồng (tỷ giá khoảng 26.000), gần 10% của 2 triệu. Chỉ khoảng 5 lệnh thua là chạm điểm dừng cứng 1 triệu."
+    },
+    {
+      "type": "table",
+      "markdown": "| Hướng | Cách làm | Được | Mất |\n| --- | --- | --- | --- |\n| A. Thêm vốn | Tích lũy đến khoảng 1.000 USD rồi mới trade vàng thật | Giữ đúng quy tắc 1% đã luyện | Cần thời gian và tiền; kênh sàn nước ngoài vẫn chưa được cấp phép ở Việt Nam |\n| B. Giữ 2 triệu, trade vàng | Rủi ro khoảng 10% mỗi lệnh | Bắt đầu ngay | Phá quy tắc quản lý vốn ngay từ đầu, dễ chạm điểm dừng |\n| C. Đổi thị trường | Dùng 2 triệu cho kênh hợp pháp cho phép lệnh nhỏ (ví dụ cổ phiếu lô lẻ qua công ty chứng khoán được cấp phép) | Rủi ro mỗi lệnh đúng 1–2%, có bảo vệ pháp lý | Phải học thêm cách thị trường đó vận hành |"
+    },
+    {
+      "type": "text",
+      "markdown": "Kỹ năng đọc biểu đồ, quản lý vốn, nhật ký dùng được cho cả 3 hướng. Mentor sẽ cùng bạn xem lại nhật ký và các lựa chọn ở tuần 10. Quyết định cuối cùng là của bạn; mentor không phải nhà tư vấn tài chính có giấy phép."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao hướng B mâu thuẫn với điều bạn đã luyện suốt 10 tuần?",
+      "answer": "Cả lộ trình luyện quy tắc mỗi lệnh mất khoảng 1%. Hướng B buộc mỗi lệnh mất khoảng 10%, nên vài lệnh thua bình thường cũng đủ chạm điểm dừng cứng, dù chiến lược tốt."
+    }
+  ]
+}

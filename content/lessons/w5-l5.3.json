@@ -1,0 +1,36 @@
+{
+  "id": "w5-l5.3",
+  "title": "5.3 – RSI",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "RSI 14 là thước đo từ 0 đến 100, cho biết giá vừa tăng hay giảm mạnh tới mức nào. Trên 70 là tăng nóng, dưới 30 là giảm sâu."
+    },
+    {
+      "type": "why",
+      "markdown": "RSI giúp tránh mua đuổi khi giá đã chạy quá xa. Trong xu hướng mạnh, RSI có thể nằm trên 70 rất lâu, nên không bán chỉ vì RSI cao."
+    },
+    {
+      "type": "example",
+      "markdown": "H1 tăng, giá vừa về vùng hỗ trợ và RSI hạ từ 68 xuống 45. Đó là nhịp nghỉ hợp lý để tìm điểm mua, tốt hơn là mua lúc RSI 78."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Thêm RSI 14 vào H1"
+    },
+    {
+      "id": "t2",
+      "text": "Tìm 3 lần RSI trên 70 trong tuần qua, ghi giá sau đó đi tiếp hay quay đầu"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Xu hướng H1 tăng mạnh, RSI là 76. Bạn có nên bán vì \"RSI quá mua\" không?",
+      "answer": "Không. Trong xu hướng tăng mạnh, RSI cao là bình thường. RSI cao chỉ nhắc bạn đừng mua đuổi; hãy chờ giá chỉnh về."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "w7-l7.1",
+  "title": "7.1 – Chiến lược \"Kéo về vùng, thuận xu hướng H1\"",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "text",
+      "markdown": "Từ tuần 7, bạn chỉ dùng một chiến lược và ghi nhật ký mọi lệnh. Mục tiêu đến hết tuần 10 là ít nhất 30 lệnh demo đúng quy tắc (mỗi tối tối đa 2 lệnh). Chiến lược này là điểm xuất phát để học, không phải công thức chắc thắng."
+    },
+    {
+      "type": "explain",
+      "markdown": "Chờ giá đi theo một hướng rõ, rồi mua (hoặc bán) khi giá tạm lùi về một vùng quen thuộc và có dấu hiệu quay lại hướng cũ."
+    },
+    {
+      "type": "why",
+      "markdown": "Chiến lược này ghép đúng những gì bạn đã học ở tuần 4–6. Điểm vào có lý do, SL đặt ngoài vùng có lý do, và bạn đi cùng hướng với số đông."
+    },
+    {
+      "type": "text",
+      "markdown": "**Quy tắc quản lý:** tối đa 2 lệnh mỗi tối. Thua 2 lệnh liên tiếp thì dừng tối đó. Không dời SL ra xa. Không vào lại ngay sau khi thua để \"gỡ\"."
+    },
+    {
+      "type": "example",
+      "markdown": "H1 tăng, EMA 50 dốc lên. Giá lùi về vùng hỗ trợ 4.488–4.492. Lúc 21h15, nến M15 đóng xanh ở 4.494 với râu dưới chạm 4.489. Vào mua 4.494, SL 4.486 (cách 8 USD), TP 4.510 ở kháng cự gần nhất (16 USD, R:R 1:2). Tài khoản 1.000 USD, rủi ro 10 USD, khối lượng 1 ounce."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Checklist: giờ trong khoảng 20h00–22h15 và không nằm trong khung tránh tin"
+    },
+    {
+      "id": "t2",
+      "text": "Checklist: H1 có xu hướng rõ (đỉnh đáy theo một hướng, giá cùng phía EMA 50 đang dốc)"
+    },
+    {
+      "id": "t3",
+      "text": "Checklist: giá đã lùi về vùng hỗ trợ (xu hướng tăng) hoặc kháng cự (xu hướng giảm) vẽ từ trước"
+    },
+    {
+      "id": "t4",
+      "text": "Checklist: trên M15 có nến xác nhận đóng cửa theo hướng xu hướng"
+    },
+    {
+      "id": "t5",
+      "text": "Checklist: SL ngoài vùng thêm 1–2 USD; TP ở vùng đối diện và R:R từ 1:1,5"
+    },
+    {
+      "id": "t6",
+      "text": "Checklist: khối lượng tính theo quy tắc 1%"
+    },
+    {
+      "id": "t7",
+      "text": "Chép checklist ra giấy, để cạnh màn hình"
+    },
+    {
+      "id": "t8",
+      "text": "Lục biểu đồ H1 của 2 tuần trước, tìm 5 lần thỏa đủ checklist, ghi kết quả nếu đã vào lệnh"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Mọi điều kiện đều đủ, nhưng vùng kháng cự gần nhất chỉ cách giá vào 9 USD, còn SL cách 8 USD. Bạn có vào lệnh không?",
+      "answer": "Không. R:R chỉ khoảng 1:1,1, dưới mức 1:1,5 của checklist. Bỏ qua lệnh này là làm đúng quy tắc, không phải bỏ lỡ cơ hội."
+    }
+  ]
+}

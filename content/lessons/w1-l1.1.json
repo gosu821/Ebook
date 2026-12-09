@@ -1,0 +1,48 @@
+{
+  "id": "w1-l1.1",
+  "title": "1.1 – Mở tài khoản demo",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "TradingView là trang xem biểu đồ giá. Paper Trading là \"sàn giả\" bên trong nó: tiền ảo, giá thật."
+    },
+    {
+      "type": "why",
+      "markdown": "Người mới sai nhiều nhất ở thao tác (bấm nhầm mua/bán, quên cắt lỗ). Demo cho bạn sai miễn phí."
+    },
+    {
+      "type": "example",
+      "markdown": "Mở mã OANDA:XAUUSD. Đặt số dư demo là 1.000 USD. Lý do: lệnh nhỏ nhất với vàng là 1 ounce (bằng 0,01 lot trên MT5), giá đi 1 USD thì bạn lời/lỗ 1 USD. Một điểm cắt lỗ hợp lý cho vàng thường cách 5–15 USD, tức mất 5–15 USD mỗi lệnh thua. Muốn mỗi lệnh chỉ mất 1–1,5% tài khoản thì cần khoảng 1.000 USD. Tập thói quen đúng trên demo trước; khoảng cách với 2 triệu thật sẽ quyết ở tuần 9–10."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Đăng ký TradingView gói Basic miễn phí"
+    },
+    {
+      "id": "t2",
+      "text": "Mở biểu đồ OANDA:XAUUSD"
+    },
+    {
+      "id": "t3",
+      "text": "Trading Panel dưới biểu đồ → chọn Paper Trading → Connect"
+    },
+    {
+      "id": "t4",
+      "text": "Bấm bánh răng cạnh tên tài khoản → Reset, đặt số dư 1.000 USD"
+    },
+    {
+      "id": "t5",
+      "text": "Đăng ký tài khoản Babypips, đọc 3 bài đầu Preschool"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao tài khoản demo nên đặt số dư gần với số tiền bạn sẽ thật sự dùng, thay vì để 100.000 USD mặc định?",
+      "answer": "Với 100.000 USD, lỗ 300 USD chỉ là 0,3% nên bạn không thấy đau, dễ tập thói quen đánh to. Số dư gần thật thì mỗi lệnh thua có cảm giác gần thật, và các con số % bạn học được dùng lại được khi lên tiền thật."
+    }
+  ]
+}

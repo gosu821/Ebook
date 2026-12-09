@@ -1,0 +1,31 @@
+{
+  "id": "bp-05",
+  "title": "Babypips 5 – Các cách giao dịch tiền tệ",
+  "kind": "note",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Cùng là \"giao dịch tiền tệ\" nhưng có nhiều loại sản phẩm khác nhau. Mỗi loại có cách tính lời lỗ, chi phí và mức bảo vệ khác nhau."
+    },
+    {
+      "type": "table",
+      "markdown": "| Hình thức | Nói đơn giản | Lưu ý |\n| --- | --- | --- |\n| Retail forex (qua broker) | Broker giao dịch thay bạn, cộng phí vào giá và đứng làm đối tác của bạn | Có đòn bẩy và phí qua đêm (swap); bạn không nhận tiền thật |\n| Spot FX | Hợp đồng đổi tiền thật theo giá hiện tại, thanh toán sau 2 ngày (T+2) | Chủ yếu cho ngân hàng, quỹ, tập đoàn lớn |\n| Hợp đồng tương lai (futures) | Mua/bán ở giá định trước vào một ngày trong tương lai, trên sàn tập trung (như CME) | Minh bạch, được quản lý chặt |\n| Quyền chọn (options) | Mua quyền, không phải nghĩa vụ, để mua/bán ở giá định trước | Thanh khoản thấp hơn futures và spot |\n| ETF tiền tệ | Quỹ nắm giữ tiền tệ, mua bán như cổ phiếu | Không mở 24 giờ, có phí giao dịch |\n| CFD | Hợp đồng ăn chênh lệch giá giữa lúc mở và lúc đóng lệnh | Làm được cả mua lẫn bán; bị cấm ở Mỹ |\n| Spread betting | Cược giá lên hay xuống, tính tiền theo từng điểm giá | Chủ yếu ở Anh; bị cấm ở Mỹ |"
+    },
+    {
+      "type": "example",
+      "markdown": "Retail forex qua broker là cách phổ biến nhất của trader cá nhân: broker đứng làm đối tác, có đòn bẩy và phí qua đêm."
+    },
+    {
+      "type": "apply_gold",
+      "markdown": "XAU/USD bạn tập trên TradingView và MT5 là dạng CFD. Ở Việt Nam chưa có sàn CFD nào được cấp phép. Vàng cũng có hợp đồng tương lai trên sàn của Mỹ, nhưng mỗi hợp đồng rất lớn so với vốn 2 triệu."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn mua 1 ounce XAU/USD trên MT5 của một sàn CFD. Bạn có sở hữu vàng thật không?",
+      "answer": "Không. CFD chỉ là hợp đồng ăn chênh lệch giá với sàn. Bạn không nhận vàng, và nếu sàn có vấn đề thì quyền lợi của bạn phụ thuộc vào sàn đó."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "bp-03",
+  "title": "Babypips 3 – Mua và bán cặp tiền",
+  "kind": "note",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "- Đồng đứng trước là đồng cơ sở (base). Đồng đứng sau là đồng định giá (quote).\n- Giá của cặp = cần bao nhiêu đồng định giá để mua 1 đồng cơ sở.\n- Mua cặp (long) = mua đồng cơ sở, bán đồng định giá. Làm khi nghĩ đồng cơ sở sẽ mạnh lên.\n- Bán cặp (short) = bán đồng cơ sở, mua đồng định giá. Làm khi nghĩ đồng cơ sở sẽ yếu đi.\n- Lời lỗ tính bằng đồng định giá.\n- Cặp ít người giao dịch có spread rộng hơn, nên giao dịch đắt hơn.\n- Mẹo nhớ: lệnh mua/bán luôn áp dụng cho đồng đứng trước; đồng đứng sau thì làm ngược lại."
+    },
+    {
+      "type": "example",
+      "markdown": "EUR/USD lên từ 1.1000 đến 1.1050. Người mua lời vì euro mạnh lên; người bán lỗ."
+    },
+    {
+      "type": "apply_gold",
+      "markdown": "XAU/USD = 4.500 nghĩa là 1 ounce vàng giá 4.500 USD. XAU là đồng cơ sở, USD là đồng định giá. Mua XAU/USD là cược vàng mạnh lên so với USD, và lời lỗ tính bằng USD."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Với USD/JPY, bạn nghĩ đồng yên Nhật sắp mạnh lên. Bạn mua hay bán cặp này?",
+      "answer": "Bán cặp USD/JPY, tức là bán USD và mua yên. JPY là đồng định giá. Yên mạnh lên thì cần ít yên hơn để mua 1 USD, nên giá USD/JPY giảm; lệnh bán sẽ lời."
+    }
+  ]
+}

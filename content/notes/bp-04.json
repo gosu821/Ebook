@@ -1,0 +1,27 @@
+{
+  "id": "bp-04",
+  "title": "Babypips 4 – Quy mô và thanh khoản",
+  "kind": "note",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "- Forex là thị trường tài chính lớn nhất thế giới, khối lượng mỗi ngày gấp hơn 100 lần thị trường chứng khoán. Phần giao ngay (spot) mà trader quan tâm khoảng 3.000 tỷ USD mỗi ngày.\n- Không có sàn trung tâm (phi tập trung, OTC): ngân hàng, quỹ, broker giao dịch với nhau qua mạng lưới. Hết giờ ở nơi này thì giao dịch chuyển sang trung tâm tài chính khác.\n- Chỉ khoảng 5% khối lượng là doanh nghiệp xuất nhập khẩu cần đổi tiền thật. Phần còn lại là ngân hàng, quỹ, tổ chức tài chính, phần lớn giao dịch để kiếm lời.\n- Thanh khoản = mua hoặc bán số lượng lớn mà giá gần như không bị đẩy đi. Forex thanh khoản rất cao nên spread hẹp, khớp lệnh nhanh.\n- Ngoại lệ: cặp hiếm (exotic) và giờ vắng người. Lúc đó thanh khoản mỏng, spread rộng, giá dễ giật."
+    },
+    {
+      "type": "example",
+      "markdown": "Một quỹ mua 100 triệu USD EUR/USD lúc phiên London đông người, giá gần như không nhúc nhích. Cùng lệnh đó với một cặp hiếm lúc nửa đêm có thể đẩy giá đi xa."
+    },
+    {
+      "type": "apply_gold",
+      "markdown": "Khung 19h30–22h30 của bạn trùng lúc London và New York cùng mở, là lúc vàng thanh khoản tốt nhất. Khoảng 4h–6h sáng giờ Việt Nam là lúc phiên Mỹ đóng và phiên mới chưa đông, spread vàng thường rộng ra."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao vào lệnh vàng lúc 4h30 sáng thường tốn spread hơn lúc 21h00?",
+      "answer": "Lúc 4h30 sáng ít người giao dịch, thanh khoản mỏng, nên sàn nới rộng spread. Lúc 21h00 London và New York cùng mở, người mua bán đông, spread hẹp."
+    }
+  ]
+}

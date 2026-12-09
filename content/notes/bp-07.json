@@ -1,0 +1,27 @@
+{
+  "id": "bp-07",
+  "title": "Babypips 7 – Khi nào mua, khi nào bán; lot, ký quỹ, đòn bẩy, rollover",
+  "kind": "note",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "- Mua cặp khi nghĩ đồng cơ sở sẽ mạnh lên so với đồng định giá; bán khi nghĩ nó yếu đi. Ví dụ: kinh tế Mỹ yếu đi thì euro dễ mạnh lên, nên mua EUR/USD.\n- Lot là gói khối lượng: micro = 1.000 đơn vị, mini = 10.000, standard = 100.000. Sàn nào cho lot nào tùy loại tài khoản.\n- Đòn bẩy = giá trị lệnh ÷ tiền ký quỹ. Với lệnh 100.000 USD:\n    - 1:50 cần ký quỹ 2.000 USD (2%).\n    - 1:100 cần ký quỹ 1.000 USD (1%).\n- Đòn bẩy cao giúp mở lệnh lớn bằng ít tiền, nhưng lỗ cũng phóng to theo.\n- Rollover (swap): lệnh còn mở qua giờ chốt mỗi ngày (thường 17h giờ New York, khoảng 5h sáng Việt Nam mùa đông) sẽ bị trừ hoặc được cộng tiền lãi. Đóng lệnh trước giờ chốt thì không bị. Đêm thứ Tư thường tính gấp 3 để bù cuối tuần."
+    },
+    {
+      "type": "example",
+      "markdown": "**Ví dụ lời:** mua 1 lot GBP/USD ở 1.3200 (giá trị 132.000 USD, ký quỹ 2% = 2.640 USD). Bán ở 1.3250: lên 50 pip, lời 500 USD trước phí, khoảng 19% so với tiền ký quỹ.\n\n**Ví dụ cháy tài khoản:** nạp 1.500 USD, đòn bẩy 1:100, mua 1 lot EUR/USD. Mỗi pip = 10 USD. Giá đi ngược 150 pip là mất 1.500 USD, hết tài khoản. Sàn thường tự đóng lệnh (stop out) trước khi về 0."
+    },
+    {
+      "type": "apply_gold",
+      "markdown": "Lệnh vàng giữ qua đêm cũng có swap. Theo lộ trình, bạn đóng lệnh trong buổi tối nên thường tránh được. Bài học từ ví dụ cháy: rủi ro do khối lượng và SL quyết định, đòn bẩy chỉ là tiền giữ chỗ (Bài 2.4 trong lộ trình)."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Với đòn bẩy 1:100, lệnh trị giá 100.000 USD cần ký quỹ bao nhiêu? Đòn bẩy cao hơn có làm mỗi pip lỗ ít đi không?",
+      "answer": "Cần 1.000 USD. Không: mỗi pip lời/lỗ do khối lượng quyết định, đòn bẩy chỉ đổi số tiền ký quỹ bị giữ."
+    }
+  ]
+}

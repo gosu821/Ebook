@@ -1,0 +1,36 @@
+{
+  "id": "w4-l4.3",
+  "title": "4.3 – Xu hướng",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Xu hướng tăng là khi đỉnh sau cao hơn đỉnh trước và đáy sau cao hơn đáy trước. Xu hướng giảm thì ngược lại. Còn lại là đi ngang."
+    },
+    {
+      "type": "why",
+      "markdown": "Đi theo xu hướng là cách đơn giản nhất để tỷ lệ thắng nghiêng về phía mình. Khi đi ngang, người mới nên đứng ngoài."
+    },
+    {
+      "type": "example",
+      "markdown": "Trên H1, đáy 4.470 → đỉnh 4.495 → đáy 4.482 → đỉnh 4.510. Đáy và đỉnh đều cao dần: xu hướng tăng."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Trên H1, đánh dấu 4 đỉnh và 4 đáy gần nhất"
+    },
+    {
+      "id": "t2",
+      "text": "Viết 1 câu: xu hướng H1 hôm nay là gì, vì sao"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Đỉnh: 4.510, 4.506, 4.501. Đáy: 4.480, 4.474, 4.469. Đây là xu hướng gì?",
+      "answer": "Xu hướng giảm: đỉnh và đáy đều thấp dần."
+    }
+  ]
+}

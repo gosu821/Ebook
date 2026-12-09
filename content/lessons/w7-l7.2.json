@@ -1,0 +1,40 @@
+{
+  "id": "w7-l7.2",
+  "title": "7.2 – Nhật ký và con số thống kê",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Sau mỗi lệnh, ghi theo mẫu nhật ký. Mỗi 10 lệnh, tính 3 con số: tỷ lệ thắng, lời trung bình tính bằng R, và kỳ vọng mỗi lệnh."
+    },
+    {
+      "type": "formula",
+      "markdown": "Kỳ vọng (R) = Tỷ lệ thắng × Lời TB (R) − Tỷ lệ thua × 1"
+    },
+    {
+      "type": "why",
+      "markdown": "Cảm giác \"dạo này đánh tốt\" thường sai. Con số cho biết chiến lược có lời thật hay không, và lỗi nằm ở đâu."
+    },
+    {
+      "type": "example",
+      "markdown": "10 lệnh, thắng 4 lệnh mỗi lệnh 2R, thua 6 lệnh mỗi lệnh 1R. Kỳ vọng = 0,4 × 2 − 0,6 × 1 = +0,2R mỗi lệnh. Với R = 10 USD, trung bình mỗi lệnh lời 2 USD."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Tạo nhật ký (giấy, Google Sheets hoặc Excel) theo mẫu"
+    },
+    {
+      "id": "t2",
+      "text": "Mỗi tối gửi mentor các dòng nhật ký"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "10 lệnh, thắng 6 mỗi lệnh 0,5R, thua 4 mỗi lệnh 1R. Kỳ vọng mỗi lệnh là bao nhiêu? Chiến lược có lời không?",
+      "answer": "0,6 × 0,5 − 0,4 × 1 = −0,1R. Thắng nhiều hơn thua nhưng vẫn lỗ, vì lời quá ít so với lỗ. Thường là do chốt lời sớm."
+    }
+  ]
+}

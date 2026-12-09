@@ -1,0 +1,25 @@
+{
+  "id": "w0-templates",
+  "title": "Mẫu kế hoạch lệnh và nhật ký",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "text",
+      "markdown": "Viết kế hoạch lệnh trước khi bấm, ghi nhật ký sau khi lệnh đóng."
+    },
+    {
+      "type": "text",
+      "markdown": "**Kế hoạch lệnh (viết trước khi bấm)**\n\n```\nNgày X – Kế hoạch lệnh\n1. Giờ: … (có tin đỏ trong 15 phút tới không?)\n2. Xu hướng H1: lên / xuống / ngang – vì sao: …\n3. Vùng giá đang chạm: … đến …\n4. Nến xác nhận M15: …\n5. Mua hay bán: …\n6. Giá vào: …   SL: …   TP: …\n7. Khoảng cách SL (USD): …   R:R: 1:…\n8. Rủi ro (USD) = 1% tài khoản: …   Khối lượng: … ounce\n9. Nếu sai, mình đã sai ở đâu? (đoán trước): …\n```"
+    },
+    {
+      "type": "table",
+      "markdown": "| # | Ngày | Mua/Bán | Giá vào | SL | TP | Khối lượng (oz) | Kết quả (R) | Lời/lỗ (USD) | Đủ checklist? | Phá quy tắc? | Cảm xúc trước lệnh | Bài học |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | 05/01 | Mua | 4.494 | 4.486 | 4.510 | 1 | +2R | +16 | Có | Không | Bình tĩnh | Chờ nến M15 đóng giúp vào đẹp hơn |"
+    },
+    {
+      "type": "text",
+      "markdown": "**Mỗi 10 lệnh, tính:** tỷ lệ thắng, lời trung bình (R), kỳ vọng mỗi lệnh (bài 7.2), số lệnh phá quy tắc."
+    }
+  ],
+  "tasks": [],
+  "quiz": []
+}

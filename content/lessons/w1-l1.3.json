@@ -1,0 +1,40 @@
+{
+  "id": "w1-l1.3",
+  "title": "1.3 – Giá mua, giá bán và spread",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Sàn luôn báo 2 giá. Ask là giá bạn mua vào, cao hơn. Bid là giá bạn bán ra, thấp hơn. Spread = Ask − Bid, là phí ẩn của sàn."
+    },
+    {
+      "type": "why",
+      "markdown": "Sàn kiếm tiền từ khoảng chênh này. Vì vậy vừa mở lệnh xong là bạn đã âm một chút, đúng bằng spread."
+    },
+    {
+      "type": "example",
+      "markdown": "Bid 4.500,10 – Ask 4.500,40, spread 0,30 USD. Mua 1 ounce rồi đóng ngay thì mất 0,30 USD. Khi tin lớn ra, spread vàng có thể giãn ra gấp nhiều lần."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Mở bảng đặt lệnh trên TradingView, chụp lại giá Buy và Sell, tính spread"
+    },
+    {
+      "id": "t2",
+      "text": "Đặt thử 1 lệnh mua 1 ounce rồi đóng ngay, xem số tiền âm"
+    },
+    {
+      "id": "t3",
+      "text": "Ghi vào nhật ký: spread bao nhiêu, giờ nào"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Bạn muốn bán (đặt cược giá giảm). Lệnh của bạn khớp ở giá Bid hay Ask?",
+      "answer": "Khớp ở Bid, giá thấp hơn. Khi đóng lệnh bán, bạn mua lại ở Ask."
+    }
+  ]
+}

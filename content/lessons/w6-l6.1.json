@@ -1,0 +1,36 @@
+{
+  "id": "w6-l6.1",
+  "title": "6.1 – Lịch kinh tế và quy tắc tránh tin",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Lịch kinh tế ghi giờ ra các tin lớn như việc làm Mỹ (Non-Farm Payrolls), lạm phát (CPI), quyết định lãi suất Mỹ (FOMC). Tin quan trọng nhất thường được tô đỏ."
+    },
+    {
+      "type": "why",
+      "markdown": "Khi tin ra, giá vàng có thể giật vài chục USD trong vài phút và spread giãn rộng. Phân tích kỹ thuật gần như mất tác dụng trong vài phút đó."
+    },
+    {
+      "type": "text",
+      "markdown": "**Quy tắc của lộ trình:** không mở lệnh mới từ 15 phút trước đến 30 phút sau một tin đỏ của Mỹ. Lệnh đang mở thì cân nhắc đóng trước tin."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Mở lịch kinh tế, lọc tin USD mức cao trong tuần, chuyển giờ sang giờ Việt Nam"
+    },
+    {
+      "id": "t2",
+      "text": "Tối có tin, quan sát (không đặt lệnh) giá vàng 5 phút trước và sau tin"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Tin CPI Mỹ ra lúc 20h30. Bạn thấy điểm mua đẹp lúc 20h20. Theo quy tắc, bạn làm gì?",
+      "answer": "Không vào. 20h20 nằm trong khung 15 phút trước tin. Chờ đến sau 21h00 và đánh giá lại."
+    }
+  ]
+}

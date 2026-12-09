@@ -1,0 +1,36 @@
+{
+  "id": "w5-l5.2",
+  "title": "5.2 – Đường trung bình động EMA",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "EMA 50 là đường nối giá trung bình của 50 nến gần nhất, nghiêng về các nến mới hơn. Giá nằm trên EMA đang dốc lên là dấu hiệu tăng."
+    },
+    {
+      "type": "why",
+      "markdown": "EMA làm mượt các cú giật, giúp bạn nhìn hướng đi chung bằng một ánh mắt. Nó dùng để xác nhận xu hướng, không phải tín hiệu mua bán riêng lẻ."
+    },
+    {
+      "type": "example",
+      "markdown": "Trên H1, giá nằm trên EMA 50 và EMA dốc lên → chỉ tìm cơ hội mua."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Thêm chỉ báo EMA 50 vào biểu đồ H1"
+    },
+    {
+      "id": "t2",
+      "text": "So kết luận xu hướng bằng đỉnh/đáy (bài 4.3) với EMA 50: có khớp không?"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Giá cắt qua lại EMA 50 liên tục, EMA gần như nằm ngang. Bạn kết luận gì?",
+      "answer": "Thị trường đang đi ngang, không có xu hướng rõ. Theo lộ trình, đây là lúc đứng ngoài."
+    }
+  ]
+}

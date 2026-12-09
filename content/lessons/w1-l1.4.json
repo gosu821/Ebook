@@ -1,0 +1,44 @@
+{
+  "id": "w1-l1.4",
+  "title": "1.4 – Giờ thị trường và buổi tối của bạn",
+  "kind": "roadmap",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "Vàng giao dịch gần như 24 giờ, từ sáng thứ Hai đến sáng thứ Bảy giờ Việt Nam. Thị trường có 3 phiên lớn: châu Á, châu Âu (London), Mỹ (New York)."
+    },
+    {
+      "type": "why",
+      "markdown": "Giá chạy mạnh khi nhiều người giao dịch cùng lúc. Lúc London và New York cùng mở là lúc đông nhất."
+    },
+    {
+      "type": "table",
+      "markdown": "| Giờ (VN, mùa đông) | Chuyện gì xảy ra |\n| --- | --- |\n| 19h30–20h30 | London đang chạy, Mỹ sắp vào |\n| 20h30 | Nhiều tin kinh tế Mỹ ra, giá có thể giật mạnh |\n| 21h30 | Chứng khoán Mỹ mở cửa |\n| 22h00–22h30 | Thường vẫn sôi động, bạn kết thúc buổi |"
+    },
+    {
+      "type": "text",
+      "markdown": "Mùa hè (khoảng tháng 3 đến tháng 11), các mốc trên sớm hơn 1 tiếng."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "2 tối liền, ghi giá XAUUSD lúc 20h00, 20h45, 21h45, 22h15"
+    },
+    {
+      "id": "t2",
+      "text": "Đánh dấu khung 15 phút nào giá chạy xa nhất"
+    },
+    {
+      "id": "t3",
+      "text": "Hoàn thành Kindergarten trên Babypips"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "Vì sao khung 20h30 tối thứ Sáu đầu tháng thường là lúc người mới nên đứng ngoài?",
+      "answer": "Thường là lúc ra báo cáo việc làm Mỹ (Non-Farm Payrolls). Giá vàng có thể giật vài chục USD trong vài phút và spread giãn rộng, nên cắt lỗ dễ bị quét dù bạn phân tích đúng."
+    }
+  ]
+}

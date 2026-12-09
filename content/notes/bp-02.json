@@ -1,0 +1,31 @@
+{
+  "id": "bp-02",
+  "title": "Babypips 2 – Giao dịch cái gì",
+  "kind": "note",
+  "blocks": [
+    {
+      "type": "explain",
+      "markdown": "- Thứ được mua bán là tiền của các nước. Mỗi lệnh là cược tiền nước này sẽ mạnh lên so với tiền nước kia.\n- Mỗi đồng tiền có mã 3 chữ: thường 2 chữ đầu là tên nước, chữ cuối là tên đồng tiền. Ví dụ USD = United States Dollar.\n- Cặp chính (majors) là các cặp luôn có USD một bên. Đây là các cặp được giao dịch nhiều nhất.\n- Người mới hay bắt đầu với cặp chính vì nhiều người giao dịch, nên spread hẹp và giá chạy mượt hơn."
+    },
+    {
+      "type": "table",
+      "markdown": "| Mã | Nước / khu vực | Biệt danh |\n| --- | --- | --- |\n| USD | Mỹ | Buck, Greenback |\n| EUR | Khu vực đồng euro | Fiber |\n| JPY | Nhật Bản | Yen |\n| GBP | Anh | Cable, Pound |\n| CHF | Thụy Sĩ | Swissy |\n| CAD | Canada | Loonie |\n| AUD | Úc | Aussie |\n| NZD | New Zealand | Kiwi |"
+    },
+    {
+      "type": "example",
+      "markdown": "EUR/USD, USD/JPY, GBP/USD đều là cặp chính. EUR/GBP không có USD nên không phải cặp chính."
+    },
+    {
+      "type": "apply_gold",
+      "markdown": "Vàng cũng có mã 3 chữ là XAU. X nghĩa là không thuộc nước nào, AU là ký hiệu hóa học của vàng. XAU/USD có USD một bên, giống cách đọc của cặp chính."
+    }
+  ],
+  "tasks": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "GBP/JPY có phải cặp chính không? Vì sao?",
+      "answer": "Không. Cặp chính phải có USD một bên; GBP/JPY không có USD."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "phases": [
+    {
+      "id": "p0",
+      "title": "Bắt đầu",
+      "weeks": "0",
+      "lessonIds": [
+        "w0-guide",
+        "w0-templates"
+      ],
+      "milestones": []
+    },
+    {
+      "id": "p1",
+      "title": "Làm quen",
+      "weeks": "1",
+      "lessonIds": [
+        "w1-l1.1",
+        "w1-l1.2",
+        "w1-l1.3",
+        "w1-l1.4"
+      ],
+      "milestones": [
+        {
+          "id": "m1",
+          "text": "Demo chạy được, tự tính lời/lỗ và spread, nắm 3 phiên và khung giờ tối"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Lệnh và quản lý vốn",
+      "weeks": "2–3",
+      "lessonIds": [
+        "w2-l2.1",
+        "w2-l2.2",
+        "w2-l2.3",
+        "w2-l2.4",
+        "w2-l2.5",
+        "w2-l2.6",
+        "w3-practice"
+      ],
+      "milestones": [
+        {
+          "id": "m2",
+          "text": "Đặt được 4 loại lệnh chờ; 10/10 lệnh có SL; tự tính khối lượng đúng"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Đọc biểu đồ",
+      "weeks": "4–6",
+      "lessonIds": [
+        "w4-l4.1",
+        "w4-l4.2",
+        "w4-l4.3",
+        "w5-l5.1",
+        "w5-l5.2",
+        "w5-l5.3",
+        "w6-l6.1",
+        "w6-map"
+      ],
+      "milestones": [
+        {
+          "id": "m3",
+          "text": "5 bản đồ tối nay liên tiếp được mentor chấm đạt; đúng xu hướng H1 ít nhất 4/5 tối"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Một chiến lược duy nhất",
+      "weeks": "7–8",
+      "lessonIds": [
+        "w7-l7.1",
+        "w7-l7.2",
+        "w8-l8.1"
+      ],
+      "milestones": [
+        {
+          "id": "m4",
+          "text": "Ít nhất 15 lệnh theo checklist; nhật ký đủ; số lệnh phá quy tắc giảm dần"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "MT5 demo và quyết định vốn",
+      "weeks": "9–10",
+      "lessonIds": [
+        "w9-l9.1",
+        "w10-l10.1",
+        "w10-l10.2"
+      ],
+      "milestones": [
+        {
+          "id": "m5",
+          "text": "Đạt đủ mốc ở bài 10.1"
+        },
+        {
+          "id": "m6",
+          "text": "Chọn hướng vốn (A, B hoặc C) cùng mentor"
+        }
+      ]
+    }
+  ]
+}
