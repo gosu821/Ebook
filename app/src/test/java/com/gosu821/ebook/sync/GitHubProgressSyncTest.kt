@@ -103,4 +103,26 @@ class GitHubProgressSyncTest {
         val r = GitHubProgressSync(OkHttpClient(), "http://127.0.0.1:1").sync(local, "tok")
         assertEquals(SyncResult.Offline, r)
     }
+
+    @Test
+    fun sync_parsesRealGitHubShapedResponse() = runTest {
+        val pretty = "{\n  \"entries\": {\n    \"lesson:bp-01\": {\n      \"d\": false,\n      \"t\": 1796788401799,\n      \"v\": \"1\"\n    }\n  },\n  \"schema\": 1\n}\n"
+        val b64 = java.util.Base64.getMimeEncoder(60, "\n".toByteArray()).encodeToString(pretty.toByteArray()) + "\n"
+        val body = """{"name":"progress.json","path":"progress.json","sha":"8eb3","size":${pretty.length},"encoding":"base64","type":"file","content":${Json.encodeToString(kotlinx.serialization.json.JsonPrimitive.serializer(), kotlinx.serialization.json.JsonPrimitive(b64))},"_links":{"self":"x"}}"""
+        MockWebServer().use { s ->
+            s.enqueue(MockResponse().setBody(body))
+            val r = sync(s).sync(ProgressLog(), "tok")
+            assertTrue(r is SyncResult.Synced)
+            assertEquals("1", (r as SyncResult.Synced).log.entries["lesson:bp-01"]?.v)
+        }
+    }
+
+    @Test
+    fun sync_unexpectedResponseIsFailedNotCrash() = runTest {
+        MockWebServer().use { s ->
+            s.enqueue(MockResponse().setBody("not json"))
+            val r = sync(s).sync(ProgressLog(), "tok")
+            assertTrue(r is SyncResult.Failed)
+        }
+    }
 }

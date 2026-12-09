@@ -60,6 +60,8 @@ class GitHubProgressSync(
             }
         } catch (e: IOException) {
             SyncResult.Offline
+        } catch (e: Exception) {
+            SyncResult.Failed("Lỗi đồng bộ: ${e.javaClass.simpleName} ${e.message.orEmpty()}".trim())
         }
     }
 
@@ -67,6 +69,7 @@ class GitHubProgressSync(
         .header("Authorization", "Bearer $token")
         .header("Accept", "application/vnd.github+json")
         .header("X-GitHub-Api-Version", "2022-11-28")
+        .header("User-Agent", "xau-ebook")
 
     private fun fetch(token: String): Remote =
         client.newCall(request(token).get().build()).execute().use { r ->
@@ -76,7 +79,7 @@ class GitHubProgressSync(
                 else -> {
                     val obj = Json.parseToJsonElement(r.body!!.string()).jsonObject
                     val b64 = obj["content"]!!.jsonPrimitive.content
-                    Remote(ProgressLog.fromJson(String(Base64.getMimeDecoder().decode(b64))), obj["sha"]!!.jsonPrimitive.content)
+                    Remote(ProgressLog.parse(String(Base64.getMimeDecoder().decode(b64), Charsets.UTF_8)), obj["sha"]!!.jsonPrimitive.content)
                 }
             }
         }

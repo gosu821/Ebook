@@ -53,6 +53,9 @@ data class ProgressLog(val schema: Int = 1, val entries: Map<String, Entry> = em
         private const val PIN = "pin"
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
+        /** Strict parse: throws on bad JSON, so sync never overwrites a remote file it could not read. */
+        fun parse(text: String): ProgressLog = json.decodeFromString(serializer(), text)
+
         fun fromJson(text: String): ProgressLog =
             runCatching { json.decodeFromString(serializer(), text) }.getOrDefault(ProgressLog())
 
