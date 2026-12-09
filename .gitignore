@@ -8,3 +8,5 @@ local.properties
 app/src/main/assets/content/
 __pycache__/
 .pytest_cache/
+app/src/main/res/font/
+app/src/main/assets/licenses/
