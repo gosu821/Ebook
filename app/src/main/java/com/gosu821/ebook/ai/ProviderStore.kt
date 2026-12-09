@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import kotlinx.serialization.builtins.ListSerializer
+import com.gosu821.ebook.mentor.ProviderRepo
 import kotlinx.serialization.json.Json
 
 /** Stores provider configs (including API keys) encrypted on device. */
-class ProviderStore(context: Context) {
+class ProviderStore(context: Context) : ProviderRepo {
     private val prefs = EncryptedSharedPreferences.create(
         context,
         "providers",
@@ -18,10 +19,10 @@ class ProviderStore(context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
     private val serializer = ListSerializer(ProviderConfig.serializer())
 
-    fun load(): List<ProviderConfig> =
+    override fun load(): List<ProviderConfig> =
         prefs.getString("list", null)?.let { runCatching { json.decodeFromString(serializer, it) }.getOrNull() } ?: emptyList()
 
-    fun save(list: List<ProviderConfig>) {
+    override fun save(list: List<ProviderConfig>) {
         prefs.edit().putString("list", json.encodeToString(serializer, list)).apply()
     }
 }
