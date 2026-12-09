@@ -204,6 +204,27 @@
 - [ ] **Step 4: Push, confirm CI green** (pytest + validator on real `content/` + unit tests).
 - [ ] **Step 5: Commit** `feat: seed content up to current lesson and validator`.
 
+### Task 7b: Progress log, merge and GitHub sync (spec §7.8)
+
+**Files:**
+- Create: `progress/ProgressLog.kt`, `sync/GitHubProgressSync.kt`, `sync/SyncSettings.kt` (EncryptedSharedPreferences: token)
+- Modify: `progress/ProgressStore.kt` (persist `ProgressLog`; `progress` flow = `log.toProgress()`; `update` records diffs with `System.currentTimeMillis()`; add `suspend fun replaceLog(log: ProgressLog)` and `val log: Flow<ProgressLog>`)
+- Create: `tools/progress_tool.py`, `tools/test_progress_tool.py`, `docs/PROGRESS_SYNC.md`
+- Test: `app/src/test/java/com/gosu821/ebook/progress/ProgressLogTest.kt`, `app/src/test/java/com/gosu821/ebook/sync/GitHubProgressSyncTest.kt`
+
+**Interfaces:**
+- `@Serializable data class Entry(val v: String, val t: Long, val d: Boolean = false)`; `@Serializable data class ProgressLog(val schema: Int = 1, val entries: Map<String, Entry> = emptyMap())` with `fun toProgress(): Progress`, `fun merge(remote: ProgressLog): ProgressLog`, `fun toJson(): String`, `companion fun fromJson(text: String): ProgressLog` (bad JSON → empty), `companion fun record(log: ProgressLog, old: Progress, new: Progress, now: Long): ProgressLog`.
+- `sealed interface SyncResult { data class Synced(val log: ProgressLog, val pushed: Boolean); data object NoToken; data object Offline; data class AuthError(val message: String); data class Failed(val message: String) }`
+- `class GitHubProgressSync(client: OkHttpClient, apiBase: String = "https://api.github.com", repo: String = "gosu821/ebook-progress", path: String = "progress.json") { suspend fun sync(local: ProgressLog, token: String?): SyncResult }` — GET contents (404 = no file yet), merge, PUT base64 content with `sha` when the merged log differs from remote; 409/422 → one retry from GET.
+- `tools/progress_tool.py`: `load(path) -> dict`, `merge(a, b) -> dict`, `set_entry(log, key, value, now_ms, deleted=False) -> dict`, CLI `python3 tools/progress_tool.py <progress.json> show|set <key> <value>|done <key>|undo <key>`.
+
+- [ ] **Step 1: Write failing tests:** `record_addsEntriesForNewItems`, `record_tombstonesRemovedItems` (untick task → `d=true`, `toProgress` drops it), `merge_newerTimestampWins`, `merge_tieKeepsRemote`, `merge_keepsEntriesOnlyOnOneSide`, `toProgress_roundTrip`, `fromJson_badJson_isEmpty`; sync (MockWebServer): `sync_noToken`, `sync_createsFileWhen404` (PUT without sha), `sync_mergesAndPushesWithSha`, `sync_noPushWhenUnchanged`, `sync_retriesOnceOn409`, `sync_401IsAuthError`; pytest: `test_merge_matches_kotlin_rules`, `test_set_and_undo`.
+- [ ] **Step 2: Push, confirm CI fails.**
+- [ ] **Step 3: Implement.**
+- [ ] **Step 4: Push, confirm CI green.**
+- [ ] **Step 5:** Seed `progress.json` in `ebook-progress` with what the user has already done (see conversation), commit, push.
+- [ ] **Step 6: Commit** `feat: two-way progress sync via private repo`.
+
 ### Task 8: Nothing theme and components
 
 **Files:**
@@ -229,7 +250,7 @@
 - Test: `app/src/test/java/com/gosu821/ebook/ui/AppViewModelTest.kt`
 
 **Interfaces:**
-- Consumes: `ContentRepository`, `ProgressStore`, `ProgressRules`, `ProviderStore`, `AiClient`, `MentorContext`, `ReleaseChecker`.
+- Consumes: `ContentRepository`, `ProgressStore`, `ProgressRules`, `ProviderStore`, `AiClient`, `MentorContext`, `ReleaseChecker`, `GitHubProgressSync`, `SyncSettings` (sync on start, 10 s after changes, and from Settings "Đồng bộ ngay"; token field + test button in Settings).
 - Produces: `class AppViewModel(repo, progressStore, providers, ai, releaseApi)` exposing `StateFlow<UiState>` where `UiState(content: ContentSet, progress: Progress, currentLessonId: String?, newLessonsBanner: Int, update: ReleaseInfo?, contentError: String?)`; actions `toggleTask(lessonId, taskId)`, `answerQuiz(lessonId, quizId, text)`, `revealQuiz(...)`, `markLessonDone(id)`, `pinLesson(id?)`, `refreshContent()`, `checkAppUpdate()`.
 - `ChatStore`: one thread per lesson id (`"general"` when none), persisted as JSON in app files dir; `clear(threadId)`.
 - Bottom nav labels: HÔM NAY · LỘ TRÌNH · GHI CHÚ · MENTOR; settings icon top-right. Onboarding (first launch only): "Thêm AI key (có thể bỏ qua)" → "Bắt đầu học".

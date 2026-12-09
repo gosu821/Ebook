@@ -24,7 +24,6 @@ Người dùng: một người, không phải lập trình viên, học mỗi t�
 
 - Nhật ký lệnh giao dịch (trade journal) và thông báo theo giờ / nhắc giờ học. Sẽ thêm ở bản sau; cấu trúc code chừa chỗ (xem §9).
 - Kết nối sàn giao dịch, lấy giá vàng thời gian thực, biểu đồ.
-- Đồng bộ ngược tiến độ từ app về chat Claude.
 - iOS.
 - Nhúng trang claude.ai / gemini.google.com vào WebView.
 
@@ -131,6 +130,18 @@ Khi mở app (tối đa 1 lần/ngày) và khi bấm trong Cài đặt: gọi Re
 
 Mỗi khi học thêm trong chat (bài mới, ghi chú Babypips, sửa đáp án, thuật ngữ mới), Claude: (1) cập nhật tài liệu Claude như hiện nay, (2) cập nhật file tương ứng trong `content/`, tăng `contentVersion`, commit và push lên `main`. Lần mở app sau, nội dung mới tự về. Điều kiện: phiên chat đó có kết nối GitHub với repo này. Một script kiểm tra (`content/` hợp lệ theo schema, id không trùng, sha256 khớp manifest) chạy trong GitHub Actions ở mỗi lần push.
 
+### 7.8 Đồng bộ tiến độ hai chiều (app ↔ chat)
+
+Người dùng chọn hướng A (2026-12-09): tiến độ nằm trong repo **riêng tư** `gosu821/ebook-progress`, file `progress.json`.
+
+- **Định dạng:** nhật ký từng mục, mỗi mục có giá trị và thời điểm sửa (ms), xóa thì để dấu xóa (tombstone) chứ không bỏ mục:
+  `{"schema":1,"entries":{"<key>":{"v":"<giá trị>","t":<ms>,"d":<true nếu đã bỏ>}}}`.
+  Key: `task:<lessonId>/<taskId>`, `quiz:<lessonId>/<quizId>` (v = câu trả lời), `reveal:<lessonId>/<quizId>`, `lesson:<lessonId>`, `milestone:<id>`, `pin` (v = lessonId). Mục dạng "đã làm" có v = "1".
+- **Gộp:** từng key, bản có `t` lớn hơn thắng; bằng nhau thì bản trên GitHub thắng. Không bao giờ mất mục chỉ vì một bên chưa có.
+- **App:** cần GitHub token *fine-grained* chỉ cho repo `ebook-progress`, quyền *Contents: Read and write*, dán trong Cài đặt (mã hóa trên máy). Đồng bộ khi mở app, sau khi có thay đổi (gom lại ~10 giây), và khi bấm "Đồng bộ ngay". Dùng GitHub Contents API: GET lấy file + sha, gộp, PUT kèm sha; bị từ chối vì file đã đổi (409/422) thì tải lại, gộp, thử lại 1 lần. Không mạng/không token: vẫn học bình thường, lưu trên máy, đồng bộ lần sau. Sai token: báo rõ trong Cài đặt.
+- **Chat:** Claude đọc/ghi cùng file qua git bằng `tools/progress_tool.py` (cùng định dạng, cùng luật gộp), ví dụ ghi câu trả lời quiz người dùng nói trong chat, đánh dấu bài đã học. Quy trình ghi trong `docs/PROGRESS_SYNC.md`.
+- Dữ liệu tiến độ không bao giờ nằm trong repo công khai `Ebook`.
+
 ## 8. Những gì người dùng đã quyết
 
 - Mục đích: tự học trên app thay vì chỉ trong chat; nhật ký lệnh và thông báo theo giờ để sau.
@@ -139,6 +150,7 @@ Mỗi khi học thêm trong chat (bài mới, ghi chú Babypips, sửa đáp án
 - Android gốc, APK build trên GitHub.
 - Repo công khai; app đọc nội dung và kiểm tra bản mới không cần token GitHub (người dùng đổi ý từ token riêng sang công khai để dễ kết nối).
 - Việc học trong chat Claude tự cập nhật lên app.
+- Tiến độ đồng bộ hai chiều qua repo riêng tư `gosu821/ebook-progress` (hướng A), người dùng đã tạo repo.
 - Nội dung bản đầu: cập nhật đến thời điểm hiện tại (lộ trình 10 tuần + ghi chú Babypips Preschool bài 1–7 + bảng thuật ngữ).
 
 ## 9. Các quyết định Claude tự chọn (người dùng kiểm tra lại)
