@@ -15,7 +15,22 @@ data class ProviderConfig(
     val models: List<String>,
     val thinkingModel: String? = null,
     val thinkingSupported: Boolean = true,
-)
+    /** Display names from the provider's model list, by model id. */
+    val modelNames: Map<String, String> = emptyMap(),
+    /** Last model and effort picked on the Mentor screen. */
+    val selectedModel: String? = null,
+    val effort: Effort = Effort.OFF,
+) {
+    fun displayName(model: String): String = modelNames[model] ?: model
+}
+
+/** How hard the model thinks before answering, like the effort menu in the Claude app. */
+@Serializable
+enum class Effort(val label: String, val api: String?) {
+    OFF("Tắt", null), LOW("Low", "low"), MEDIUM("Medium", "medium"), HIGH("High", "high");
+}
+
+data class ModelInfo(val id: String, val name: String)
 
 data class ChatMessage(val role: String, val text: String)
 

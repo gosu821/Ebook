@@ -15,26 +15,48 @@ class AiClient(client: OkHttpClient) {
     suspend fun send(
         cfg: ProviderConfig,
         model: String,
-        thinking: Boolean,
+        effort: Effort,
         system: String,
         messages: List<ChatMessage>,
     ): Result<String> = withContext(Dispatchers.IO) {
-        val spec = ChatRequests.build(cfg, model, thinking, system, messages)
-        val request = Request.Builder().url(spec.url).apply {
-            spec.headers.forEach { (k, v) -> header(k, v) }
-        }.post(spec.body.toRequestBody("application/json".toMediaType())).build()
         try {
-            http.newCall(request).execute().use { r ->
-                val text = r.body?.string().orEmpty()
-                if (r.isSuccessful) {
-                    runCatching { ChatRequests.parseReply(cfg.type, text) }
-                        .recoverCatching { throw IOException("Không đọc được câu trả lời từ provider.") }
-                } else {
-                    Result.failure(IOException(ChatRequests.parseError(cfg.type, r.code, text)))
-                }
+            var (code, text) = post(ChatRequests.build(cfg, model, effort, system, messages))
+            if (cfg.type == ProviderType.ANTHROPIC && effort != Effort.OFF && ChatRequests.needsLegacyThinking(code, text)) {
+                val retry = post(ChatRequests.build(cfg, model, effort, system, messages, legacyThinking = true))
+                code = retry.first; text = retry.second
+            }
+            if (code in 200..299) {
+                runCatching { ChatRequests.parseReply(cfg.type, text) }
+                    .recoverCatching { throw IOException("Không đọc được câu trả lời từ provider.") }
+            } else {
+                Result.failure(IOException(ChatRequests.parseError(cfg.type, code, text)))
             }
         } catch (e: IOException) {
             Result.failure(IOException("Không kết nối được tới provider. Kiểm tra mạng."))
         }
+    }
+
+    /** Lists the chat models this key can use. */
+    suspend fun listModels(cfg: ProviderConfig): Result<List<ModelInfo>> = withContext(Dispatchers.IO) {
+        val spec = ChatRequests.modelsRequest(cfg)
+        val request = Request.Builder().url(spec.url).apply { spec.headers.forEach { (k, v) -> header(k, v) } }.get().build()
+        try {
+            http.newCall(request).execute().use { r ->
+                val text = r.body?.string().orEmpty()
+                if (!r.isSuccessful) return@withContext Result.failure(IOException(ChatRequests.parseError(cfg.type, r.code, text)))
+                val list = runCatching { ChatRequests.parseModels(text) }.getOrDefault(emptyList())
+                if (list.isEmpty()) Result.failure(IOException("Provider không trả về model nào. Gõ tên model bằng tay."))
+                else Result.success(list)
+            }
+        } catch (e: IOException) {
+            Result.failure(IOException("Không kết nối được tới provider. Kiểm tra mạng."))
+        }
+    }
+
+    private fun post(spec: HttpSpec): Pair<Int, String> {
+        val request = Request.Builder().url(spec.url).apply {
+            spec.headers.forEach { (k, v) -> header(k, v) }
+        }.post(spec.body.toRequestBody("application/json".toMediaType())).build()
+        return http.newCall(request).execute().use { r -> r.code to r.body?.string().orEmpty() }
     }
 }

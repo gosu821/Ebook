@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gosu821.ebook.ai.AiClient
 import com.gosu821.ebook.ai.ChatMessage
+import com.gosu821.ebook.ai.Effort
+import com.gosu821.ebook.ai.ModelInfo
 import com.gosu821.ebook.ai.ProviderConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,7 +46,8 @@ data class MentorState(
     val providers: List<ProviderConfig> = emptyList(),
     val providerId: String? = null,
     val model: String = "",
-    val thinking: Boolean = false,
+    val effort: Effort = Effort.OFF,
+    val loadingModels: Boolean = false,
     val threads: Map<String, List<StoredMessage>> = emptyMap(),
     val sending: Boolean = false,
     val error: String? = null,
@@ -75,23 +78,60 @@ class MentorViewModel(
             s.copy(
                 providers = list,
                 providerId = pick?.id,
-                model = if (pick != null && s.model in pick.models) s.model else pick?.models?.firstOrNull().orEmpty(),
+                model = pick?.let { modelFor(it) }.orEmpty(),
+                effort = pick?.effort ?: Effort.OFF,
             )
         }
     }
+
+    private fun modelFor(p: ProviderConfig): String =
+        p.selectedModel?.takeIf { it in p.models } ?: p.models.firstOrNull().orEmpty()
 
     fun saveProviders(list: List<ProviderConfig>) {
         providerRepo.save(list)
         reloadProviders()
     }
 
-    fun selectProvider(id: String) = _state.update { s ->
-        val p = s.providers.firstOrNull { it.id == id }
-        s.copy(providerId = id, model = p?.models?.firstOrNull().orEmpty(), thinking = s.thinking && (p?.thinkingSupported ?: false))
+    private fun updateProvider(id: String, change: (ProviderConfig) -> ProviderConfig) {
+        saveProviders(_state.value.providers.map { if (it.id == id) change(it) else it })
     }
 
-    fun selectModel(model: String) = _state.update { it.copy(model = model) }
-    fun setThinking(on: Boolean) = _state.update { it.copy(thinking = on) }
+    fun selectProvider(id: String) {
+        _state.update { it.copy(providerId = id) }
+        reloadProviders()
+        refreshModelsIfEmpty()
+    }
+
+    fun selectModel(model: String) {
+        val id = _state.value.providerId ?: return
+        updateProvider(id) { it.copy(selectedModel = model) }
+    }
+
+    fun setEffort(effort: Effort) {
+        val id = _state.value.providerId ?: return
+        updateProvider(id) { it.copy(effort = effort) }
+    }
+
+    /** Asks the provider which models this key can use (used by the provider editor too). */
+    suspend fun fetchModels(cfg: ProviderConfig): Result<List<ModelInfo>> = ai.listModels(cfg)
+
+    /** Reloads the model list of the current provider and saves it. */
+    fun refreshModels() {
+        val p = _state.value.provider ?: return
+        if (p.apiKey.isBlank()) return
+        _state.update { it.copy(loadingModels = true, error = null) }
+        viewModelScope.launch {
+            ai.listModels(p).onSuccess { list ->
+                updateProvider(p.id) { it.copy(models = list.map { m -> m.id }, modelNames = list.associate { m -> m.id to m.name }) }
+            }.onFailure { e -> _state.update { it.copy(error = e.message) } }
+            _state.update { it.copy(loadingModels = false) }
+        }
+    }
+
+    fun refreshModelsIfEmpty() {
+        val p = _state.value.provider ?: return
+        if (p.models.isEmpty() && !_state.value.loadingModels) refreshModels()
+    }
 
     fun clear(threadId: String) {
         _state.update { it.copy(threads = it.threads - threadId, error = null) }
@@ -105,14 +145,14 @@ class MentorViewModel(
             return
         }
         if (text.isBlank() || s.model.isBlank()) {
-            if (s.model.isBlank()) _state.update { it.copy(error = "Chưa chọn model. Thêm tên model cho provider trong Cài đặt.") }
+            if (s.model.isBlank()) _state.update { it.copy(error = "Chưa có model. Bấm chọn model ở trên để tải danh sách từ provider.") }
             return
         }
         val history = s.threads[threadId].orEmpty() + StoredMessage("user", text.trim())
         _state.update { it.copy(threads = it.threads + (threadId to history), sending = true, error = null) }
         persist()
         viewModelScope.launch {
-            val result = ai.send(provider, s.model, s.thinking, system, history.takeLast(20).map { ChatMessage(it.role, it.text) })
+            val result = ai.send(provider, s.model, s.effort, system, history.takeLast(20).map { ChatMessage(it.role, it.text) })
             result.onSuccess { reply ->
                 _state.update { st -> st.copy(threads = st.threads + (threadId to (st.threads[threadId].orEmpty() + StoredMessage("assistant", reply))), sending = false) }
                 persist()

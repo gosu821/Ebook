@@ -11,11 +11,24 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 
 object ChatRequests {
-    private const val THINKING_BUDGET = 8000
+    /** Token budgets for older Claude models that only take `thinking.budget_tokens`. */
+    fun legacyBudget(effort: Effort): Int = when (effort) {
+        Effort.OFF -> 0
+        Effort.LOW -> 2048
+        Effort.MEDIUM -> 8000
+        Effort.HIGH -> 16000
+    }
 
-    fun build(cfg: ProviderConfig, model: String, thinking: Boolean, system: String, messages: List<ChatMessage>): HttpSpec {
+    /**
+     * Builds a chat request. For Claude, [legacyThinking] = false uses adaptive thinking with
+     * `output_config.effort` (current models); true uses `budget_tokens` (older models).
+     */
+    fun build(
+        cfg: ProviderConfig, model: String, effort: Effort, system: String, messages: List<ChatMessage>,
+        legacyThinking: Boolean = false,
+    ): HttpSpec {
         val base = cfg.baseUrl.trimEnd('/')
-        val useThinking = thinking && cfg.thinkingSupported
+        val e = if (cfg.thinkingSupported) effort else Effort.OFF
         return when (cfg.type) {
             ProviderType.ANTHROPIC -> HttpSpec(
                 url = "$base/v1/messages",
@@ -26,12 +39,17 @@ object ChatRequests {
                 ),
                 body = buildJsonObject {
                     put("model", model)
-                    put("max_tokens", if (useThinking) 16000 else 4096)
+                    put("max_tokens", if (e == Effort.OFF) 4096 else if (legacyThinking) legacyBudget(e) + 4096 else 16000)
                     put("system", system)
                     put("messages", messagesJson(messages))
-                    if (useThinking) putJsonObject("thinking") {
-                        put("type", "enabled")
-                        put("budget_tokens", THINKING_BUDGET)
+                    if (e != Effort.OFF) {
+                        if (legacyThinking) putJsonObject("thinking") {
+                            put("type", "enabled")
+                            put("budget_tokens", legacyBudget(e))
+                        } else {
+                            putJsonObject("thinking") { put("type", "adaptive") }
+                            putJsonObject("output_config") { put("effort", e.api!!) }
+                        }
                     }
                 }.toString(),
             )
@@ -39,12 +57,45 @@ object ChatRequests {
                 url = "$base/chat/completions",
                 headers = mapOf("Authorization" to "Bearer ${cfg.apiKey}", "content-type" to "application/json"),
                 body = buildJsonObject {
-                    put("model", if (useThinking && cfg.thinkingModel != null) cfg.thinkingModel else model)
+                    val thinkModel = cfg.thinkingModel
+                    put("model", if (e != Effort.OFF && thinkModel != null) thinkModel else model)
                     put("messages", messagesJson(listOf(ChatMessage("system", system)) + messages))
-                    if (useThinking && cfg.thinkingModel == null) put("reasoning_effort", "medium")
+                    if (e != Effort.OFF && thinkModel == null) {
+                        if ("openrouter.ai" in base) putJsonObject("reasoning") { put("effort", e.api!!) }
+                        else put("reasoning_effort", e.api!!)
+                    }
                 }.toString(),
             )
         }
+    }
+
+    /** True when a Claude 400 error says the model does not take adaptive thinking / effort. */
+    fun needsLegacyThinking(httpCode: Int, body: String): Boolean =
+        httpCode == 400 && listOf("adaptive", "output_config", "effort").any { body.contains(it, ignoreCase = true) }
+
+    fun modelsRequest(cfg: ProviderConfig): HttpSpec {
+        val base = cfg.baseUrl.trimEnd('/')
+        return when (cfg.type) {
+            ProviderType.ANTHROPIC -> HttpSpec(
+                "$base/v1/models?limit=100",
+                mapOf("x-api-key" to cfg.apiKey, "anthropic-version" to "2023-06-01"), "",
+            )
+            ProviderType.OPENAI_COMPATIBLE -> HttpSpec("$base/models", mapOf("Authorization" to "Bearer ${cfg.apiKey}"), "")
+        }
+    }
+
+    private val notChat = Regex("embed|tts|whisper|dall-e|moderation|image|audio|transcribe|aqa|imagen|veo|realtime|search|rerank", RegexOption.IGNORE_CASE)
+
+    /** Parses a model list (Anthropic or OpenAI-style `data[]`), keeping chat models only. */
+    fun parseModels(json: String): List<ModelInfo> {
+        val data = Json.parseToJsonElement(json).jsonObject["data"]?.jsonArray ?: return emptyList()
+        return data.mapNotNull { el ->
+            val o = el.jsonObject
+            val id = o["id"]?.jsonPrimitive?.content?.removePrefix("models/") ?: return@mapNotNull null
+            if (notChat.containsMatchIn(id)) return@mapNotNull null
+            val name = (o["display_name"] ?: o["name"])?.jsonPrimitive?.content?.takeIf { it.isNotBlank() } ?: id
+            ModelInfo(id, name)
+        }.distinctBy { it.id }
     }
 
     private fun messagesJson(messages: List<ChatMessage>) = buildJsonArray {

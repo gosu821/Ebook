@@ -20,10 +20,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,6 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.gosu821.ebook.ai.Effort
+import com.gosu821.ebook.ai.ModelInfo
 import com.gosu821.ebook.ai.PROVIDER_PRESETS
 import com.gosu821.ebook.ai.ProviderConfig
 import com.gosu821.ebook.ai.ProviderType
@@ -67,19 +73,10 @@ fun MentorScreen(
 
     Column(Modifier.fillMaxSize().imePadding()) {
         ScreenHeader("MENTOR", lesson?.let { "Đang hỏi về: ${it.title}" } ?: "Hỏi chung")
+        LaunchedEffect(ms.providerId) { mentor.refreshModelsIfEmpty() }
         Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Picker(ms.provider?.name ?: "Chưa có AI", ms.providers.map { it.id to it.name }) { mentor.selectProvider(it) }
-            Picker(ms.model.ifBlank { "model?" }, ms.provider?.models.orEmpty().map { it to it }) { mentor.selectModel(it) }
-            Spacer(Modifier.weight(1f))
-            Label("Thinking")
-            Switch(
-                checked = ms.thinking, onCheckedChange = { mentor.setThinking(it) },
-                enabled = ms.provider?.thinkingSupported == true,
-                colors = SwitchDefaults.colors(checkedTrackColor = N.Red, checkedThumbColor = N.White, uncheckedTrackColor = N.Black, uncheckedBorderColor = N.Grey),
-            )
-        }
-        if (ms.provider != null && !ms.provider!!.thinkingSupported) {
-            Label("Provider này không hỗ trợ thinking", Modifier.padding(horizontal = 20.dp))
+            ms.provider?.let { ModelEffortPicker(it, ms.model, ms.effort, ms.loadingModels, mentor) }
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (messages.isEmpty()) item {
@@ -116,6 +113,67 @@ fun MentorScreen(
     }
 }
 
+/** One button "Model · Effort ▾" opening a menu with the model list and effort levels, like the Claude app. */
+@Composable
+private fun ModelEffortPicker(p: ProviderConfig, model: String, effort: Effort, loading: Boolean, mentor: MentorViewModel) {
+    var open by remember { mutableStateOf(false) }
+    val title = when {
+        loading -> "Đang tải model…"
+        model.isBlank() -> "Chọn model"
+        else -> p.displayName(model)
+    }
+    val label = if (p.thinkingSupported && effort != Effort.OFF) "$title · ${effort.label}" else title
+    Box {
+        NButton("$label ▾", accent = true) {
+            open = true
+            mentor.refreshModelsIfEmpty()
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 480.dp)) {
+            MenuHeader("Model")
+            if (p.models.isEmpty()) {
+                DropdownMenuItem(text = { Text(if (loading) "Đang tải…" else "Chưa có model. Kiểm tra API key.") }, onClick = {}, enabled = false)
+            }
+            p.models.forEach { id ->
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(p.displayName(id), style = MaterialTheme.typography.bodyMedium)
+                            if (p.displayName(id) != id) Text(id, style = MaterialTheme.typography.bodySmall)
+                        }
+                    },
+                    trailingIcon = { if (id == model) Text("✓", color = N.Red) },
+                    onClick = { mentor.selectModel(id); open = false },
+                )
+            }
+            if (p.thinkingSupported) {
+                HorizontalDivider(color = N.Line)
+                MenuHeader("Effort (độ suy nghĩ)")
+                Effort.entries.forEach { e ->
+                    DropdownMenuItem(
+                        text = { Text(effortHint(e), style = MaterialTheme.typography.bodyMedium) },
+                        trailingIcon = { if (e == effort) Text("✓", color = N.Red) },
+                        onClick = { mentor.setEffort(e); open = false },
+                    )
+                }
+            }
+            HorizontalDivider(color = N.Line)
+            DropdownMenuItem(text = { Text("↻ Tải lại danh sách model") }, onClick = { mentor.refreshModels(); open = false })
+        }
+    }
+}
+
+private fun effortHint(e: Effort) = when (e) {
+    Effort.OFF -> "Tắt – trả lời nhanh"
+    Effort.LOW -> "Low – nghĩ ít"
+    Effort.MEDIUM -> "Medium – cân bằng"
+    Effort.HIGH -> "High – nghĩ kỹ, chậm hơn"
+}
+
+@Composable
+private fun MenuHeader(text: String) {
+    Label(text, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+}
+
 @Composable
 private fun Picker(label: String, options: List<Pair<String, String>>, onPick: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
@@ -127,6 +185,7 @@ private fun Picker(label: String, options: List<Pair<String, String>>, onPick: (
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     s: UiState, vm: AppViewModel, mentor: MentorViewModel,
@@ -171,13 +230,13 @@ fun SettingsScreen(
                 NCard(onClick = { editing = p }) {
                     Column {
                         Text(p.name, style = MaterialTheme.typography.titleMedium)
-                        Label("${p.models.joinToString().ifBlank { "chưa có model" }} · key ${if (p.apiKey.isBlank()) "trống" else "đã lưu"}")
+                        Label("${if (p.models.isEmpty()) "chưa có model" else "${p.models.size} model"} · key ${if (p.apiKey.isBlank()) "trống" else "đã lưu"}")
                     }
                 }
                 Spacer(Modifier.height(8.dp))
             }
             Label("Thêm từ mẫu")
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PROVIDER_PRESETS.forEach { preset ->
                     NButton(preset.name) { editing = preset.copy(id = preset.id + "-" + UUID.randomUUID().toString().take(6)) }
                 }
@@ -185,6 +244,7 @@ fun SettingsScreen(
             editing?.let { draft ->
                 ProviderEditor(
                     draft,
+                    fetchModels = { mentor.fetchModels(it) },
                     onSave = { updated ->
                         mentor.saveProviders(ms.providers.filter { it.id != updated.id } + updated)
                         editing = null
@@ -217,13 +277,41 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ProviderEditor(draft: ProviderConfig, onSave: (ProviderConfig) -> Unit, onDelete: () -> Unit, onCancel: () -> Unit) {
+private fun ProviderEditor(
+    draft: ProviderConfig,
+    fetchModels: suspend (ProviderConfig) -> Result<List<ModelInfo>>,
+    onSave: (ProviderConfig) -> Unit, onDelete: () -> Unit, onCancel: () -> Unit,
+) {
     var name by remember(draft.id) { mutableStateOf(draft.name) }
     var baseUrl by remember(draft.id) { mutableStateOf(draft.baseUrl) }
     var key by remember(draft.id) { mutableStateOf(draft.apiKey) }
     var models by remember(draft.id) { mutableStateOf(draft.models.joinToString(", ")) }
+    var names by remember(draft.id) { mutableStateOf(draft.modelNames) }
     var thinkingModel by remember(draft.id) { mutableStateOf(draft.thinkingModel.orEmpty()) }
     var thinkingSupported by remember(draft.id) { mutableStateOf(draft.thinkingSupported) }
+    var status by remember(draft.id) { mutableStateOf<String?>(null) }
+    var loading by remember(draft.id) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    fun current() = draft.copy(
+        name = name.trim(), baseUrl = baseUrl.trim(), apiKey = key.filterNot { it.isWhitespace() },
+        models = models.split(',').map { it.trim() }.filter { it.isNotEmpty() },
+        modelNames = names, thinkingModel = thinkingModel.trim().ifBlank { null }, thinkingSupported = thinkingSupported,
+    )
+
+    fun load() {
+        loading = true
+        status = "Đang lấy danh sách model…"
+        scope.launch {
+            fetchModels(current()).onSuccess { list ->
+                models = list.joinToString(", ") { it.id }
+                names = list.associate { it.id to it.name }
+                status = "Tìm thấy ${list.size} model. Bấm Lưu."
+            }.onFailure { status = it.message }
+            loading = false
+        }
+    }
+
     NCard(accent = true) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Label(if (draft.type == ProviderType.ANTHROPIC) "Kiểu Anthropic (Claude)" else "Kiểu OpenAI-compatible")
@@ -233,18 +321,21 @@ private fun ProviderEditor(draft: ProviderConfig, onSave: (ProviderConfig) -> Un
                 key, { key = it }, Modifier.fillMaxWidth(), label = { Text("API key") }, singleLine = true,
                 visualTransformation = PasswordVisualTransformation(), colors = nTextFieldColors(),
             )
-            Field("Model (cách nhau dấu phẩy)", models) { models = it }
-            Field("Model khi bật thinking (để trống nếu không có)", thinkingModel) { thinkingModel = it }
-            DotCheck("Provider hỗ trợ thinking", thinkingSupported) { thinkingSupported = !thinkingSupported }
+            NButton(if (loading) "Đang tải…" else "Lấy danh sách model", accent = true, enabled = !loading && key.isNotBlank() && baseUrl.isNotBlank()) { load() }
+            status?.let { Label(it, color = if (it.startsWith("Tìm thấy") || it.startsWith("Đang")) N.Grey else N.Red) }
+            Field("Model (tự điền khi lấy danh sách, hoặc gõ tay, cách nhau dấu phẩy)", models) { models = it }
+            Field("Model khi bật effort (chỉ DeepSeek, để trống nếu không cần)", thinkingModel) { thinkingModel = it }
+            DotCheck("Provider hỗ trợ effort / thinking", thinkingSupported) { thinkingSupported = !thinkingSupported }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NButton("Lưu", accent = true, enabled = name.isNotBlank() && baseUrl.isNotBlank()) {
-                    onSave(
-                        draft.copy(
-                            name = name.trim(), baseUrl = baseUrl.trim(), apiKey = key.trim(),
-                            models = models.split(',').map { it.trim() }.filter { it.isNotEmpty() },
-                            thinkingModel = thinkingModel.trim().ifBlank { null }, thinkingSupported = thinkingSupported,
-                        ),
-                    )
+                    val cfg = current()
+                    if (cfg.models.isEmpty() && cfg.apiKey.isNotBlank()) {
+                        scope.launch {
+                            fetchModels(cfg).onSuccess { list ->
+                                onSave(cfg.copy(models = list.map { it.id }, modelNames = list.associate { it.id to it.name }))
+                            }.onFailure { onSave(cfg) }
+                        }
+                    } else onSave(cfg)
                 }
                 NButton("Xóa") { onDelete() }
                 NButton("Hủy") { onCancel() }
