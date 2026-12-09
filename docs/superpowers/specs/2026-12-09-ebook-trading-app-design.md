@@ -1,6 +1,6 @@
 # Thiết kế: App học Trading Vàng (Ebook) – bản 1
 
-Ngày: 2026-12-09 · Người dùng: Lê Thị Lương · Repo: `gosu821/Ebook` (riêng tư)
+Ngày: 2026-12-09 · Người dùng: Lê Thị Lương · Repo: `gosu821/Ebook` (công khai)
 
 ## 1. Mục đích và lý do
 
@@ -31,15 +31,15 @@ Người dùng: một người, không phải lập trình viên, học mỗi t�
 ## 4. Điều cấm (anti-goals)
 
 - **Không** đưa tín hiệu mua/bán hay lời khuyên đầu tư. Mentor chỉ giảng bài, chấm quiz, chấm kế hoạch lệnh theo đúng quy tắc của lộ trình. System prompt của mentor phải nói rõ điều này.
-- **Không** ghi cứng bất kỳ key nào (GitHub hay AI) vào APK hay repo. Key chỉ do người dùng nhập trong Cài đặt, lưu mã hóa trên máy.
+- **Không** ghi cứng bất kỳ key AI nào vào APK hay repo (repo công khai). Key chỉ do người dùng nhập trong Cài đặt, lưu mã hóa trên máy.
 - **Không** để app mất nội dung khi offline hoặc khi tải nội dung lỗi: luôn còn bản đã lưu hoặc bản kèm trong APK.
 - **Không** làm mất tiến độ của người dùng khi nội dung cập nhật (đổi chữ, thêm bài, sửa quiz).
 
 ## 5. Ràng buộc
 
 - Android, Kotlin, Jetpack Compose. minSdk 26 (Android 8.0) trở lên.
-- Build APK bằng GitHub Actions trên repo riêng tư `gosu821/Ebook`; phát hành qua GitHub Releases (APK ký bằng một keystore lưu trong GitHub Secrets, để bản sau cài đè được bản trước).
-- Repo riêng tư. App đọc nội dung và Releases qua **GitHub fine-grained personal access token**: chỉ repo `Ebook`, quyền *Contents: Read-only*. Người dùng tự tạo và dán vào Cài đặt (có hướng dẫn từng bước trong app).
+- Build APK bằng GitHub Actions trên repo công khai `gosu821/Ebook`; phát hành qua GitHub Releases (APK ký bằng một keystore lưu trong GitHub Secrets, để bản sau cài đè được bản trước).
+- Repo công khai. App đọc nội dung và Releases **không cần đăng nhập hay token GitHub**. Vì repo công khai, tuyệt đối không commit key, keystore hay dữ liệu cá nhân nào vào repo.
 - Ngôn ngữ giao diện: tiếng Việt.
 - Bash trong phiên làm việc của Claude không có mạng để cài gói; mọi thứ build/test chạy trên GitHub Actions.
 
@@ -64,9 +64,9 @@ Thanh điều hướng dưới cùng, 4 mục:
 3. **GHI CHÚ** – ghi chú Babypips theo bài (cùng khung: ý chính, ví dụ, áp dụng cho vàng, tự kiểm tra) + **Bảng thuật ngữ** có ô tìm kiếm.
 4. **MENTOR** – khung chat với AI. Trên cùng: chọn provider + model, công tắc THINKING. Mỗi cuộc chat tự gắn ngữ cảnh (xem §7.5). Nút "Mở trong app Claude/Gemini".
 
-**CÀI ĐẶT** (biểu tượng góc trên): GitHub token (+ nút kiểm tra kết nối, hướng dẫn tạo token), danh sách AI provider, nút "Cập nhật nội dung ngay", phiên bản nội dung và app, kiểm tra bản mới.
+**CÀI ĐẶT** (biểu tượng góc trên): danh sách AI provider, nút "Cập nhật nội dung ngay", phiên bản nội dung và app, kiểm tra bản mới.
 
-Lần mở đầu tiên: màn hình chào ngắn 3 bước (dán GitHub token – có thể bỏ qua, thêm AI key – có thể bỏ qua, bắt đầu học).
+Lần mở đầu tiên: màn hình chào ngắn 2 bước (thêm AI key – có thể bỏ qua, bắt đầu học).
 
 ### 7.2 Giao diện Nothing (theo ảnh mẫu)
 
@@ -98,9 +98,9 @@ Khung một bài (`lessons/*.json`, `notes/*.json`): `id` (ổn định, không 
 
 **Cách app cập nhật:**
 1. APK kèm sẵn một bản `content/` (bản build lúc phát hành).
-2. Khi mở app (và khi bấm "Cập nhật nội dung ngay"), nếu có GitHub token và có mạng: tải `manifest.json` qua GitHub API (`/repos/gosu821/ebook/contents/...`, header `Authorization: Bearer <token>`). Nếu `contentVersion` lớn hơn bản đang có: tải các file đổi (so sha256), kiểm tra hợp lệ, rồi mới thay bản đang dùng (thay cả gói một lúc; lỗi giữa chừng thì giữ bản cũ).
+2. Khi mở app (và khi bấm "Cập nhật nội dung ngay"), nếu có mạng: tải `manifest.json` từ `https://raw.githubusercontent.com/gosu821/ebook/main/content/manifest.json` (không cần token). Nếu `contentVersion` lớn hơn bản đang có: tải các file đổi (so sha256), kiểm tra hợp lệ, rồi mới thay bản đang dùng (thay cả gói một lúc; lỗi giữa chừng thì giữ bản cũ).
 3. Hiển thị "Có X bài mới" trên màn HÔM NAY.
-4. Không có token / không có mạng / lỗi: dùng bản đã lưu, hoặc bản trong APK. Hiện lỗi nhẹ trong Cài đặt, không chặn việc học.
+4. Không có mạng / lỗi: dùng bản đã lưu, hoặc bản trong APK. Hiện lỗi nhẹ trong Cài đặt, không chặn việc học.
 
 ### 7.4 Tiến độ (lưu trên máy)
 
@@ -125,7 +125,7 @@ Nếu provider không hỗ trợ: tắt công tắc và ghi chú lý do.
 
 ### 7.6 Tự cập nhật APK
 
-Khi mở app (tối đa 1 lần/ngày) và khi bấm trong Cài đặt: dùng GitHub token gọi Releases API của repo, so `versionCode`/tag với bản đang cài. Có bản mới: hiện thẻ "Có bản cập nhật vX", bấm để tải APK và mở trình cài (quyền `REQUEST_INSTALL_PACKAGES`, FileProvider).
+Khi mở app (tối đa 1 lần/ngày) và khi bấm trong Cài đặt: gọi Releases API công khai của repo (`/repos/gosu821/ebook/releases/latest`, không token; giới hạn 60 lượt/giờ là đủ), so `versionCode`/tag với bản đang cài. Có bản mới: hiện thẻ "Có bản cập nhật vX", bấm để tải APK và mở trình cài (quyền `REQUEST_INSTALL_PACKAGES`, FileProvider).
 
 ### 7.7 Quy trình đồng bộ từ chat Claude sang app
 
@@ -137,7 +137,7 @@ Mỗi khi học thêm trong chat (bài mới, ghi chú Babypips, sửa đáp án
 - Giao diện theo ảnh mẫu Nothing.
 - AI: lớp provider chung cho nhiều nhà cung cấp (Claude, Gemini, DeepSeek…), có chọn model và thinking; nút chia sẻ sang app Claude/Gemini khi chưa có key. Không nhúng claude.ai.
 - Android gốc, APK build trên GitHub.
-- Repo riêng tư; app đọc bằng GitHub token riêng cho repo này.
+- Repo công khai; app đọc nội dung và kiểm tra bản mới không cần token GitHub (người dùng đổi ý từ token riêng sang công khai để dễ kết nối).
 - Việc học trong chat Claude tự cập nhật lên app.
 - Nội dung bản đầu: cập nhật đến thời điểm hiện tại (lộ trình 10 tuần + ghi chú Babypips Preschool bài 1–7 + bảng thuật ngữ).
 
@@ -146,8 +146,8 @@ Mỗi khi học thêm trong chat (bài mới, ghi chú Babypips, sửa đáp án
 - Tên app hiển thị **"XAU EBOOK"**, package `com.gosu821.ebook`.
 - "Bài đang học" = bài đầu tiên chưa xong theo thứ tự lộ trình; người dùng có thể ghim bài khác.
 - Font Doto có thể thiếu dấu tiếng Việt: chỉ dùng Doto cho nhãn không dấu (TRADING, XAU/USD, số, tuần); tiêu đề có dấu dùng Space Mono viết hoa.
-- Ký APK: người build tạo keystore và lưu vào GitHub Secrets (nếu quyền trong phiên không cho đặt Secrets thì đưa người dùng hướng dẫn từng bước).
-- Tải APK từ Releases của repo riêng tư dùng cùng GitHub token (API asset với `Accept: application/octet-stream`).
+- Ký APK: người build tạo keystore và lưu vào GitHub Secrets (repo công khai nên keystore không bao giờ được commit; nếu phiên không đặt được Secrets thì đưa người dùng hướng dẫn từng bước).
+- Tải APK từ `browser_download_url` của asset trong Release công khai.
 - Mentor mặc định trả lời tiếng Việt, ngắn, kết thúc bằng 1 câu hỏi kiểm tra.
 
 ## 10. Để người build quyết
