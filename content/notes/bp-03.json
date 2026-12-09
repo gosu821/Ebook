@@ -2,6 +2,10 @@
   "id": "bp-03",
   "title": "Babypips 3 – Mua và bán cặp tiền",
   "kind": "note",
+  "source": {
+    "level": "Preschool",
+    "url": "https://www.babypips.com/search?q=buying+and+selling+currency+pairs"
+  },
   "blocks": [
     {
       "type": "explain",

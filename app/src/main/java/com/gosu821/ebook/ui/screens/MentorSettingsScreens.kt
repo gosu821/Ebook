@@ -191,6 +191,7 @@ fun SettingsScreen(
     s: UiState, vm: AppViewModel, mentor: MentorViewModel,
     token: String?, saveToken: (String) -> Unit, versionName: String,
     installUpdate: () -> Unit, exportProgress: () -> Unit, setEink: (Boolean) -> Unit,
+    setAutoSync: (Int) -> Unit,
 ) {
     val ms by mentor.state.collectAsStateCompat()
     var tokenDraft by remember(token) { mutableStateOf(token.orEmpty()) }
@@ -223,6 +224,16 @@ fun SettingsScreen(
                 NButton("Đồng bộ ngay", accent = true, enabled = !s.syncing) { vm.syncNowAsync() }
             }
             s.syncStatus?.let { Label(it, color = if (it.startsWith("Đã")) N.Grey else N.Red) }
+            Label("Tự đồng bộ khi mở app (phút)")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(0, 5, 15, 30, 60).forEach { m ->
+                    NButton(if (m == 0) "Tắt" else "$m", accent = s.autoSyncMinutes == m) { setAutoSync(m) }
+                }
+            }
+            Text(
+                "App còn tự đồng bộ mỗi lần mở lại và 10 giây sau khi bạn tích việc. Claude trong chat đọc cùng file này.",
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
         Section("AI mentor") {
             if (ms.providers.isEmpty()) Text("Chưa có provider. Thêm từ mẫu bên dưới rồi dán API key.", style = MaterialTheme.typography.bodySmall)
@@ -260,10 +271,20 @@ fun SettingsScreen(
             s.contentError?.let { Label(it, color = N.Red) }
             NButton("Xuất tiến độ (chia sẻ)") { exportProgress() }
         }
-        Section("Ứng dụng") {
-            Label("Phiên bản $versionName")
-            if (s.update != null) NButton("Cài bản ${s.update.tag}", accent = true) { installUpdate() }
-            else NButton("Kiểm tra bản mới") { vm.checkAppUpdateAsync() }
+        Section("Cập nhật ứng dụng (OTA từ GitHub)") {
+            Label("Đang dùng bản $versionName")
+            s.updateStatus?.let { Label(it, color = if (s.update != null) N.Red else N.Grey) }
+            s.update?.let { u ->
+                if (u.notes.isNotBlank()) NCard { MarkdownText(u.notes) }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                s.update?.let { u -> NButton("Tải & cài ${u.tag}", accent = true) { installUpdate() } }
+                NButton(if (s.checkingUpdate) "Đang kiểm tra…" else "Kiểm tra bản mới", enabled = !s.checkingUpdate) { vm.checkAppUpdateAsync() }
+            }
+            Text(
+                "App tự kiểm tra mỗi lần mở. Nội dung bài học cập nhật riêng ở mục trên, không cần cài lại app.",
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
     }
 }

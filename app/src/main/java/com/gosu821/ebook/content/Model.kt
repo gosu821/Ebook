@@ -63,7 +63,19 @@ data class Lesson(
     val blocks: List<Block>,
     val tasks: List<Task> = emptyList(),
     val quiz: List<Quiz> = emptyList(),
+    /** Original lesson on the web (Babypips notes): course level and link. */
+    val source: LessonSource? = null,
 )
+
+@Serializable
+data class LessonSource(val level: String, val url: String)
+
+/** Babypips School of Pipsology courses in order, for the Notes tab. */
+val BABYPIPS_LEVELS = listOf(
+    "Preschool", "Kindergarten", "Elementary", "Middle School", "Summer School", "High School",
+    "Undergraduate - Freshman", "Undergraduate - Sophomore", "Undergraduate - Junior", "Undergraduate - Senior", "Graduation",
+)
+const val BABYPIPS_SCHOOL_URL = "https://www.babypips.com/learn/forex"
 
 @Serializable
 data class GlossaryEntry(val term: String, val meaning: String, val source: String = "")

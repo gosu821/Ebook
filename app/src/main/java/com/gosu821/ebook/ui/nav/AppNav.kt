@@ -57,6 +57,8 @@ class AppActions(
     val onboarded: Boolean,
     val setOnboarded: () -> Unit,
     val setEink: (Boolean) -> Unit,
+    val setAutoSync: (Int) -> Unit,
+    val openUrl: (String) -> Unit,
 )
 
 private data class Tab(val route: String, val label: String, val icon: DotIconKind)
@@ -120,12 +122,12 @@ fun AppNav(vm: AppViewModel, mentor: MentorViewModel, actions: AppActions) {
                 TodayScreen(s, vm, openLesson = { nav.navigate("lesson/$it") }, openMentor = { id -> nav.navigate(if (id != null) "mentor?lesson=$id" else "mentor") })
             }
             composable("roadmap") { RoadmapScreen(s, vm) { nav.navigate("lesson/$it") } }
-            composable("notes") { NotesScreen(s, openLesson = { nav.navigate("lesson/$it") }, openGlossary = { nav.navigate("glossary") }) }
+            composable("notes") { NotesScreen(s, openLesson = { nav.navigate("lesson/$it") }, openGlossary = { nav.navigate("glossary") }, openUrl = actions.openUrl) }
             composable("glossary") { GlossaryScreen(s) }
             composable("lesson/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                 val lesson = s.content.lessons[back.arguments?.getString("id")]
                 if (lesson == null) Text("Không tìm thấy bài.", Modifier.padding(20.dp))
-                else LessonScreen(lesson, s, vm, openMentor = { nav.navigate("mentor?lesson=$it") }, shareToApp = actions.shareLesson)
+                else LessonScreen(lesson, s, vm, openMentor = { nav.navigate("mentor?lesson=$it") }, shareToApp = actions.shareLesson, openUrl = actions.openUrl)
             }
             composable(
                 "mentor?lesson={lesson}",
@@ -136,7 +138,7 @@ fun AppNav(vm: AppViewModel, mentor: MentorViewModel, actions: AppActions) {
             composable("settings") {
                 SettingsScreen(
                     s, vm, mentor, actions.token(), actions.saveToken, actions.versionName,
-                    actions.installUpdate, actions.exportProgress, actions.setEink,
+                    actions.installUpdate, actions.exportProgress, actions.setEink, actions.setAutoSync,
                 )
             }
         }

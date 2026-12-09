@@ -1,6 +1,7 @@
 package com.gosu821.ebook
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -78,6 +79,11 @@ class MainActivity : ComponentActivity() {
             versionName = versionName,
             installUpdate = {
                 appVm.state.value?.update?.let { u ->
+                    if (!installer.canInstall()) {
+                        Toast.makeText(this, "Cho phép XAU EBOOK cài ứng dụng, rồi bấm Cài lại.", Toast.LENGTH_LONG).show()
+                        installer.openInstallPermissionSettings()
+                        return@let
+                    }
                     Toast.makeText(this, "Đang tải bản ${u.tag}…", Toast.LENGTH_SHORT).show()
                     lifecycleScope.launch {
                         installer.downloadAndInstall(u).onFailure {
@@ -92,7 +98,10 @@ class MainActivity : ComponentActivity() {
             onboarded = prefs.getBoolean("onboarded", false),
             setOnboarded = { prefs.edit().putBoolean("onboarded", true).apply() },
             setEink = { on -> N.eink = on; prefs.edit().putBoolean("eink", on).apply() },
+            setAutoSync = { min -> prefs.edit().putInt("auto_sync_min", min).apply(); appVm.setAutoSync(min) },
+            openUrl = { url -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) },
         )
+        appVm.setAutoSync(prefs.getInt("auto_sync_min", 15))
         N.eink = prefs.getBoolean("eink", false)
         setContent { XauTheme { AppNav(appVm, mentorVm, actions) } }
     }
@@ -108,6 +117,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         mentorVm.reloadProviders()
+        appVm.syncNowAsync()
     }
 }
 

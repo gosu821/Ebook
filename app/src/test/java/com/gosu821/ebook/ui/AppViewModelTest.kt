@@ -178,4 +178,31 @@ class AppViewModelTest {
         advanceUntilIdle()
         assertNull(vm.state.value!!.update)
     }
+
+    @Test
+    fun checkAppUpdate_reportsLatestOrNone() = runTest(dispatcher) {
+        val same = vm(release = ReleaseInfo("v0.1.0", "https://x/a.apk", ""))
+        advanceUntilIdle()
+        assertTrue(same.state.value!!.updateStatus!!.contains("mới nhất"))
+        val none = vm(release = null)
+        advanceUntilIdle()
+        assertTrue(none.state.value!!.updateStatus!!.contains("Chưa có bản phát hành"))
+    }
+
+    @Test
+    fun autoSync_runsEveryInterval_andStopsWhenOff() = runTest(dispatcher) {
+        val syncer = FakeSyncer { l, _ -> SyncResult.Synced(l, false) }
+        val vm = vm(syncer = syncer)
+        advanceUntilIdle()
+        val start = syncer.calls
+        vm.setAutoSync(5)
+        advanceTimeBy(5 * 60_000L + 1)
+        assertEquals(start + 1, syncer.calls)
+        advanceTimeBy(5 * 60_000L)
+        assertEquals(start + 2, syncer.calls)
+        vm.setAutoSync(0)
+        advanceTimeBy(30 * 60_000L)
+        assertEquals(start + 2, syncer.calls)
+        assertEquals(0, vm.state.value!!.autoSyncMinutes)
+    }
 }

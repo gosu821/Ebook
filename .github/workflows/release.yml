@@ -1,0 +1,61 @@
+name: Release
+# Signed APK for self-update. Run from the Actions tab ("Run workflow") or push a tag v*.
+# Needs repo secrets KEYSTORE_BASE64 and KEYSTORE_PASSWORD (docs/RELEASE.md).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - name: Check secrets
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          PW: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "::error::Thiếu secret KEYSTORE_BASE64 hoặc KEYSTORE_PASSWORD. Xem docs/RELEASE.md."
+            exit 1
+          fi
+      - name: Version
+        id: v
+        run: |
+          VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$VER" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} khác versionName v$VER"; exit 1
+          fi
+      - name: Fetch fonts
+        run: bash tools/fetch_fonts.sh
+      - name: Unit tests
+        run: gradle testDebugUnitTest
+      - name: Build signed APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          gradle assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "xau-ebook-${{ steps.v.outputs.tag }}.apk"
+          rm -f "$RUNNER_TEMP/release.jks"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "xau-ebook-$TAG.apk" --clobber
+          else
+            gh release create "$TAG" "xau-ebook-$TAG.apk" --target "$GITHUB_SHA" --title "XAU EBOOK $TAG" --notes-file docs/release-notes.md
+          fi

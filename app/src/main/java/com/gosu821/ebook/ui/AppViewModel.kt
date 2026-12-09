@@ -32,6 +32,10 @@ data class UiState(
     val contentError: String? = null,
     val syncStatus: String? = null,
     val syncing: Boolean = false,
+    /** Minutes between automatic syncs while the app is open; 0 = off. */
+    val autoSyncMinutes: Int = 0,
+    val updateStatus: String? = null,
+    val checkingUpdate: Boolean = false,
 )
 
 class AppViewModel(
@@ -47,6 +51,7 @@ class AppViewModel(
     private val _state = MutableStateFlow<UiState?>(null)
     val state: StateFlow<UiState?> = _state
     private var pendingSync: Job? = null
+    private var autoSyncJob: Job? = null
 
     init {
         _state.value = UiState(content = content.load())
@@ -96,8 +101,32 @@ class AppViewModel(
     fun syncNowAsync() = viewModelScope.launch { syncNow() }
 
     suspend fun checkAppUpdate() {
-        val latest = releases.latest() ?: return
-        if (ReleaseChecker.isNewer(versionName, latest.tag)) _state.update { it?.copy(update = latest) }
+        _state.update { it?.copy(checkingUpdate = true) }
+        val latest = releases.latest()
+        val status = when {
+            latest == null -> "Chưa có bản phát hành nào trên GitHub, hoặc không có mạng."
+            ReleaseChecker.isNewer(versionName, latest.tag) -> "Có bản mới ${latest.tag}."
+            else -> "Bạn đang dùng bản mới nhất ($versionName)."
+        }
+        _state.update {
+            it?.copy(
+                update = latest?.takeIf { l -> ReleaseChecker.isNewer(versionName, l.tag) },
+                updateStatus = status, checkingUpdate = false,
+            )
+        }
+    }
+
+    /** Syncs every [minutes] while the app is open (0 turns it off). */
+    fun setAutoSync(minutes: Int) {
+        _state.update { it?.copy(autoSyncMinutes = minutes) }
+        autoSyncJob?.cancel()
+        if (minutes <= 0) return
+        autoSyncJob = viewModelScope.launch {
+            while (true) {
+                delay(minutes * 60_000L)
+                syncNow()
+            }
+        }
     }
 
     fun checkAppUpdateAsync() = viewModelScope.launch { checkAppUpdate() }

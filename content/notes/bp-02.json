@@ -2,6 +2,10 @@
   "id": "bp-02",
   "title": "Babypips 2 – Giao dịch cái gì",
   "kind": "note",
+  "source": {
+    "level": "Preschool",
+    "url": "https://www.babypips.com/search?q=What+is+traded+in+forex"
+  },
   "blocks": [
     {
       "type": "explain",

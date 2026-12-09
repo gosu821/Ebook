@@ -24,6 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.gosu821.ebook.content.BABYPIPS_LEVELS
+import com.gosu821.ebook.content.BABYPIPS_SCHOOL_URL
 import com.gosu821.ebook.content.BlockType
 import com.gosu821.ebook.content.Lesson
 import com.gosu821.ebook.content.LessonKind
@@ -155,28 +157,59 @@ fun RoadmapScreen(s: UiState, vm: AppViewModel, openLesson: (String) -> Unit) {
 }
 
 @Composable
-fun NotesScreen(s: UiState, openLesson: (String) -> Unit, openGlossary: () -> Unit) {
+fun NotesScreen(s: UiState, openLesson: (String) -> Unit, openGlossary: () -> Unit, openUrl: (String) -> Unit) {
     val notes = s.content.lessons.values.filter { it.kind == LessonKind.NOTE }.sortedBy { it.id }
+    val byLevel = notes.groupBy { it.source?.level ?: "Khác" }
+    val levels = BABYPIPS_LEVELS.filter { it in byLevel } + byLevel.keys.filter { it !in BABYPIPS_LEVELS }
+    val nextLevel = BABYPIPS_LEVELS.firstOrNull { it !in byLevel }
     LazyColumn(contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp)) {
         item { ScreenHeader("NOTES", "Ghi chú Babypips · thuật ngữ") }
         item {
-            Column(Modifier.padding(20.dp)) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 NCard(onClick = openGlossary) {
                     Column {
                         Text("Bảng thuật ngữ", style = MaterialTheme.typography.titleMedium)
                         Label("${s.content.glossary.size} từ · có tìm kiếm")
                     }
                 }
+                NCard(onClick = { openUrl(BABYPIPS_SCHOOL_URL) }) {
+                    Column {
+                        Text("School of Pipsology ↗", style = MaterialTheme.typography.titleMedium)
+                        Label("Mở web Babypips · ${BABYPIPS_LEVELS.size} cấp từ Preschool")
+                    }
+                }
             }
         }
-        items(notes) { note ->
-            Row(
-                Modifier.fillMaxWidth().clickable { openLesson(note.id) }.padding(horizontal = 20.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                StatusDot(done = note.id in s.progress.doneLessons, current = false)
-                Spacer(Modifier.width(12.dp))
-                Text(note.title, style = MaterialTheme.typography.bodyMedium)
+        levels.forEach { level ->
+            val list = byLevel[level].orEmpty()
+            item(key = "lv-$level") {
+                Row(
+                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Label("$level · ${list.count { it.id in s.progress.doneLessons }}/${list.size}")
+                }
+            }
+            items(list, key = { it.id }) { note ->
+                Row(
+                    Modifier.fillMaxWidth().clickable { openLesson(note.id) }.padding(horizontal = 20.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    StatusDot(done = note.id in s.progress.doneLessons, current = false)
+                    Spacer(Modifier.width(12.dp))
+                    Text(note.title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    note.source?.let { src ->
+                        Text(
+                            "WEB ↗", style = MaterialTheme.typography.labelSmall, color = N.Red,
+                            modifier = Modifier.clickable { openUrl(src.url) }.padding(start = 12.dp, top = 6.dp, bottom = 6.dp),
+                        )
+                    }
+                }
+            }
+        }
+        if (nextLevel != null) item {
+            Column(Modifier.padding(20.dp)) {
+                Label("Cấp tiếp theo: $nextLevel – học trên web, rồi nhờ Claude ghi chú vào app")
             }
         }
     }
@@ -217,7 +250,7 @@ private fun blockLabel(type: BlockType, kind: LessonKind): String? = when (type)
 @Composable
 fun LessonScreen(
     lesson: Lesson, s: UiState, vm: AppViewModel,
-    openMentor: (String) -> Unit, shareToApp: (Lesson) -> Unit,
+    openMentor: (String) -> Unit, shareToApp: (Lesson) -> Unit, openUrl: (String) -> Unit = {},
 ) {
     val done = lesson.id in s.progress.doneLessons
     var marking by remember { mutableStateOf(false) }
@@ -247,7 +280,11 @@ fun LessonScreen(
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Label(if (lesson.kind == LessonKind.NOTE) "Ghi chú Babypips" else "Lộ trình")
                 Text(lesson.title, style = MaterialTheme.typography.titleMedium.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize * 1.25))
-                NButton(if (marking) "✎ Đang đánh dấu – chạm đoạn văn" else "✎ Bút đánh dấu", accent = marking) { marking = !marking }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    NButton(if (marking) "✎ Đang đánh dấu" else "✎ Bút đánh dấu", accent = marking) { marking = !marking }
+                    lesson.source?.let { src -> NButton("Bài gốc ${src.level} ↗") { openUrl(src.url) } }
+                }
+                if (marking) Label("Chạm vào đoạn văn để đánh dấu")
                 DotDivider()
             }
         }

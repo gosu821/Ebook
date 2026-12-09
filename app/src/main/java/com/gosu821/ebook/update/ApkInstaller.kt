@@ -2,6 +2,8 @@ package com.gosu821.ebook.update
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,6 +19,15 @@ class ApkInstaller(private val context: Context, private val client: OkHttpClien
             client.newCall(Request.Builder().url(RELEASES_LATEST_URL).header("Accept", "application/vnd.github+json").build())
                 .execute().use { r -> if (r.isSuccessful) ReleaseChecker.parse(r.body!!.string()) else null }
         }.getOrNull()
+    }
+
+    /** False until the user allows this app to install updates (Android "install unknown apps"). */
+    fun canInstall(): Boolean = context.packageManager.canRequestPackageInstalls()
+
+    fun openInstallPermissionSettings() {
+        val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
     }
 
     suspend fun downloadAndInstall(info: ReleaseInfo): Result<Unit> = withContext(Dispatchers.IO) {

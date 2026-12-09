@@ -1,5 +1,5 @@
 {
-  "contentVersion": 1,
+  "contentVersion": 2,
   "updatedAt": "2026-12-09",
   "files": [
     {
@@ -120,31 +120,31 @@
     },
     {
       "path": "notes/bp-01.json",
-      "sha256": "90751aec2b9fcfe3248b1b4f3f8b55237ad6b48062e24269475c04bd3cd0b34c"
+      "sha256": "aafaa06e5d936aed03ba5ba40990c2a3b3e9884072da0d82d88b5456e2f0c1d7"
     },
     {
       "path": "notes/bp-02.json",
-      "sha256": "33157f972d6c77584d07fce16ffbd1fe29dc9da3260096ddcfc3a70d544315bb"
+      "sha256": "9e5302ac3faf9e610e583c86fcb631c9cd53223cff089ca872348375b984275a"
     },
     {
       "path": "notes/bp-03.json",
-      "sha256": "42154b466eed884eb3546b57168e933a6c473213ea9feff1b8cf5531329c533e"
+      "sha256": "ae3027fd3dc9c08f644b8793974104865a2dae6150c107796a52ee04a9c6ce62"
     },
     {
       "path": "notes/bp-04.json",
-      "sha256": "2f2176e3a6c7d37e218152918dde859320d8b4481947b465abfbe03f97726ba5"
+      "sha256": "8540cf13d7c709182c25dad0cc31a11e9ea97531e812dee0d742f0cc44925b64"
     },
     {
       "path": "notes/bp-05.json",
-      "sha256": "da0802748c86faea84d1581f3fe136596524ec0330f5d454dcbc10220c530d21"
+      "sha256": "551b3d4cb6b6a8b2abc246b3427fb8e1385f25f972f569dd19b8431481b69a7c"
     },
     {
       "path": "notes/bp-06.json",
-      "sha256": "01460cf88839c92bdee313bb7c75332c1481d82f9ac4382f14ee58f73dbb225d"
+      "sha256": "f0510a64bb4beab9e8cc9373e43cb1251e974b61f9f6a52b910b399416725026"
     },
     {
       "path": "notes/bp-07.json",
-      "sha256": "94f17d5de1cc182761ec2e01e83220653fa32745c123259f67eecd721088b68f"
+      "sha256": "36e9e9da1505d00654cc8fd18113162dadd2c5d52849edab5baa106ffd5cbbc6"
     },
     {
       "path": "roadmap.json",

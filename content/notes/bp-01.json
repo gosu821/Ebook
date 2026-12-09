@@ -2,6 +2,10 @@
   "id": "bp-01",
   "title": "Babypips 1 – Forex là gì",
   "kind": "note",
+  "source": {
+    "level": "Preschool",
+    "url": "https://www.babypips.com/learn/forex/what-is-forex"
+  },
   "blocks": [
     {
       "type": "explain",

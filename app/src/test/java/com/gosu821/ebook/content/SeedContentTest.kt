@@ -21,6 +21,9 @@ class SeedContentTest {
         assertTrue(set.lessons.values.count { it.kind == LessonKind.NOTE } >= 7)
         assertTrue(set.glossary.isNotEmpty())
         assertTrue(set.mentorPrompt.contains("tín hiệu mua/bán"))
+        val notes = set.lessons.values.filter { it.kind == LessonKind.NOTE }
+        assertTrue(notes.all { it.source?.url?.startsWith("https://www.babypips.com/") == true })
+        assertTrue(notes.all { it.source!!.level in BABYPIPS_LEVELS })
     }
 
     @Test
