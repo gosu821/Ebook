@@ -1,10 +1,14 @@
 name: Release
-# Signed APK for self-update. Run from the Actions tab ("Run workflow") or push a tag v*.
+# Signed APK for self-update. Runs by itself when main gets a new versionName in
+# app/build.gradle.kts (skipped if that release already exists). Can also be run
+# from the Actions tab ("Run workflow") or by pushing a tag v*.
 # Needs repo secrets KEYSTORE_BASE64 and KEYSTORE_PASSWORD (docs/RELEASE.md).
 on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+    branches: [main]
+    paths: ["app/build.gradle.kts"]
 permissions:
   contents: write
 jobs:
@@ -19,7 +23,23 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
+      - name: Version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$VER" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} khác versionName v$VER"; exit 1
+          fi
+          if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF_TYPE}" = "branch" ] \
+             && gh release view "v$VER" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Bản v$VER đã phát hành, bỏ qua (chỉ đổi số phiên bản mới phát hành)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check secrets
+        if: steps.v.outputs.skip != 'true'
         env:
           KS: ${{ secrets.KEYSTORE_BASE64 }}
           PW: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -28,19 +48,14 @@ jobs:
             echo "::error::Thiếu secret KEYSTORE_BASE64 hoặc KEYSTORE_PASSWORD. Xem docs/RELEASE.md."
             exit 1
           fi
-      - name: Version
-        id: v
-        run: |
-          VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
-          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$VER" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} khác versionName v$VER"; exit 1
-          fi
       - name: Fetch fonts
+        if: steps.v.outputs.skip != 'true'
         run: bash tools/fetch_fonts.sh
       - name: Unit tests
+        if: steps.v.outputs.skip != 'true'
         run: gradle testDebugUnitTest
       - name: Build signed APK
+        if: steps.v.outputs.skip != 'true'
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
@@ -50,6 +65,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "xau-ebook-${{ steps.v.outputs.tag }}.apk"
           rm -f "$RUNNER_TEMP/release.jks"
       - name: Publish release
+        if: steps.v.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.v.outputs.tag }}

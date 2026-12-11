@@ -17,10 +17,14 @@ Keystore và mật khẩu **không bao giờ** nằm trong repo. Bản sao giữ
 ## Mỗi lần ra bản mới
 
 1. Tăng `versionCode` và `versionName` trong `app/build.gradle.kts`, sửa `docs/release-notes.md`.
-2. Merge vào `main`.
-3. Actions → **Release** → **Run workflow** (hoặc đẩy tag `v<versionName>`).
-4. Workflow chạy test, build APK đã ký, tạo GitHub Release `v<versionName>` kèm file `.apk`.
-5. Trong app: Cài đặt → Cập nhật ứng dụng → Kiểm tra bản mới → Tải & cài.
+2. Merge vào `main`. **Xong.** Workflow **Release** tự chạy khi `app/build.gradle.kts` trên `main`
+   đổi, và chỉ phát hành nếu chưa có release `v<versionName>`. Sửa nội dung bài học (`content/`)
+   không cần bản mới: app tự tải qua OTA nội dung.
+3. Workflow chạy test, build APK đã ký, tạo GitHub Release `v<versionName>` kèm file `.apk`.
+4. Trong app: Cài đặt → Cập nhật ứng dụng → Kiểm tra bản mới → Tải & cài.
+
+Chạy tay vẫn được: Actions → **Release** → **Run workflow**, hoặc đẩy tag `v<versionName>`.
+Nếu quên tăng `versionName`, workflow bỏ qua (không ghi đè bản đã phát hành).
 
 ## Lần đầu chuyển từ bản debug
 
