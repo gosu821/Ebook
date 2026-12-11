@@ -1,0 +1,45 @@
+{
+  "id": "g-w2-l2.1",
+  "lessonId": "w2-l2.1",
+  "title": "Đặt lệnh mua và bán",
+  "steps": [
+    {
+      "text": "Bấm Buy, nhập số lượng 1 (ounce)",
+      "target": [
+        "Buy",
+        "Mua",
+        "Units",
+        "Quantity"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Trước khi bấm xác nhận: nhập Entry vào thẻ Lệnh, đoán lời/lỗ khi giá đi 2 USD"
+    },
+    {
+      "text": "Xác nhận lệnh, giữ 10–15 phút rồi đóng",
+      "target": [
+        "Place",
+        "Đặt lệnh",
+        "Close",
+        "Đóng"
+      ]
+    },
+    {
+      "text": "Làm lại với lệnh Sell",
+      "target": [
+        "Sell",
+        "Bán"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "So số lời/lỗ bạn tính với số TradingView báo",
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "Lệnh Sell lời khi giá đi lên hay đi xuống?",
+    "Giữ 1 ounce, giá đi 3 USD thì lời/lỗ bao nhiêu?"
+  ]
+}

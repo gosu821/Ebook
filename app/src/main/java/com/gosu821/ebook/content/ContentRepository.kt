@@ -95,6 +95,10 @@ class ContentRepository(
             lessons = lessons,
             glossary = ContentParser.glossary(need("glossary.json")),
             mentorPrompt = need("mentor/system_prompt.md"),
+            guides = manifest.files.map { it.path }.filter { it.startsWith("guides/") }
+                .mapNotNull { p -> runCatching { ContentParser.guide(need(p)) }.getOrNull() }
+                .filter { it.lessonId in lessons }
+                .associateBy { it.lessonId },
         )
     }
 }

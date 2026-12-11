@@ -1,0 +1,35 @@
+{
+  "id": "g-w2-l2.4",
+  "lessonId": "w2-l2.4",
+  "title": "Xem ký quỹ (Margin)",
+  "steps": [
+    {
+      "text": "Mở lệnh 1 ounce",
+      "target": [
+        "Buy",
+        "Mua"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Trong bảng tài khoản tìm Margin, ghi lại",
+      "target": [
+        "Margin",
+        "Ký quỹ"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Mở thêm lệnh 3 ounce, so Margin và tốc độ lời/lỗ",
+      "target": [
+        "Buy",
+        "Mua"
+      ],
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "Đòn bẩy có làm tăng số tiền lỗ mỗi USD giá đi không?",
+    "Margin dùng để làm gì?"
+  ]
+}

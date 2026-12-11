@@ -41,6 +41,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.gosu821.ebook.ai.Effort
+import com.gosu821.ebook.ui.nav.AssistActions
 import com.gosu821.ebook.ai.ModelInfo
 import com.gosu821.ebook.ai.PROVIDER_PRESETS
 import com.gosu821.ebook.ai.ProviderConfig
@@ -61,13 +62,13 @@ import java.util.UUID
 @Composable
 fun MentorScreen(
     s: UiState, mentor: MentorViewModel, lessonId: String?,
-    shareText: (String) -> Unit, openSettings: () -> Unit,
+    shareText: (String) -> Unit, initialQuestion: String? = null, openSettings: () -> Unit,
 ) {
     val ms by mentor.state.collectAsStateCompat()
     val lesson = lessonId?.let { s.content.lessons[it] }
     val threadId = lessonId ?: "general"
     val messages = ms.threads[threadId].orEmpty()
-    var input by remember { mutableStateOf("") }
+    var input by remember(initialQuestion) { mutableStateOf(initialQuestion.orEmpty()) }
     val listState = rememberLazyListState()
     LaunchedEffect(messages.size) { if (messages.isNotEmpty()) listState.animateScrollToItem(messages.size) }
 
@@ -191,7 +192,7 @@ fun SettingsScreen(
     s: UiState, vm: AppViewModel, mentor: MentorViewModel,
     token: String?, saveToken: (String) -> Unit, versionName: String,
     installUpdate: () -> Unit, exportProgress: () -> Unit, setEink: (Boolean) -> Unit,
-    setAutoSync: (Int) -> Unit,
+    setAutoSync: (Int) -> Unit, assist: AssistActions,
 ) {
     val ms by mentor.state.collectAsStateCompat()
     var tokenDraft by remember(token) { mutableStateOf(token.orEmpty()) }
@@ -271,6 +272,7 @@ fun SettingsScreen(
             s.contentError?.let { Label(it, color = N.Red) }
             NButton("Xuất tiến độ (chia sẻ)") { exportProgress() }
         }
+        AssistSection(assist)
         Section("Cập nhật ứng dụng (OTA từ GitHub)") {
             Label("Đang dùng bản $versionName")
             s.updateStatus?.let { Label(it, color = if (s.update != null) N.Red else N.Grey) }
@@ -285,6 +287,46 @@ fun SettingsScreen(
                 "App tự kiểm tra mỗi lần mở. Nội dung bài học cập nhật riêng ở mục trên, không cần cài lại app.",
                 style = MaterialTheme.typography.bodySmall,
             )
+        }
+    }
+}
+
+@Composable
+private fun AssistSection(a: AssistActions) {
+    // Re-read permission state each time the screen comes back (user returns from system settings).
+    var tick by remember { mutableStateOf(0) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    androidx.compose.runtime.DisposableEffect(lifecycle) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) tick++ }
+        lifecycle.addObserver(obs)
+        onDispose { lifecycle.removeObserver(obs) }
+    }
+    val overlay = remember(tick) { a.canDrawOverlays() }
+    val access = remember(tick) { a.accessibilityOn() }
+    val on = remember(tick) { a.bubbleOn() }
+    Section("Trợ lý nổi trên TradingView") {
+        Text(
+            "Bong bóng mentor nổi trên app khác: hướng dẫn từng bước theo bài đang học, gợi ý câu hỏi, " +
+                "tính khối lượng và vẽ vạch Vào/SL/TP. Không đưa tín hiệu mua bán.",
+            style = MaterialTheme.typography.bodySmall,
+        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Label("1. Hiển thị trên app khác: ${if (overlay) "đã bật" else "chưa bật"}", color = if (overlay) N.Grey else N.Red)
+            if (!overlay) NButton("Cấp quyền", accent = true) { a.openOverlaySettings() }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Label("2. Trợ năng (viền nút, đọc trục giá): ${if (access) "đã bật" else "chưa bật"}", color = if (access) N.Grey else N.Red)
+            if (!access) NButton("Mở") { a.openAccessibilitySettings() }
+        }
+        if (!access) Text(
+            "Nếu Android báo \"Cài đặt bị hạn chế\": bấm \"Thông tin ứng dụng\" bên dưới → nút ⋮ góc trên → " +
+                "\"Cho phép cài đặt bị hạn chế\", rồi bật lại Trợ năng → XAU EBOOK. Bước 2 không bắt buộc.",
+            style = MaterialTheme.typography.bodySmall,
+        )
+        if (!access) NButton("Thông tin ứng dụng") { a.openAppDetails() }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (on) NButton("Tắt bong bóng") { a.stopBubble(); tick++ }
+            else NButton("Bật bong bóng", accent = true, enabled = overlay) { a.startBubble(); tick++ }
         }
     }
 }

@@ -1,0 +1,35 @@
+{
+  "id": "g-w5-l5.1",
+  "lessonId": "w5-l5.1",
+  "title": "Vẽ vùng hỗ trợ / kháng cự",
+  "steps": [
+    {
+      "text": "Khung H1. Mở thanh công cụ vẽ",
+      "target": [
+        "Drawing",
+        "Vẽ",
+        "Tools"
+      ]
+    },
+    {
+      "text": "Chọn Rectangle, vẽ 2 vùng hỗ trợ dưới giá",
+      "target": [
+        "Rectangle",
+        "Hình chữ nhật"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Vẽ 2 vùng kháng cự trên giá",
+      "target": [
+        "Rectangle",
+        "Hình chữ nhật"
+      ],
+      "taskId": "t1"
+    }
+  ],
+  "questions": [
+    "Vùng này có phải hỗ trợ mạnh không, vì sao?",
+    "Giá phá vùng kháng cự thì vùng đó thành gì?"
+  ]
+}

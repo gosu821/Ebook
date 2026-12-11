@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_label">XAU EBOOK – Trợ lý TradingView</string>
+    <string name="accessibility_desc">Chỉ đọc màn hình TradingView để biết bạn đang xem mã nào, khung nào và vị trí các nút, rồi hướng dẫn từng bước theo bài đang học. Với app khác, chỉ ghi nhận tên app để biết bạn đã rời TradingView. Không gửi dữ liệu màn hình ra ngoài; ảnh chụp chỉ dùng trên máy để đọc trục giá.</string>
+</resources>

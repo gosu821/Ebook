@@ -1,0 +1,38 @@
+{
+  "id": "g-w2-l2.3",
+  "lessonId": "w2-l2.3",
+  "title": "Lệnh nào cũng có SL và TP",
+  "steps": [
+    {
+      "text": "Nhập Entry, SL, TP vào thẻ Lệnh của bong bóng, kiểm tra R:R và khối lượng"
+    },
+    {
+      "text": "Trong bảng đặt lệnh, bật Stop Loss và nhập giá SL",
+      "target": [
+        "Stop Loss",
+        "Cắt lỗ"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Bật Take Profit và nhập giá TP",
+      "target": [
+        "Take Profit",
+        "Chốt lời"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Xác nhận lệnh. Sau đó ghi nhật ký lệnh chạm SL hay TP",
+      "target": [
+        "Place",
+        "Đặt lệnh"
+      ],
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "SL của lệnh này đặt ở đâu thì hợp lý?",
+    "Nếu giá chạm SL thì mình mất bao nhiêu USD?"
+  ]
+}

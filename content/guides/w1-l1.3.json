@@ -1,0 +1,37 @@
+{
+  "id": "g-w1-l1.3",
+  "lessonId": "w1-l1.3",
+  "title": "Đọc giá Buy, Sell và spread",
+  "steps": [
+    {
+      "text": "Mở bảng đặt lệnh (nút Buy hoặc Sell)",
+      "target": [
+        "Buy",
+        "Mua"
+      ]
+    },
+    {
+      "text": "Ghi 2 số: giá Sell (bên trái) và giá Buy (bên phải)",
+      "target": [
+        "Sell",
+        "Bán"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Spread = Buy − Sell. Nhập 2 số vào thẻ Lệnh của bong bóng để kiểm tra"
+    },
+    {
+      "text": "Đặt thử mua 1 ounce rồi đóng ngay, xem số âm = spread",
+      "target": [
+        "Buy",
+        "Mua"
+      ],
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "Spread lúc này bao nhiêu USD, có cao hơn bình thường không?",
+    "Vì sao vừa mua xong đã thấy lỗ?"
+  ]
+}

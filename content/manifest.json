@@ -1,10 +1,66 @@
 {
-  "contentVersion": 2,
-  "updatedAt": "2026-12-09",
+  "contentVersion": 3,
+  "updatedAt": "2026-12-11",
   "files": [
     {
       "path": "glossary.json",
       "sha256": "f10238ae336c2a04154ae9e3b7632ecb38c07c1a33b45364c645a690b1fb21ab"
+    },
+    {
+      "path": "guides/w1-l1.1.json",
+      "sha256": "37e8f8b047ba97123e11c2d5d54bd5539e904a1cc0545241c6f2bb6ea33091a9"
+    },
+    {
+      "path": "guides/w1-l1.3.json",
+      "sha256": "bd5f519b662d7995b60b247e6bdd447efe6d726a3142b6547b1e01ea8a6d5b85"
+    },
+    {
+      "path": "guides/w2-l2.1.json",
+      "sha256": "46426d6a5cebae09bd1141789375d9c9aff631de2179f5a452dae549b7240161"
+    },
+    {
+      "path": "guides/w2-l2.2.json",
+      "sha256": "781053b9e22d32c671d8a6c2863b5f9bf9717a087aa69337055020b4f467a48c"
+    },
+    {
+      "path": "guides/w2-l2.3.json",
+      "sha256": "21d86a553d2a1d417255b1c6a356264983b9a7c5ee012391ec711bd51b7d5203"
+    },
+    {
+      "path": "guides/w2-l2.4.json",
+      "sha256": "fff070911bf62f11354b3ba8912cc07ce4b3e56052c073e7f4181d3b5be16659"
+    },
+    {
+      "path": "guides/w2-l2.5.json",
+      "sha256": "15ebc9d813a90223ee48643ebafd05edcbbfeb4f2865e7c3fc0ac824e584ea2e"
+    },
+    {
+      "path": "guides/w2-l2.6.json",
+      "sha256": "934865188d082c851fcb7cfd422064512c00d6fac151cdd8b652962e1d7e4232"
+    },
+    {
+      "path": "guides/w3-practice.json",
+      "sha256": "afa762f4c7937ddf4ccdfbef11dfa9e2f06ade28f64f5001874f554db23fef09"
+    },
+    {
+      "path": "guides/w4-l4.2.json",
+      "sha256": "afb5902837de63c65c67284841f0720eccb4bde92ba8f3262b166a502e5197fc"
+    },
+    {
+      "path": "guides/w5-l5.1.json",
+      "sha256": "9c938044132c44bc45688fba36e8e7adab33739968d25c31f8b5888bd73e6f52"
+    },
+    {
+      "path": "guides/w5-l5.2.json",
+      "sha256": "6541681f03cbf1e9b5eb748ca54c4915bae46be815fff841930b7ef8bc4463b3"
+    },
+    {
+      "path": "guides/w5-l5.3.json",
+      "sha256": "6dc85458581918a0d49af242df10f6bc72fba87879e87de065b8abd3a38836c5"
+    },
+    {
+      "path": "guides/w7-l7.1.json",
+      "sha256": "496c646fb318046efedb024c4feaa18db7b124ed6a1848971a4a4198b90a860b"
     },
     {
       "path": "lessons/w0-guide.json",

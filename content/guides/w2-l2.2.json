@@ -1,0 +1,44 @@
+{
+  "id": "g-w2-l2.2",
+  "lessonId": "w2-l2.2",
+  "title": "Lệnh thị trường và lệnh chờ",
+  "steps": [
+    {
+      "text": "Mở bảng đặt lệnh, chuyển tab Market → Limit",
+      "target": [
+        "Limit",
+        "Giới hạn"
+      ]
+    },
+    {
+      "text": "Đặt Buy Limit thấp hơn giá hiện tại 3 USD",
+      "target": [
+        "Buy",
+        "Mua"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Chuyển sang Stop, đặt Buy Stop cao hơn giá 3 USD",
+      "target": [
+        "Stop",
+        "Dừng"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Mở danh sách lệnh chờ (Orders), hủy 1 lệnh",
+      "target": [
+        "Orders",
+        "Lệnh",
+        "Cancel",
+        "Hủy"
+      ],
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "Buy Limit và Buy Stop khác nhau thế nào?",
+    "Khi nào nên dùng lệnh chờ thay vì vào ngay?"
+  ]
+}

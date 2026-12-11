@@ -13,6 +13,7 @@ object ContentParser {
     fun manifest(text: String): Manifest = decode(Manifest.serializer(), text)
     fun roadmap(text: String): Roadmap = decode(Roadmap.serializer(), text)
     fun lesson(text: String): Lesson = decode(Lesson.serializer(), text)
+    fun guide(text: String): com.gosu821.ebook.guide.Guide = decode(com.gosu821.ebook.guide.Guide.serializer(), text)
     fun glossary(text: String): List<GlossaryEntry> =
         decode(ListSerializer(GlossaryEntry.serializer()), text)
 

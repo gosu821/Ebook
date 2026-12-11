@@ -1,0 +1,49 @@
+{
+  "id": "g-w7-l7.1",
+  "lessonId": "w7-l7.1",
+  "title": "Checklist chiến lược kéo về vùng",
+  "steps": [
+    {
+      "text": "Giờ 20h00–22h15, không có tin USD mạnh",
+      "taskId": "t1"
+    },
+    {
+      "text": "H1 có xu hướng rõ, giá cùng phía EMA 50",
+      "target": [
+        "1h",
+        "1H"
+      ],
+      "taskId": "t2"
+    },
+    {
+      "text": "Giá lùi về vùng hỗ trợ/kháng cự đã vẽ",
+      "taskId": "t3"
+    },
+    {
+      "text": "M15 có nến xác nhận đóng cửa theo xu hướng",
+      "target": [
+        "15m",
+        "15"
+      ],
+      "taskId": "t4"
+    },
+    {
+      "text": "Thẻ Lệnh: SL ngoài vùng 1–2 USD, R:R ≥ 1:1,5",
+      "taskId": "t5"
+    },
+    {
+      "text": "Khối lượng theo 1% → đặt lệnh",
+      "target": [
+        "Buy",
+        "Sell",
+        "Mua",
+        "Bán"
+      ],
+      "taskId": "t6"
+    }
+  ],
+  "questions": [
+    "Setup này đã đủ checklist chưa, còn thiếu điều kiện nào?",
+    "Nếu chỉ thiếu nến xác nhận M15 thì có nên vào không?"
+  ]
+}

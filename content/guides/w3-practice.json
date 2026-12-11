@@ -1,0 +1,32 @@
+{
+  "id": "g-w3-practice",
+  "lessonId": "w3-practice",
+  "title": "Một lệnh demo đúng quy trình",
+  "steps": [
+    {
+      "text": "Viết kế hoạch lệnh (mẫu ở bài Mẫu kế hoạch lệnh)",
+      "taskId": "t1"
+    },
+    {
+      "text": "Thẻ Lệnh: Entry/SL/TP → rủi ro ~1%, R:R ≥ 1:1,5",
+      "taskId": "t2"
+    },
+    {
+      "text": "Hỏi mentor chấm kế hoạch trước khi bấm",
+      "taskId": "t3"
+    },
+    {
+      "text": "Đặt lệnh có SL, TP như kế hoạch",
+      "target": [
+        "Buy",
+        "Sell",
+        "Mua",
+        "Bán"
+      ]
+    }
+  ],
+  "questions": [
+    "Chấm giúp mình kế hoạch lệnh này",
+    "Mình có đang vào lệnh vì sợ lỡ cơ hội không?"
+  ]
+}

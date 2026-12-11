@@ -1,6 +1,12 @@
 package com.gosu821.ebook
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
+import com.gosu821.ebook.assist.BubbleService
+import com.gosu821.ebook.ui.nav.AssistActions
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
@@ -34,6 +40,9 @@ import okhttp3.OkHttpClient
 import java.io.File
 
 class MainActivity : ComponentActivity() {
+    /** Route to open from the bubble ("Hỏi"), consumed by AppNav. */
+    private val deepLink = androidx.compose.runtime.mutableStateOf<String?>(null)
+
     private val client by lazy { OkHttpClient() }
     private val syncSettings by lazy { SyncSettings(applicationContext) }
     private val installer by lazy { ApkInstaller(applicationContext, client) }
@@ -100,7 +109,30 @@ class MainActivity : ComponentActivity() {
             setEink = { on -> N.eink = on; prefs.edit().putBoolean("eink", on).apply() },
             setAutoSync = { min -> prefs.edit().putInt("auto_sync_min", min).apply(); appVm.setAutoSync(min) },
             openUrl = { url -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) },
+            assist = AssistActions(
+                canDrawOverlays = { Settings.canDrawOverlays(this) },
+                accessibilityOn = { isAccessibilityOn() },
+                bubbleOn = { BubbleService.running },
+                openOverlaySettings = {
+                    startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+                },
+                openAccessibilitySettings = { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
+                openAppDetails = {
+                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                },
+                startBubble = {
+                    if (Build.VERSION.SDK_INT >= 33 &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+                    BubbleService.start(this)
+                    moveTaskToBack(true)
+                },
+                stopBubble = { BubbleService.stop(this) },
+            ),
+            deepLink = { deepLink.value },
+            deepLinkHandled = { deepLink.value = null },
         )
+        handleIntent(intent)
         appVm.setAutoSync(prefs.getInt("auto_sync_min", 15))
         N.eink = prefs.getBoolean("eink", false)
         setContent { XauTheme { AppNav(appVm, mentorVm, actions) } }
@@ -114,10 +146,32 @@ class MainActivity : ComponentActivity() {
         startActivity(Intent.createChooser(send, "Hỏi mentor qua…"))
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        val q = intent?.getStringExtra(EXTRA_QUESTION) ?: return
+        val lesson = intent.getStringExtra(EXTRA_LESSON)
+        deepLink.value = "mentor?lesson=${lesson.orEmpty()}&q=${Uri.encode(q)}"
+        intent.removeExtra(EXTRA_QUESTION)
+    }
+
+    private fun isAccessibilityOn(): Boolean {
+        val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+        return enabled.split(':').any { it.startsWith("$packageName/") && it.endsWith("TvAccessibilityService") }
+    }
+
     override fun onResume() {
         super.onResume()
         mentorVm.reloadProviders()
         appVm.syncNowAsync()
+    }
+
+    companion object {
+        const val EXTRA_QUESTION = "mentor_question"
+        const val EXTRA_LESSON = "mentor_lesson"
     }
 }
 

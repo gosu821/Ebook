@@ -1,0 +1,36 @@
+{
+  "id": "g-w5-l5.2",
+  "lessonId": "w5-l5.2",
+  "title": "Thêm EMA 50",
+  "steps": [
+    {
+      "text": "Mở Indicators (fx)",
+      "target": [
+        "Indicators",
+        "Chỉ báo",
+        "fx"
+      ]
+    },
+    {
+      "text": "Tìm EMA, chọn Moving Average Exponential",
+      "target": [
+        "Exponential",
+        "EMA"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Cài đặt Length = 50",
+      "target": [
+        "Settings",
+        "Cài đặt",
+        "Length"
+      ],
+      "taskId": "t1"
+    }
+  ],
+  "questions": [
+    "Giá nằm trên EMA 50 nói lên điều gì?",
+    "EMA 50 và đỉnh/đáy H1 có cùng kết luận xu hướng không?"
+  ]
+}

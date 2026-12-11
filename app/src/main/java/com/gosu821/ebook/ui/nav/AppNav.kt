@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -59,6 +60,21 @@ class AppActions(
     val setEink: (Boolean) -> Unit,
     val setAutoSync: (Int) -> Unit,
     val openUrl: (String) -> Unit,
+    val assist: AssistActions,
+    val deepLink: () -> String?,
+    val deepLinkHandled: () -> Unit,
+)
+
+/** Permissions and switches for the floating assistant (Settings → Trợ lý nổi). */
+class AssistActions(
+    val canDrawOverlays: () -> Boolean,
+    val accessibilityOn: () -> Boolean,
+    val bubbleOn: () -> Boolean,
+    val openOverlaySettings: () -> Unit,
+    val openAccessibilitySettings: () -> Unit,
+    val openAppDetails: () -> Unit,
+    val startBubble: () -> Unit,
+    val stopBubble: () -> Unit,
 )
 
 private data class Tab(val route: String, val label: String, val icon: DotIconKind)
@@ -77,6 +93,10 @@ fun AppNav(vm: AppViewModel, mentor: MentorViewModel, actions: AppActions) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route.orEmpty()
+    val link = actions.deepLink()
+    LaunchedEffect(link) {
+        if (link != null) { nav.navigate(link); actions.deepLinkHandled() }
+    }
 
     fun go(r: String) = nav.navigate(r) {
         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
@@ -130,15 +150,21 @@ fun AppNav(vm: AppViewModel, mentor: MentorViewModel, actions: AppActions) {
                 else LessonScreen(lesson, s, vm, openMentor = { nav.navigate("mentor?lesson=$it") }, shareToApp = actions.shareLesson, openUrl = actions.openUrl)
             }
             composable(
-                "mentor?lesson={lesson}",
-                arguments = listOf(navArgument("lesson") { type = NavType.StringType; nullable = true; defaultValue = null }),
+                "mentor?lesson={lesson}&q={q}",
+                arguments = listOf(
+                    navArgument("lesson") { type = NavType.StringType; nullable = true; defaultValue = null },
+                    navArgument("q") { type = NavType.StringType; nullable = true; defaultValue = null },
+                ),
             ) { back ->
-                MentorScreen(s, mentor, back.arguments?.getString("lesson"), actions.shareText) { nav.navigate("settings") }
+                MentorScreen(
+                    s, mentor, back.arguments?.getString("lesson")?.takeIf { it.isNotEmpty() }, actions.shareText,
+                    initialQuestion = back.arguments?.getString("q"),
+                ) { nav.navigate("settings") }
             }
             composable("settings") {
                 SettingsScreen(
                     s, vm, mentor, actions.token(), actions.saveToken, actions.versionName,
-                    actions.installUpdate, actions.exportProgress, actions.setEink, actions.setAutoSync,
+                    actions.installUpdate, actions.exportProgress, actions.setEink, actions.setAutoSync, actions.assist,
                 )
             }
         }

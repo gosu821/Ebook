@@ -1,0 +1,27 @@
+{
+  "id": "g-w2-l2.5",
+  "lessonId": "w2-l2.5",
+  "title": "Tính khối lượng theo quy tắc 1%",
+  "steps": [
+    {
+      "text": "Thẻ Lệnh: nhập Entry và SL, giữ rủi ro 1% của 1.000 USD = 10 USD",
+      "taskId": "t2"
+    },
+    {
+      "text": "Đọc số ounce gợi ý. Nhập đúng số này vào bảng đặt lệnh",
+      "target": [
+        "Units",
+        "Quantity",
+        "Số lượng"
+      ]
+    },
+    {
+      "text": "Ghi vào nhật ký: rủi ro bao nhiêu USD trước khi bấm",
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "Entry 4.200, SL 4.195 thì được vào bao nhiêu ounce với rủi ro 10 USD?",
+    "Vì sao không tăng khối lượng sau khi thua?"
+  ]
+}

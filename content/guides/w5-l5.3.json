@@ -1,0 +1,31 @@
+{
+  "id": "g-w5-l5.3",
+  "lessonId": "w5-l5.3",
+  "title": "Thêm RSI 14",
+  "steps": [
+    {
+      "text": "Mở Indicators (fx)",
+      "target": [
+        "Indicators",
+        "Chỉ báo",
+        "fx"
+      ]
+    },
+    {
+      "text": "Tìm Relative Strength Index",
+      "target": [
+        "Relative Strength",
+        "RSI"
+      ],
+      "taskId": "t1"
+    },
+    {
+      "text": "Tìm 3 lần RSI trên 70 tuần qua, ghi giá đi tiếp hay quay đầu",
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "RSI trên 70 có nghĩa là phải bán không?",
+    "Vì sao RSI dễ báo sai khi xu hướng mạnh?"
+  ]
+}

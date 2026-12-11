@@ -86,4 +86,6 @@ data class ContentSet(
     val lessons: Map<String, Lesson>,
     val glossary: List<GlossaryEntry>,
     val mentorPrompt: String,
+    /** Step-by-step TradingView guides, by lesson id. */
+    val guides: Map<String, com.gosu821.ebook.guide.Guide> = emptyMap(),
 )

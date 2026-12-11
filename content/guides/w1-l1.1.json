@@ -1,0 +1,46 @@
+{
+  "id": "g-w1-l1.1",
+  "lessonId": "w1-l1.1",
+  "title": "Mở Paper Trading trên TradingView",
+  "steps": [
+    {
+      "text": "Ô tìm kiếm phía trên: gõ XAUUSD, chọn OANDA:XAUUSD",
+      "target": [
+        "Search",
+        "Tìm",
+        "Symbol"
+      ],
+      "taskId": "t2"
+    },
+    {
+      "text": "Mở bảng giao dịch: nút Trade / Trading Panel",
+      "target": [
+        "Trade",
+        "Trading Panel",
+        "Giao dịch"
+      ]
+    },
+    {
+      "text": "Chọn Paper Trading → Connect",
+      "target": [
+        "Paper Trading",
+        "Connect",
+        "Kết nối"
+      ],
+      "taskId": "t3"
+    },
+    {
+      "text": "Bánh răng cạnh tên tài khoản → Reset → số dư 1.000 USD",
+      "target": [
+        "Reset",
+        "Settings",
+        "Cài đặt"
+      ],
+      "taskId": "t4"
+    }
+  ],
+  "questions": [
+    "Paper Trading khác tài khoản thật ở điểm nào?",
+    "Vì sao nên đặt số dư demo 1.000 USD chứ không phải 100.000?"
+  ]
+}

@@ -24,6 +24,11 @@ class SeedContentTest {
         val notes = set.lessons.values.filter { it.kind == LessonKind.NOTE }
         assertTrue(notes.all { it.source?.url?.startsWith("https://www.babypips.com/") == true })
         assertTrue(notes.all { it.source!!.level in BABYPIPS_LEVELS })
+        assertTrue(set.guides.size >= 10)
+        set.guides.values.forEach { g ->
+            val tasks = set.lessons.getValue(g.lessonId).tasks.map { it.id }
+            assertTrue(g.steps.all { it.taskId == null || it.taskId in tasks })
+        }
     }
 
     @Test

@@ -86,3 +86,18 @@ def test_bad_block_type_fails(tmp_path):
     (root / "lessons" / "a.json").write_text(json.dumps(bad), encoding="utf-8")
     build_manifest.build(root, today="2026-12-09")
     assert any("weird" in e for e in validate_content.validate(root))
+
+
+def test_guide_checks_lesson_and_task(tmp_path):
+    import shutil
+    root = tmp_path / "content"
+    shutil.copytree(pathlib.Path(__file__).resolve().parent.parent / "content", root)
+    (root / "guides" / "bad.json").write_text(json.dumps({
+        "id": "g-bad", "lessonId": "w1-l1.1", "title": "x",
+        "steps": [{"text": "a", "taskId": "t99"}, {"text": "", "target": "Buy"}],
+    }), encoding="utf-8")
+    build_manifest.build(root)
+    errs = validate_content.validate(root)
+    assert any("t99" in e for e in errs)
+    assert any("thiếu text" in e for e in errs)
+    assert any("target" in e for e in errs)

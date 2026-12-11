@@ -1,0 +1,26 @@
+{
+  "id": "g-w2-l2.6",
+  "lessonId": "w2-l2.6",
+  "title": "Kiểm tra R:R trước khi vào",
+  "steps": [
+    {
+      "text": "Thẻ Lệnh: nhập Entry, SL, TP"
+    },
+    {
+      "text": "R:R dưới 1:1,5 → bỏ lệnh, tìm điểm vào khác",
+      "taskId": "t2"
+    },
+    {
+      "text": "Xem lại lệnh cũ trong lịch sử, tính R:R từng lệnh",
+      "target": [
+        "History",
+        "Lịch sử"
+      ],
+      "taskId": "t1"
+    }
+  ],
+  "questions": [
+    "Thắng 40% số lệnh thì cần R:R tối thiểu bao nhiêu để không lỗ?",
+    "R:R của kế hoạch này có đạt 1:1,5 không?"
+  ]
+}

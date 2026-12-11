@@ -1,0 +1,31 @@
+{
+  "id": "g-w4-l4.2",
+  "lessonId": "w4-l4.2",
+  "title": "Xem 2 khung thời gian",
+  "steps": [
+    {
+      "text": "Đổi khung thời gian sang 1h (H1)",
+      "target": [
+        "1h",
+        "1H",
+        "60"
+      ]
+    },
+    {
+      "text": "Ghi: H1 đang lên / xuống / ngang",
+      "taskId": "t2"
+    },
+    {
+      "text": "Đổi sang 15m (M15), ghi tương tự",
+      "target": [
+        "15m",
+        "15"
+      ],
+      "taskId": "t2"
+    }
+  ],
+  "questions": [
+    "H1 và M15 ngược chiều nhau thì nên làm gì?",
+    "Khung nào dùng để tìm xu hướng, khung nào để vào lệnh?"
+  ]
+}

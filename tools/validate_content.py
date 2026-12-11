@@ -50,6 +50,28 @@ def _check_lesson(rel: str, data, errors: list):
     return data.get("id")
 
 
+def _check_guide(rel: str, data, lessons: dict, errors: list):
+    if not isinstance(data, dict):
+        errors.append(f"{rel}: phải là object")
+        return
+    for field in ("id", "lessonId", "title", "steps"):
+        if field not in data:
+            errors.append(f"{rel}: thiếu trường '{field}'")
+    lesson = lessons.get(data.get("lessonId"))
+    if lesson is None:
+        errors.append(f"{rel}: lessonId '{data.get('lessonId')}' không có bài tương ứng")
+    task_ids = {t.get("id") for t in (lesson or {}).get("tasks", [])}
+    if not data.get("steps"):
+        errors.append(f"{rel}: chưa có bước nào")
+    for i, st in enumerate(data.get("steps", [])):
+        if not isinstance(st.get("text"), str) or not st["text"].strip():
+            errors.append(f"{rel}: bước {i + 1} thiếu text")
+        if "target" in st and not (isinstance(st["target"], list) and all(isinstance(t, str) and t for t in st["target"])):
+            errors.append(f"{rel}: bước {i + 1} target phải là danh sách chữ")
+        if "taskId" in st and st["taskId"] not in task_ids:
+            errors.append(f"{rel}: bước {i + 1} taskId '{st['taskId']}' không có trong bài")
+
+
 def validate(root: pathlib.Path) -> list:
     root = pathlib.Path(root)
     errors: list = []
@@ -70,6 +92,7 @@ def validate(root: pathlib.Path) -> list:
                 errors.append(f"{path}: sha256 không khớp manifest (chạy tools/build_manifest.py)")
 
     ids: dict = {}
+    lessons: dict = {}
     for folder in ("lessons", "notes"):
         for p in sorted((root / folder).glob("*.json")):
             rel = p.relative_to(root).as_posix()
@@ -81,6 +104,18 @@ def validate(root: pathlib.Path) -> list:
                 if lid in ids:
                     errors.append(f"{rel}: id '{lid}' trùng với {ids[lid]}")
                 ids[lid] = rel
+                lessons[lid] = data
+
+    guide_ids = set()
+    for p in sorted((root / "guides").glob("*.json")):
+        rel = p.relative_to(root).as_posix()
+        data = _load(p, errors)
+        if data is None:
+            continue
+        _check_guide(rel, data, lessons, errors)
+        if data.get("id") in guide_ids:
+            errors.append(f"{rel}: id '{data.get('id')}' bị trùng")
+        guide_ids.add(data.get("id"))
 
     roadmap = _load(root / "roadmap.json", errors) if (root / "roadmap.json").exists() else None
     if roadmap is None:
