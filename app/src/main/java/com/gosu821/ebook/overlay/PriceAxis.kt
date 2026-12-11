@@ -38,25 +38,30 @@ object PriceAxis {
 
     /**
      * Fits price→y from labels in the right-hand price column ([axisFraction] of [screenWidth]).
-     * Needs 3+ labels that agree; drops outliers; price must go up as y goes down. Null when unsure.
+     * Tries the line through every pair of labels and keeps the one most labels agree with, so a
+     * misread number cannot pull it off. Needs 3+ agreeing labels and price rising as y goes up.
      */
     fun fit(labels: List<AxisLabel>, screenWidth: Int, axisFraction: Float = 0.2f): PriceMapper? {
         val minX = screenWidth * (1 - axisFraction)
-        var pts = labels.filter { it.centerX >= minX }
+        val pts = labels.filter { it.centerX >= minX }
             .mapNotNull { l -> parsePrice(l.text)?.takeIf { it > 0 }?.let { it to l.centerY.toDouble() } }
             .distinctBy { it.first }
         if (pts.size < 3) return null
-        repeat(3) {
-            val m = regress(pts) ?: return null
-            val res = pts.map { abs(m.slope * it.first + m.intercept - it.second) }
-            val worst = res.indices.maxBy { res[it] }
-            val spacing = (pts.maxOf { it.second } - pts.minOf { it.second }) / pts.size
-            if (res[worst] <= spacing * 0.25 || pts.size <= 3) {
-                return m.takeIf { it.slope < 0 && res.max() <= spacing * 0.25 }
-            }
-            pts = pts.filterIndexed { i, _ -> i != worst }
+        val ys = pts.map { it.second }.sorted()
+        val gaps = ys.zipWithNext { a, b -> b - a }.filter { it > 1 }.sorted()
+        val tol = maxOf(4.0, (gaps.getOrNull(gaps.size / 2) ?: return null) * 0.25)
+        var best: List<Pair<Double, Double>> = emptyList()
+        for (i in pts.indices) for (j in i + 1 until pts.size) {
+            val (p1, y1) = pts[i]
+            val (p2, y2) = pts[j]
+            if (p1 == p2) continue
+            val slope = (y2 - y1) / (p2 - p1)
+            if (slope >= 0) continue
+            val inliers = pts.filter { abs(slope * (it.first - p1) + y1 - it.second) <= tol }
+            if (inliers.size > best.size) best = inliers
         }
-        return regress(pts)?.takeIf { it.slope < 0 }
+        if (best.size < 3) return null
+        return regress(best)?.takeIf { it.slope < 0 }
     }
 
     private fun regress(pts: List<Pair<Double, Double>>): PriceMapper? {
