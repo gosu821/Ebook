@@ -34,6 +34,7 @@ import com.gosu821.ebook.ui.nav.AppActions
 import com.gosu821.ebook.ui.nav.AppNav
 import com.gosu821.ebook.ui.theme.N
 import com.gosu821.ebook.ui.theme.XauTheme
+import com.gosu821.ebook.assist.AssistSwitch
 import com.gosu821.ebook.update.ApkInstaller
 import com.gosu821.ebook.widget.LessonWidget
 import kotlinx.coroutines.flow.filterNotNull
@@ -140,7 +141,7 @@ class MainActivity : ComponentActivity() {
                     BubbleService.start(this)
                     moveTaskToBack(true)
                 },
-                stopBubble = { BubbleService.stop(this) },
+                stopBubble = { AssistSwitch.off(this) },
             ),
             deepLink = { deepLink.value },
             deepLinkHandled = { deepLink.value = null },
@@ -170,7 +171,30 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
+    /** Widget "BẬT TRỢ LÝ": bubble + Accessibility together. */
+    private fun turnAssistOn() {
+        if (!Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "Cho phép hiển thị trên app khác, rồi bấm bật lại.", Toast.LENGTH_LONG).show()
+            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            return
+        }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        BubbleService.start(this)
+        if (!isAccessibilityOn() && !AssistSwitch.enableAccessibility(this)) {
+            Toast.makeText(this, "Bật \"XAU EBOOK – Trợ lý TradingView\" trong Trợ năng.", Toast.LENGTH_LONG).show()
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            return
+        }
+        moveTaskToBack(true)
+    }
+
     private fun handleIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_ASSIST_ON, false) == true) {
+            intent.removeExtra(EXTRA_ASSIST_ON)
+            turnAssistOn()
+        }
         val q = intent?.getStringExtra(EXTRA_QUESTION) ?: return
         val lesson = intent.getStringExtra(EXTRA_LESSON)
         deepLink.value = "mentor?lesson=${lesson.orEmpty()}&q=${Uri.encode(q)}"
@@ -189,6 +213,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        const val EXTRA_ASSIST_ON = "assist_on"
         const val EXTRA_QUESTION = "mentor_question"
         const val EXTRA_LESSON = "mentor_lesson"
     }

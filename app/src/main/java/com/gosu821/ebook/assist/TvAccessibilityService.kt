@@ -21,9 +21,22 @@ class TvAccessibilityService : AccessibilityService() {
     private var lastScan = 0L
     private var inTv = false
 
+    override fun onUnbind(intent: android.content.Intent?): Boolean {
+        AssistHub.accessibilityOn.value = false
+        AssistHub.screenshotter = null
+        instance = null
+        return super.onUnbind(intent)
+    }
+
     override fun onServiceConnected() {
+        instance = this
         AssistHub.accessibilityOn.value = true
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) AssistHub.screenshotter = { screenshot() }
+    }
+
+    companion object {
+        /** The running service, so the app can switch it off (disableSelf). */
+        @Volatile var instance: TvAccessibilityService? = null
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {

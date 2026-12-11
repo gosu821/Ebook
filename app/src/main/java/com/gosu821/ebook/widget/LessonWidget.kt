@@ -7,10 +7,10 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.os.Build
 import android.widget.RemoteViews
 import com.gosu821.ebook.MainActivity
 import com.gosu821.ebook.R
+import com.gosu821.ebook.assist.AssistSwitch
 import com.gosu821.ebook.assist.BubbleService
 
 /** Home-screen widget: current lesson (long titles scroll) and an on/off switch for the floating assistant. */
@@ -44,15 +44,17 @@ object LessonWidget {
                 R.id.widget_root,
                 PendingIntent.getActivity(context, 10, Intent(context, MainActivity::class.java), flags),
             )
+            // Off: bubble + Accessibility off right here. On: through the app, which may need to open Settings.
             val toggle = if (on) {
-                PendingIntent.getService(
+                PendingIntent.getBroadcast(
                     context, 11,
-                    Intent(context, BubbleService::class.java).setAction(BubbleService.ACTION_STOP), flags,
+                    Intent(context, LessonWidgetProvider::class.java).setAction(LessonWidgetProvider.ACTION_OFF), flags,
                 )
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                PendingIntent.getForegroundService(context, 12, Intent(context, BubbleService::class.java), flags)
             } else {
-                PendingIntent.getService(context, 12, Intent(context, BubbleService::class.java), flags)
+                PendingIntent.getActivity(
+                    context, 12,
+                    Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_ASSIST_ON, true), flags,
+                )
             }
             setOnClickPendingIntent(R.id.widget_toggle, toggle)
         }
@@ -62,4 +64,13 @@ object LessonWidget {
 
 class LessonWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, mgr: AppWidgetManager, ids: IntArray) = LessonWidget.render(context, mgr, ids)
+
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == ACTION_OFF) {
+            AssistSwitch.off(context)
+            LessonWidget.refresh(context)
+        } else super.onReceive(context, intent)
+    }
+
+    companion object { const val ACTION_OFF = "com.gosu821.ebook.ASSIST_OFF" }
 }

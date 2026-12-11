@@ -13,8 +13,8 @@ android {
         applicationId = "com.gosu821.ebook"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.6.1"
+        versionCode = 8
+        versionName = "0.6.2"
     }
 
     // Release signing comes from CI secrets (see docs/RELEASE.md); local builds stay unsigned/debug.

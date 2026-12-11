@@ -329,8 +329,14 @@ private fun AssistSection(a: AssistActions) {
             style = MaterialTheme.typography.bodySmall,
         )
         if (!access) NButton("Thông tin ứng dụng") { a.openAppDetails() }
+        Text(
+            "Tắt trợ lý (nút ở đây hoặc widget) tắt luôn Trợ năng, để dùng app ngân hàng. Bật lại từ widget: " +
+                "Android bắt bạn tự bật Trợ năng, trừ khi cấp quyền 1 lần qua máy tính: " +
+                "adb shell pm grant com.gosu821.ebook android.permission.WRITE_SECURE_SETTINGS",
+            style = MaterialTheme.typography.bodySmall,
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (on) NButton("Tắt bong bóng") { a.stopBubble(); tick++ }
+            if (on) NButton("Tắt trợ lý (cả Trợ năng)") { a.stopBubble(); tick++ }
             else NButton("Bật bong bóng", accent = true, enabled = overlay) { a.startBubble(); tick++ }
         }
     }
