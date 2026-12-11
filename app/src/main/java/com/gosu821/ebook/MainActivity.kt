@@ -35,6 +35,8 @@ import com.gosu821.ebook.ui.nav.AppNav
 import com.gosu821.ebook.ui.theme.N
 import com.gosu821.ebook.ui.theme.XauTheme
 import com.gosu821.ebook.update.ApkInstaller
+import com.gosu821.ebook.widget.LessonWidget
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import java.io.File
@@ -46,6 +48,7 @@ class MainActivity : ComponentActivity() {
     private val client by lazy { OkHttpClient() }
     private val syncSettings by lazy { SyncSettings(applicationContext) }
     private val installer by lazy { ApkInstaller(applicationContext, client) }
+    private val notifier by lazy { com.gosu821.ebook.update.UpdateNotifier(applicationContext) }
     private val versionName by lazy {
         runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "0.0.0"
     }
@@ -93,11 +96,21 @@ class MainActivity : ComponentActivity() {
                         installer.openInstallPermissionSettings()
                         return@let
                     }
-                    Toast.makeText(this, "Đang tải bản ${u.tag}…", Toast.LENGTH_SHORT).show()
+                    if (appVm.state.value?.downloadPercent != null) return@let
+                    if (Build.VERSION.SDK_INT >= 33 &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+                    appVm.setDownloadPercent(-1)
                     lifecycleScope.launch {
-                        installer.downloadAndInstall(u).onFailure {
-                            Toast.makeText(this@MainActivity, it.message ?: "Lỗi tải bản cập nhật", Toast.LENGTH_LONG).show()
+                        installer.downloadAndInstall(u) { pct ->
+                            appVm.setDownloadPercent(pct ?: -1)
+                            notifier.progress(u.tag, pct)
+                        }.onSuccess { notifier.done(u.tag) }.onFailure {
+                            val msg = it.message ?: "Lỗi tải bản cập nhật"
+                            notifier.failed(msg)
+                            Toast.makeText(this@MainActivity, msg, Toast.LENGTH_LONG).show()
                         }
+                        appVm.setDownloadPercent(null)
                     }
                 }
             },
@@ -135,6 +148,12 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
         appVm.setAutoSync(prefs.getInt("auto_sync_min", 15))
         N.eink = prefs.getBoolean("eink", false)
+        lifecycleScope.launch {
+            appVm.state.filterNotNull().collect { st ->
+                val l = st.currentLessonId?.let { st.content.lessons[it] }
+                LessonWidget.save(applicationContext, l?.let { "${it.id} · ${it.title}" })
+            }
+        }
         setContent { XauTheme { AppNav(appVm, mentorVm, actions) } }
     }
 

@@ -30,13 +30,31 @@ class ApkInstaller(private val context: Context, private val client: OkHttpClien
         context.startActivity(intent)
     }
 
-    suspend fun downloadAndInstall(info: ReleaseInfo): Result<Unit> = withContext(Dispatchers.IO) {
+    /** [onProgress] gets 0..100 as bytes arrive, or null when the server gives no size. */
+    suspend fun downloadAndInstall(info: ReleaseInfo, onProgress: (Int?) -> Unit = {}): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             val dir = File(context.cacheDir, "updates").apply { mkdirs() }
             val file = File(dir, "xau-ebook-${info.tag}.apk")
             client.newCall(Request.Builder().url(info.apkUrl).build()).execute().use { r ->
                 check(r.isSuccessful) { "Tải bản cập nhật thất bại (mã ${r.code})" }
-                file.outputStream().use { out -> r.body!!.byteStream().copyTo(out) }
+                val body = r.body!!
+                val total = body.contentLength()
+                var read = 0L
+                var last = -2
+                onProgress(downloadPercent(0, total))
+                file.outputStream().use { out ->
+                    body.byteStream().use { input ->
+                        val buf = ByteArray(32 * 1024)
+                        while (true) {
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            out.write(buf, 0, n)
+                            read += n
+                            val pct = downloadPercent(read, total)
+                            if (pct != last) { last = pct ?: -1; onProgress(pct) }
+                        }
+                    }
+                }
             }
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
             val intent = Intent(Intent.ACTION_VIEW).apply {

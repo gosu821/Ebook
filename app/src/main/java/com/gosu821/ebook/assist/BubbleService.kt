@@ -117,6 +117,7 @@ class BubbleService : Service() {
             }
         }
         running = true
+        com.gosu821.ebook.widget.LessonWidget.refresh(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -280,6 +281,7 @@ class BubbleService : Service() {
 
     override fun onDestroy() {
         running = false
+        com.gosu821.ebook.widget.LessonWidget.refresh(this)
         axisJob?.cancel()
         scope.cancel()
         removeView(panel); removeView(dot); removeView(layer)

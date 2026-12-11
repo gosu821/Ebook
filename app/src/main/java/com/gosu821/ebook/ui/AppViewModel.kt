@@ -36,6 +36,8 @@ data class UiState(
     val autoSyncMinutes: Int = 0,
     val updateStatus: String? = null,
     val checkingUpdate: Boolean = false,
+    /** Update download: null = not downloading, -1 = size unknown, else 0..100. */
+    val downloadPercent: Int? = null,
 )
 
 class AppViewModel(
@@ -130,6 +132,8 @@ class AppViewModel(
     }
 
     fun checkAppUpdateAsync() = viewModelScope.launch { checkAppUpdate() }
+
+    fun setDownloadPercent(p: Int?) = _state.update { it?.copy(downloadPercent = p) }
 
     fun dismissBanner() = _state.update { it?.copy(newLessonsBanner = 0) }
 

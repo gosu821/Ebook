@@ -279,8 +279,13 @@ fun SettingsScreen(
             s.update?.let { u ->
                 if (u.notes.isNotBlank()) NCard { MarkdownText(u.notes) }
             }
+            s.downloadPercent?.let { pct ->
+                Label(if (pct < 0) "Đang tải bản cập nhật…" else "Đang tải $pct%", color = N.Red)
+                if (pct < 0) androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth(), color = N.Red, trackColor = N.Line)
+                else androidx.compose.material3.LinearProgressIndicator(progress = { pct / 100f }, modifier = Modifier.fillMaxWidth(), color = N.Red, trackColor = N.Line)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                s.update?.let { u -> NButton("Tải & cài ${u.tag}", accent = true) { installUpdate() } }
+                s.update?.let { u -> NButton(if (s.downloadPercent != null) "Đang tải…" else "Tải & cài ${u.tag}", accent = true, enabled = s.downloadPercent == null) { installUpdate() } }
                 NButton(if (s.checkingUpdate) "Đang kiểm tra…" else "Kiểm tra bản mới", enabled = !s.checkingUpdate) { vm.checkAppUpdateAsync() }
             }
             Text(
