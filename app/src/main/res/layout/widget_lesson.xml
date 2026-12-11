@@ -33,7 +33,8 @@
         <requestFocus />
     </TextView>
 
-    <View
+    <!-- RemoteViews cannot inflate a plain View; FrameLayout is allowed. -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />

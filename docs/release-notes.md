@@ -1,4 +1,5 @@
-**XAU EBOOK 0.6.0 – Tiến độ cập nhật + widget**
+**XAU EBOOK 0.6.1 – Sửa widget + chọn bài trong bong bóng**
 
-- Tải bản cập nhật OTA giờ hiện **phần trăm**: thanh tiến độ trong Cài đặt và thông báo trên thanh trạng thái.
-- **Widget màn hình chính**: tên bài đang học (dài thì chữ chạy) và nút **Bật/Tắt trợ lý** nổi. Giữ màn hình chính → Widget → XAU EBOOK.
+- Sửa lỗi widget "Can't load widget".
+- Bong bóng, thẻ **Bước**: chọn bài muốn được hướng dẫn (kể cả bài đã học xong), hoặc để **Tự động** theo bài bạn đang mở trong app.
+- Bài đã xong có nút **Học lại từ bước 1**.

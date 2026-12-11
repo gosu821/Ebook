@@ -55,6 +55,14 @@ class BubbleState {
     var content by mutableStateOf<ContentSet?>(null)
     var progress by mutableStateOf(Progress())
     var guideSteps by mutableStateOf<Map<String, Set<Int>>>(emptyMap())
+    /** Lesson picked by hand in the bubble; null = automatic. */
+    var chosen by mutableStateOf<String?>(null)
+    /** Lesson last opened in the app (automatic mode follows it). */
+    var viewing by mutableStateOf<String?>(null)
+    /** Lessons whose guide was restarted: steps count as done only when ticked in the bubble. */
+    var restarted by mutableStateOf<Set<String>>(emptySet())
+    /** Saves chosen/restarted; set by the service. */
+    var persist: () -> Unit = {}
 
     var side by mutableStateOf(Side.BUY)
     var entry by mutableStateOf("")
@@ -69,13 +77,14 @@ class BubbleState {
     val guide: Guide?
         get() {
             val c = content ?: return null
+            (chosen ?: viewing)?.let { id -> c.guides[id]?.let { return it } }
             val order = c.roadmap.phases.flatMap { it.lessonIds }
             return GuideEngine.guideFor(order, ProgressRules.currentLessonId(c.roadmap, progress), progress.doneLessons, c.guides)
         }
 
     /** Steps done: ticked in the bubble, or their lesson task is already done. */
     fun doneSteps(g: Guide): Set<Int> = guideSteps[g.id].orEmpty() +
-        g.steps.indices.filter { i -> g.steps[i].taskId?.let { Progress.key(g.lessonId, it) in progress.doneTasks } == true }
+        if (g.lessonId in restarted) emptyList() else g.steps.indices.filter { i -> g.steps[i].taskId?.let { Progress.key(g.lessonId, it) in progress.doneTasks } == true }
 }
 
 /**
@@ -105,6 +114,8 @@ class BubbleService : Service() {
         if (!Settings.canDrawOverlays(this)) { stopSelf(); return }
         owner.start()
         loadPrefs()
+        state.persist = ::savePrefs
+        prefs.registerOnSharedPreferenceChangeListener(prefListener)
         addLayer()
         addDot()
         scope.launch { AssistHub.screen.collectLatest { state.screen = it } }
@@ -265,7 +276,14 @@ class BubbleService : Service() {
         }
     }
 
+    private val prefListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, key ->
+        if (key == "viewing") state.viewing = p.getString("viewing", null)
+    }
+
     private fun loadPrefs() {
+        state.chosen = prefs.getString("chosen", null)
+        state.viewing = prefs.getString("viewing", null)
+        state.restarted = prefs.getStringSet("restarted", emptySet()).orEmpty()
         state.balance = prefs.getString("balance", "1000") ?: "1000"
         state.riskPct = prefs.getString("risk", "1") ?: "1"
         state.guideSteps = prefs.all.filterKeys { it.startsWith("steps:") }
@@ -274,13 +292,17 @@ class BubbleService : Service() {
     }
 
     private fun savePrefs() {
-        prefs.edit().putString("balance", state.balance).putString("risk", state.riskPct).apply()
+        prefs.edit().putString("balance", state.balance).putString("risk", state.riskPct)
+            .putString("chosen", state.chosen).putStringSet("restarted", state.restarted).also { e ->
+                prefs.all.keys.filter { it.startsWith("steps:") && it.removePrefix("steps:") !in state.guideSteps }.forEach { e.remove(it) }
+            }.apply()
     }
 
     private fun removeView(v: View?) { if (v != null) runCatching { wm.removeView(v) } }
 
     override fun onDestroy() {
         running = false
+        prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
         com.gosu821.ebook.widget.LessonWidget.refresh(this)
         axisJob?.cancel()
         scope.cancel()

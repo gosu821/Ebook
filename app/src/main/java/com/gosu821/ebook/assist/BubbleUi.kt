@@ -4,6 +4,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -118,8 +122,52 @@ fun BubblePanel(
 }
 
 @Composable
+private fun LessonPicker(state: BubbleState, current: Guide?) {
+    var open by remember { mutableStateOf(false) }
+    val c = state.content ?: return
+    val auto = state.chosen == null
+    val name = current?.let { c.lessons[it.lessonId]?.title } ?: "chưa có"
+    NCard(accent = open) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                (if (auto) "Bài: tự động – " else "Bài: ") + name + if (open) "  ▴" else "  ▾",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.fillMaxWidth().clickable { open = !open },
+            )
+            if (open) {
+                Text(
+                    "Tự động (theo bài mở trong app)" + if (auto) "  ●" else "",
+                    color = if (auto) N.Red else N.White,
+                    modifier = Modifier.fillMaxWidth().clickable { state.chosen = null; state.persist(); open = false }.padding(vertical = 6.dp),
+                )
+                c.roadmap.phases.flatMap { it.lessonIds }.filter { it in c.guides }.forEach { id ->
+                    val done = id in state.progress.doneLessons
+                    val picked = state.chosen == id
+                    Text(
+                        (if (done) "✓ " else "") + (c.lessons[id]?.title ?: id) + if (picked) "  ●" else "",
+                        color = if (picked) N.Red else N.White,
+                        modifier = Modifier.fillMaxWidth().clickable { state.chosen = id; state.persist(); open = false }.padding(vertical = 6.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun StepsTab(state: BubbleState, markStep: (Guide, Int, Boolean) -> Unit) {
     val g = state.guide
+    LessonPicker(state, g)
+    if (g != null) {
+        val restarted = g.lessonId in state.restarted
+        if (g.lessonId in state.progress.doneLessons || restarted) {
+            NButton(if (restarted) "Dùng lại tiến độ trong bài" else "Học lại từ bước 1") {
+                state.restarted = if (restarted) state.restarted - g.lessonId else state.restarted + g.lessonId
+                if (!restarted) state.guideSteps = state.guideSteps - g.id
+                state.persist()
+            }
+        }
+    }
     if (g == null) {
         Text("Bài hiện tại chưa có hướng dẫn thao tác. Mở bài trong app để học tiếp.", style = MaterialTheme.typography.bodySmall)
         return

@@ -146,6 +146,11 @@ fun AppNav(vm: AppViewModel, mentor: MentorViewModel, actions: AppActions) {
             composable("glossary") { GlossaryScreen(s) }
             composable("lesson/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                 val lesson = s.content.lessons[back.arguments?.getString("id")]
+                val appCtx = androidx.compose.ui.platform.LocalContext.current.applicationContext
+                // The floating assistant follows the lesson opened in the app.
+                LaunchedEffect(lesson?.id) {
+                    lesson?.let { appCtx.getSharedPreferences("assist", 0).edit().putString("viewing", it.id).apply() }
+                }
                 if (lesson == null) Text("Không tìm thấy bài.", Modifier.padding(20.dp))
                 else LessonScreen(lesson, s, vm, openMentor = { nav.navigate("mentor?lesson=$it") }, shareToApp = actions.shareLesson, openUrl = actions.openUrl)
             }
