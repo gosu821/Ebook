@@ -1,4 +1,4 @@
-**XAU EBOOK 0.6.2 – Một nút bật/tắt cả trợ lý và Trợ năng**
+**XAU EBOOK 0.6.3 – Vòng tròn hạn mức AI**
 
-- Nút **TẮT TRỢ LÝ** (widget hoặc Cài đặt) giờ tắt luôn bong bóng **và** Trợ năng, để dùng app ngân hàng an toàn.
-- Nút **BẬT TRỢ LÝ** trên widget bật bong bóng; Trợ năng sẽ tự bật nếu đã cấp quyền WRITE_SECURE_SETTINGS (1 lần qua adb, lệnh có trong Cài đặt), nếu không app mở sẵn màn hình Trợ năng để bạn gạt công tắc.
+- Trong màn Mentor, cạnh ô chọn model có **vòng tròn nhỏ** cho biết % hạn mức API còn lại (đỏ khi dưới 20%). Chạm vào để xem số token còn lại và giờ làm mới.
+- Số liệu lấy từ phản hồi của provider sau mỗi tin nhắn (Claude, OpenAI và các provider tương thích có báo). Provider nào không báo thì vòng tròn hiện "?".

@@ -3,6 +3,7 @@ package com.gosu821.ebook.mentor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gosu821.ebook.ai.AiClient
+import com.gosu821.ebook.ai.RateUsage
 import com.gosu821.ebook.ai.ChatMessage
 import com.gosu821.ebook.ai.Effort
 import com.gosu821.ebook.ai.ModelInfo
@@ -51,6 +52,8 @@ data class MentorState(
     val threads: Map<String, List<StoredMessage>> = emptyMap(),
     val sending: Boolean = false,
     val error: String? = null,
+    /** Quota left per provider id, from the last reply that reported it. */
+    val usage: Map<String, RateUsage> = emptyMap(),
 ) {
     val provider: ProviderConfig? get() = providers.firstOrNull { it.id == providerId }
 }
@@ -152,7 +155,9 @@ class MentorViewModel(
         _state.update { it.copy(threads = it.threads + (threadId to history), sending = true, error = null) }
         persist()
         viewModelScope.launch {
-            val result = ai.send(provider, s.model, s.effort, system, history.takeLast(20).map { ChatMessage(it.role, it.text) })
+            val result = ai.send(provider, s.model, s.effort, system, history.takeLast(20).map { ChatMessage(it.role, it.text) }) { u ->
+                _state.update { it.copy(usage = if (u == null) it.usage else it.usage + (provider.id to u)) }
+            }
             result.onSuccess { reply ->
                 _state.update { st -> st.copy(threads = st.threads + (threadId to (st.threads[threadId].orEmpty() + StoredMessage("assistant", reply))), sending = false) }
                 persist()

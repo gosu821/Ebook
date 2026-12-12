@@ -2,6 +2,9 @@ package com.gosu821.ebook.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -70,6 +73,7 @@ fun MentorScreen(
     val messages = ms.threads[threadId].orEmpty()
     var input by remember(initialQuestion) { mutableStateOf(initialQuestion.orEmpty()) }
     val listState = rememberLazyListState()
+    var usageOpen by remember { mutableStateOf(false) }
     LaunchedEffect(messages.size) { if (messages.isNotEmpty()) listState.animateScrollToItem(messages.size) }
 
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -78,6 +82,17 @@ fun MentorScreen(
         Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Picker(ms.provider?.name ?: "Chưa có AI", ms.providers.map { it.id to it.name }) { mentor.selectProvider(it) }
             ms.provider?.let { ModelEffortPicker(it, ms.model, ms.effort, ms.loadingModels, mentor) }
+            Box(Modifier.weight(1f))
+            UsageRing(ms.providerId?.let { ms.usage[it] }) { usageOpen = !usageOpen }
+        }
+        if (usageOpen) {
+            Text(
+                ms.providerId?.let { ms.usage[it] }?.let { u ->
+                    "Còn ${u.percentLeft}% (${u.remaining}/${u.limit} ${u.unit})" + (u.reset?.let { " · làm mới: $it" } ?: "")
+                } ?: "Chưa có số liệu. Hạn mức hiện sau tin nhắn đầu tiên, nếu provider có báo.",
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+            )
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (messages.isEmpty()) item {
@@ -111,6 +126,22 @@ fun MentorScreen(
                 else if (messages.isNotEmpty()) NButton("Xóa") { mentor.clear(threadId) }
             }
         }
+    }
+}
+
+/** Small ring showing the API quota left (red under 20%). Grey and empty when unknown. */
+@Composable
+private fun UsageRing(u: com.gosu821.ebook.ai.RateUsage?, onClick: () -> Unit) {
+    val pct = u?.percentLeft
+    val color = if (pct != null && pct < 20) N.Red else N.White
+    val track = N.Line
+    Box(Modifier.size(34.dp).clickable { onClick() }, contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(3.dp)) {
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawArc(track, 0f, 360f, false, style = stroke)
+            if (pct != null && pct > 0) drawArc(color, -90f, 360f * pct / 100f, false, style = stroke)
+        }
+        Text(pct?.toString() ?: "?", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 0.sp), color = color)
     }
 }
 

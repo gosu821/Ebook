@@ -18,13 +18,16 @@ class AiClient(client: OkHttpClient) {
         effort: Effort,
         system: String,
         messages: List<ChatMessage>,
+        /** Gets the quota left after the call, or null if the provider does not report one. */
+        onUsage: (RateUsage?) -> Unit = {},
     ): Result<String> = withContext(Dispatchers.IO) {
         try {
-            var (code, text) = post(ChatRequests.build(cfg, model, effort, system, messages))
-            if (cfg.type == ProviderType.ANTHROPIC && effort != Effort.OFF && ChatRequests.needsLegacyThinking(code, text)) {
-                val retry = post(ChatRequests.build(cfg, model, effort, system, messages, legacyThinking = true))
-                code = retry.first; text = retry.second
+            var resp = post(ChatRequests.build(cfg, model, effort, system, messages))
+            if (cfg.type == ProviderType.ANTHROPIC && effort != Effort.OFF && ChatRequests.needsLegacyThinking(resp.code, resp.text)) {
+                resp = post(ChatRequests.build(cfg, model, effort, system, messages, legacyThinking = true))
             }
+            val (code, text) = resp
+            UsageParser.parse(resp.headers)?.let(onUsage)
             if (code in 200..299) {
                 runCatching { ChatRequests.parseReply(cfg.type, text) }
                     .recoverCatching { throw IOException("Không đọc được câu trả lời từ provider.") }
@@ -53,10 +56,14 @@ class AiClient(client: OkHttpClient) {
         }
     }
 
-    private fun post(spec: HttpSpec): Pair<Int, String> {
+    private data class Resp(val code: Int, val text: String, val headers: Map<String, String>)
+
+    private fun post(spec: HttpSpec): Resp {
         val request = Request.Builder().url(spec.url).apply {
             spec.headers.forEach { (k, v) -> header(k, v) }
         }.post(spec.body.toRequestBody("application/json".toMediaType())).build()
-        return http.newCall(request).execute().use { r -> r.code to r.body?.string().orEmpty() }
+        return http.newCall(request).execute().use { r ->
+            Resp(r.code, r.body?.string().orEmpty(), r.headers.toMultimap().mapValues { it.value.firstOrNull().orEmpty() })
+        }
     }
 }
