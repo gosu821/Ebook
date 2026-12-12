@@ -30,6 +30,20 @@ interface ProviderRepo {
 data class StoredMessage(val role: String, val text: String)
 
 /** Mentor chat history: one thread per lesson id ("general" when none), saved as JSON in app storage. */
+/** Remembers the last quota seen per provider so the ring is not empty after a restart. */
+class UsageStore(private val file: File) {
+    private val json = Json { ignoreUnknownKeys = true }
+    private val serializer = MapSerializer(String.serializer(), RateUsage.serializer())
+
+    fun load(): Map<String, RateUsage> =
+        runCatching { json.decodeFromString(serializer, file.readText()) }.getOrDefault(emptyMap())
+
+    fun save(all: Map<String, RateUsage>) {
+        file.parentFile?.mkdirs()
+        file.writeText(json.encodeToString(serializer, all))
+    }
+}
+
 class ChatStore(private val file: File) {
     private val json = Json { ignoreUnknownKeys = true }
     private val serializer = MapSerializer(String.serializer(), ListSerializer(StoredMessage.serializer()))
@@ -54,6 +68,7 @@ data class MentorState(
     val error: String? = null,
     /** Quota left per provider id, from the last reply that reported it. */
     val usage: Map<String, RateUsage> = emptyMap(),
+    val usageLoading: Boolean = false,
 ) {
     val provider: ProviderConfig? get() = providers.firstOrNull { it.id == providerId }
 }
@@ -62,6 +77,7 @@ class MentorViewModel(
     private val providerRepo: ProviderRepo,
     private val ai: AiClient,
     private val chats: ChatStore,
+    private val usageStore: UsageStore? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(MentorState())
     val state: StateFlow<MentorState> = _state
@@ -70,7 +86,8 @@ class MentorViewModel(
         reloadProviders()
         viewModelScope.launch {
             val threads = withContext(Dispatchers.IO) { chats.load() }
-            _state.update { it.copy(threads = threads) }
+            val saved = withContext(Dispatchers.IO) { usageStore?.load().orEmpty() }
+            _state.update { it.copy(threads = threads, usage = saved + it.usage) }
         }
     }
 
@@ -156,12 +173,32 @@ class MentorViewModel(
         persist()
         viewModelScope.launch {
             val result = ai.send(provider, s.model, s.effort, system, history.takeLast(20).map { ChatMessage(it.role, it.text) }) { u ->
-                _state.update { it.copy(usage = if (u == null) it.usage else it.usage + (provider.id to u)) }
+                setUsage(provider.id, u)
             }
             result.onSuccess { reply ->
                 _state.update { st -> st.copy(threads = st.threads + (threadId to (st.threads[threadId].orEmpty() + StoredMessage("assistant", reply))), sending = false) }
                 persist()
             }.onFailure { e -> _state.update { it.copy(sending = false, error = e.message) } }
+        }
+    }
+
+    private fun setUsage(id: String, u: RateUsage?) {
+        if (u == null) return
+        _state.update { it.copy(usage = it.usage + (id to u)) }
+        val snapshot = _state.value.usage
+        viewModelScope.launch(Dispatchers.IO) { usageStore?.save(snapshot) }
+    }
+
+    /** Reads the quota with a 1-token call. [force] also refreshes a value we already have. */
+    fun refreshUsage(force: Boolean = false) {
+        val s = _state.value
+        val p = s.provider ?: return
+        if (s.usageLoading || s.model.isBlank() || p.apiKey.isBlank()) return
+        if (!force && s.usage[p.id] != null) return
+        _state.update { it.copy(usageLoading = true) }
+        viewModelScope.launch {
+            setUsage(p.id, ai.probeUsage(p, s.model))
+            _state.update { it.copy(usageLoading = false) }
         }
     }
 

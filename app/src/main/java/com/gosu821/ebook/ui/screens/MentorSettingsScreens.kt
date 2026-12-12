@@ -82,17 +82,36 @@ fun MentorScreen(
         Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Picker(ms.provider?.name ?: "Chưa có AI", ms.providers.map { it.id to it.name }) { mentor.selectProvider(it) }
             ms.provider?.let { ModelEffortPicker(it, ms.model, ms.effort, ms.loadingModels, mentor) }
-            Box(Modifier.weight(1f))
-            UsageRing(ms.providerId?.let { ms.usage[it] }) { usageOpen = !usageOpen }
         }
-        if (usageOpen) {
-            Text(
-                ms.providerId?.let { ms.usage[it] }?.let { u ->
-                    "Còn ${u.percentLeft}% (${u.remaining}/${u.limit} ${u.unit})" + (u.reset?.let { " · làm mới: $it" } ?: "")
-                } ?: "Chưa có số liệu. Hạn mức hiện sau tin nhắn đầu tiên, nếu provider có báo.",
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
-            )
+        if (ms.provider != null) {
+            val u = ms.providerId?.let { ms.usage[it] }
+            LaunchedEffect(ms.providerId, ms.model) { mentor.refreshUsage() }
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp).clickable { usageOpen = !usageOpen },
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End,
+            ) {
+                Label(
+                    when {
+                        ms.usageLoading -> "HẠN MỨC · ĐANG ĐỌC…"
+                        u != null -> "HẠN MỨC · CÒN ${u.percentLeft}%"
+                        else -> "HẠN MỨC · CHƯA BIẾT"
+                    },
+                    color = if (u != null && u.percentLeft < 20) N.Red else N.Grey,
+                )
+                Box(Modifier.width(8.dp))
+                UsageRing(u, ms.usageLoading)
+            }
+            if (usageOpen) {
+                Text(
+                    u?.let { "Còn ${it.remaining}/${it.limit} ${it.unit}" + (it.reset?.let { r -> " · làm mới: $r" } ?: "") + ". Hạn mức theo phút của API key, không phải số dư tiền." }
+                        ?: "Provider này không báo hạn mức, hoặc key chưa dùng được.",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+                NButton(if (ms.usageLoading) "Đang đọc…" else "Đọc lại hạn mức", enabled = !ms.usageLoading, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
+                    mentor.refreshUsage(force = true)
+                }
+            }
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState, contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (messages.isEmpty()) item {
@@ -131,17 +150,17 @@ fun MentorScreen(
 
 /** Small ring showing the API quota left (red under 20%). Grey and empty when unknown. */
 @Composable
-private fun UsageRing(u: com.gosu821.ebook.ai.RateUsage?, onClick: () -> Unit) {
+private fun UsageRing(u: com.gosu821.ebook.ai.RateUsage?, loading: Boolean) {
     val pct = u?.percentLeft
     val color = if (pct != null && pct < 20) N.Red else N.White
     val track = N.Line
-    Box(Modifier.size(34.dp).clickable { onClick() }, contentAlignment = Alignment.Center) {
+    Box(Modifier.size(34.dp), contentAlignment = Alignment.Center) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(3.dp)) {
             val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
             drawArc(track, 0f, 360f, false, style = stroke)
             if (pct != null && pct > 0) drawArc(color, -90f, 360f * pct / 100f, false, style = stroke)
         }
-        Text(pct?.toString() ?: "?", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 0.sp), color = color)
+        Text(if (loading) "…" else pct?.toString() ?: "?", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 0.sp), color = color)
     }
 }
 

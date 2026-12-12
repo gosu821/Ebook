@@ -26,6 +26,8 @@ object ChatRequests {
     fun build(
         cfg: ProviderConfig, model: String, effort: Effort, system: String, messages: List<ChatMessage>,
         legacyThinking: Boolean = false,
+        /** Cap on reply length; used by the tiny quota probe. */
+        maxTokens: Int? = null,
     ): HttpSpec {
         val base = cfg.baseUrl.trimEnd('/')
         val e = if (cfg.thinkingSupported) effort else Effort.OFF
@@ -39,7 +41,7 @@ object ChatRequests {
                 ),
                 body = buildJsonObject {
                     put("model", model)
-                    put("max_tokens", if (e == Effort.OFF) 4096 else if (legacyThinking) legacyBudget(e) + 4096 else 16000)
+                    put("max_tokens", maxTokens ?: if (e == Effort.OFF) 4096 else if (legacyThinking) legacyBudget(e) + 4096 else 16000)
                     put("system", system)
                     put("messages", messagesJson(messages))
                     if (e != Effort.OFF) {
@@ -60,6 +62,7 @@ object ChatRequests {
                     val thinkModel = cfg.thinkingModel
                     put("model", if (e != Effort.OFF && thinkModel != null) thinkModel else model)
                     put("messages", messagesJson(listOf(ChatMessage("system", system)) + messages))
+                    maxTokens?.let { put("max_tokens", it) }
                     if (e != Effort.OFF && thinkModel == null) {
                         if ("openrouter.ai" in base) putJsonObject("reasoning") { put("effort", e.api!!) }
                         else put("reasoning_effort", e.api!!)

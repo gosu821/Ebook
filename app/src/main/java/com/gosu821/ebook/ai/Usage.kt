@@ -1,6 +1,9 @@
 package com.gosu821.ebook.ai
 
+import kotlinx.serialization.Serializable
+
 /** Quota left on the API key, read from the provider's rate-limit response headers. */
+@Serializable
 data class RateUsage(val remaining: Long, val limit: Long, val unit: String, val reset: String? = null) {
     /** Percent left, 0..100. */
     val percentLeft: Int get() = if (limit <= 0) 0 else ((remaining * 100) / limit).toInt().coerceIn(0, 100)

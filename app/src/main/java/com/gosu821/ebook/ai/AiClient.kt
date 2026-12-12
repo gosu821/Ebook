@@ -39,6 +39,17 @@ class AiClient(client: OkHttpClient) {
         }
     }
 
+    /**
+     * Asks for a 1-token reply just to read the quota headers (costs a few tokens).
+     * Null when the call fails or the provider reports no limit.
+     */
+    suspend fun probeUsage(cfg: ProviderConfig, model: String): RateUsage? = withContext(Dispatchers.IO) {
+        runCatching {
+            val spec = ChatRequests.build(cfg, model, Effort.OFF, ".", listOf(ChatMessage("user", "hi")), maxTokens = 1)
+            UsageParser.parse(post(spec).headers)
+        }.getOrNull()
+    }
+
     /** Lists the chat models this key can use. */
     suspend fun listModels(cfg: ProviderConfig): Result<List<ModelInfo>> = withContext(Dispatchers.IO) {
         val spec = ChatRequests.modelsRequest(cfg)

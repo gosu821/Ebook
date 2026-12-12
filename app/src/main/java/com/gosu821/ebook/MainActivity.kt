@@ -23,6 +23,7 @@ import com.gosu821.ebook.content.CONTENT_BASE_URL
 import com.gosu821.ebook.content.ContentRepository
 import com.gosu821.ebook.content.HttpContentSource
 import com.gosu821.ebook.mentor.ChatStore
+import com.gosu821.ebook.mentor.UsageStore
 import com.gosu821.ebook.mentor.MentorContext
 import com.gosu821.ebook.mentor.MentorViewModel
 import com.gosu821.ebook.progress.DataStoreProgressStore
@@ -70,7 +71,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private val mentorVm: MentorViewModel by viewModels {
-        factory { MentorViewModel(ProviderStore(applicationContext), AiClient(client), ChatStore(File(filesDir, "mentor/chats.json"))) }
+        factory { MentorViewModel(ProviderStore(applicationContext), AiClient(client), ChatStore(File(filesDir, "mentor/chats.json")), UsageStore(File(filesDir, "mentor/usage.json"))) }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
