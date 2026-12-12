@@ -3,6 +3,7 @@ package com.gosu821.ebook.mentor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gosu821.ebook.ai.AiClient
+import com.gosu821.ebook.sync.GitHubFiles
 import com.gosu821.ebook.ai.RateUsage
 import com.gosu821.ebook.ai.ChatMessage
 import com.gosu821.ebook.ai.Effort
@@ -69,6 +70,9 @@ data class MentorState(
     /** Quota left per provider id, from the last reply that reported it. */
     val usage: Map<String, RateUsage> = emptyMap(),
     val usageLoading: Boolean = false,
+    /** mentor/notes.md left by the Claude chat (read by the mentor). */
+    val memoryNotes: String = "",
+    val memoryStatus: String? = null,
 ) {
     val provider: ProviderConfig? get() = providers.firstOrNull { it.id == providerId }
 }
@@ -78,7 +82,12 @@ class MentorViewModel(
     private val ai: AiClient,
     private val chats: ChatStore,
     private val usageStore: UsageStore? = null,
+    private val files: GitHubFiles? = null,
+    private val notesFile: File? = null,
+    private val token: () -> String? = { null },
 ) : ViewModel() {
+    private var lastLog: String? = null
+    private var titles: (String) -> String = { if (it == "general") "Hỏi chung" else it }
     private val _state = MutableStateFlow(MentorState())
     val state: StateFlow<MentorState> = _state
 
@@ -87,7 +96,8 @@ class MentorViewModel(
         viewModelScope.launch {
             val threads = withContext(Dispatchers.IO) { chats.load() }
             val saved = withContext(Dispatchers.IO) { usageStore?.load().orEmpty() }
-            _state.update { it.copy(threads = threads, usage = saved + it.usage) }
+            val notes = withContext(Dispatchers.IO) { runCatching { notesFile?.readText() }.getOrNull().orEmpty() }
+            _state.update { it.copy(threads = threads, usage = saved + it.usage, memoryNotes = it.memoryNotes.ifEmpty { notes }) }
         }
     }
 
@@ -178,7 +188,36 @@ class MentorViewModel(
             result.onSuccess { reply ->
                 _state.update { st -> st.copy(threads = st.threads + (threadId to (st.threads[threadId].orEmpty() + StoredMessage("assistant", reply))), sending = false) }
                 persist()
+                syncMemory(token(), titles)
             }.onFailure { e -> _state.update { it.copy(sending = false, error = e.message) } }
+        }
+    }
+
+    /**
+     * Two-way mentor memory through the private repo: pulls mentor/notes.md (written by the Claude chat)
+     * and pushes mentor/log.md (the in-app chats). Safe to call often; the log is only written when it changed.
+     */
+    fun syncMemory(token: String?, titleOf: (String) -> String) {
+        titles = titleOf
+        val gh = files ?: return
+        if (token.isNullOrBlank()) return
+        viewModelScope.launch {
+            val msg = withContext(Dispatchers.IO) {
+                runCatching {
+                    val notes = gh.read(token, MentorMemory.NOTES_PATH)?.text.orEmpty()
+                    notesFile?.let { f -> f.parentFile?.mkdirs(); f.writeText(notes) }
+                    _state.update { it.copy(memoryNotes = notes) }
+                    val log = MentorMemory.renderLog(_state.value.threads, titleOf)
+                    if (log != lastLog && _state.value.threads.values.any { it.isNotEmpty() }) {
+                        val cur = gh.read(token, MentorMemory.LOG_PATH)
+                        val code = gh.write(token, MentorMemory.LOG_PATH, log, cur?.sha, "mentor: log from app")
+                        check(code in 200..299) { "ghi nhật ký lỗi $code" }
+                        lastLog = log
+                    }
+                    null
+                }.getOrElse { it.message ?: "lỗi" }
+            }
+            _state.update { it.copy(memoryStatus = msg) }
         }
     }
 

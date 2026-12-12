@@ -1,5 +1,4 @@
-**XAU EBOOK 0.6.4 – Sửa vòng tròn hạn mức**
+**XAU EBOOK 0.7.0 – Mentor biết Lộ trình + Ghi chú, trí nhớ đồng bộ với chat Claude**
 
-- Vòng tròn hạn mức không còn bị ép méo: nằm riêng một dòng bên phải, kèm chữ "HẠN MỨC · CÒN x%".
-- Tự đọc hạn mức khi mở Mentor (gọi thử 1 token, tốn vài token), không cần gửi tin nhắn trước. Chạm dòng hạn mức để xem chi tiết và bấm "Đọc lại hạn mức".
-- Nhớ số liệu lần trước sau khi mở lại app.
+- Mentor trong app giờ thấy cả hai tab: **Lộ trình** (bài nào xong, bài đang học) và **Ghi chú** Babypips, nên trả lời đúng tiến độ của bạn.
+- **Đồng bộ hai chiều** qua repo ebook-progress: chat Claude ghi `mentor/notes.md` (mentor trong app đọc), app ghi `mentor/log.md` (chat Claude đọc lại bạn đã hỏi gì).

@@ -8,9 +8,11 @@ object MentorContext {
     const val MAX_CHARS = 12_000
     private const val QUIZ_HEADER = "## Quiz của học viên"
 
-    fun system(content: ContentSet, lesson: Lesson?, progress: Progress): String {
-        if (lesson == null) return content.mentorPrompt.take(MAX_CHARS)
-        val head = content.mentorPrompt + "\n\n## Bài đang học\n" + lesson.title + "\n"
+    fun system(content: ContentSet, lesson: Lesson?, progress: Progress, notes: String = "", currentId: String? = null): String {
+        val overview = "\n\n" + MentorMemory.roadmap(content, progress, currentId) + "\n" + MentorMemory.notes(content) +
+            MentorMemory.notesSection(notes).let { if (it.isEmpty()) "" else "\n$it" }
+        if (lesson == null) return (content.mentorPrompt + overview).take(MAX_CHARS)
+        val head = content.mentorPrompt + overview + "\n\n## Bài đang học\n" + lesson.title + "\n"
         val tail = "\n\n" + quizSection(lesson, progress) + glossarySection(content, lesson)
         val room = (MAX_CHARS - head.length - tail.length).coerceAtLeast(0)
         return (head + lessonBody(lesson).take(room) + tail).take(MAX_CHARS)

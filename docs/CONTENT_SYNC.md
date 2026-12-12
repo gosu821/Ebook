@@ -23,7 +23,21 @@ Hai repo:
   thêm id vào `roadmap.json` nếu là bài lộ trình, chạy `tools/build_manifest.py` và
   `tools/validate_content.py`, rồi push `main`. App nhận ở lần cập nhật nội dung kế tiếp.
 
-## Mentor AI (chưa làm – chờ có API key)
+## Mentor AI: trí nhớ hai chiều (đã làm, bản 0.7.0)
 
-Đã chọn đồng bộ hai chiều qua `ebook-progress`: `mentor/notes.md` (chat → app, ngữ cảnh cho mentor)
-và lịch sử hỏi mentor (app → chat).
+Mentor trong app luôn thấy **Lộ trình** (bài nào xong ✓, bài đang học ▶) và danh sách **Ghi chú** Babypips,
+cộng ghi chú Claude để lại. Hai file trong `ebook-progress`, mỗi file chỉ một bên ghi nên không đụng nhau:
+
+| File | Ai ghi | Ai đọc | Nội dung |
+|---|---|---|---|
+| `mentor/notes.md` | chat Claude | mentor trong app | điểm yếu, điều cần nhắc, kế hoạch buổi tới (tối đa ~3000 ký tự) |
+| `mentor/log.md` | app | chat Claude | các câu hỏi/đáp gần nhất với mentor, theo bài |
+
+App đọc `notes.md` mỗi lần mở app và ghi `log.md` sau mỗi câu trả lời của mentor (chỉ khi nội dung đổi).
+
+### Đầu buổi chat (Claude)
+Đọc `mentor/log.md` xem bạn đã hỏi mentor gì, chỗ nào mentor trả lời sai thì sửa.
+
+### Cuối buổi chat (Claude)
+Ghi `mentor/notes.md` (ghi đè, ngắn gọn): bạn đang yếu phần nào, đã học tới đâu, điều mentor cần nhắc.
+Không ghi tín hiệu mua bán. Commit và push `ebook-progress`.

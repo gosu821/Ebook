@@ -137,7 +137,7 @@ fun MentorScreen(
             OutlinedTextField(input, { input = it }, Modifier.fillMaxWidth(), placeholder = { Text("Câu hỏi của bạn…") }, colors = nTextFieldColors(), maxLines = 5)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NButton("Gửi", accent = true, enabled = !ms.sending && input.isNotBlank()) {
-                    mentor.send(threadId, input, MentorContext.system(s.content, lesson, s.progress))
+                    mentor.send(threadId, input, MentorContext.system(s.content, lesson, s.progress, ms.memoryNotes, s.currentLessonId))
                     input = ""
                 }
                 NButton("Qua app Claude/Gemini") { shareText(MentorContext.shareText(s.content, lesson, s.progress, input.ifBlank { "Giải thích lại bài này giúp mình." })) }

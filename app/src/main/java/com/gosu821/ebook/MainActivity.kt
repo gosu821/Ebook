@@ -24,6 +24,7 @@ import com.gosu821.ebook.content.ContentRepository
 import com.gosu821.ebook.content.HttpContentSource
 import com.gosu821.ebook.mentor.ChatStore
 import com.gosu821.ebook.mentor.UsageStore
+import com.gosu821.ebook.sync.GitHubFiles
 import com.gosu821.ebook.mentor.MentorContext
 import com.gosu821.ebook.mentor.MentorViewModel
 import com.gosu821.ebook.progress.DataStoreProgressStore
@@ -71,7 +72,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private val mentorVm: MentorViewModel by viewModels {
-        factory { MentorViewModel(ProviderStore(applicationContext), AiClient(client), ChatStore(File(filesDir, "mentor/chats.json")), UsageStore(File(filesDir, "mentor/usage.json"))) }
+        factory { MentorViewModel(ProviderStore(applicationContext), AiClient(client), ChatStore(File(filesDir, "mentor/chats.json")), UsageStore(File(filesDir, "mentor/usage.json")), GitHubFiles(client), File(filesDir, "mentor/notes.md"), { syncSettings.token }) }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -211,6 +212,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         mentorVm.reloadProviders()
         appVm.syncNowAsync()
+        mentorVm.syncMemory(syncSettings.token) { id -> appVm.state.value?.content?.lessons?.get(id)?.title ?: if (id == "general") "Hỏi chung" else id }
     }
 
     companion object {

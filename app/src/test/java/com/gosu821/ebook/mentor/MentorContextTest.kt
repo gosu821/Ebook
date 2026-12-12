@@ -61,6 +61,14 @@ class MentorContextTest {
     }
 
     @Test
+    fun system_includesRoadmapAndChatNotes() {
+        val s = MentorContext.system(content, lesson, progress, notes = "Hay nhầm Sell/Buy", currentId = lesson.id)
+        assertTrue(s.contains("## Lộ trình của học viên"))
+        assertTrue(s.contains("Hay nhầm Sell/Buy"))
+        assertTrue(s.length <= 12_000)
+    }
+
+    @Test
     fun system_withoutLesson_isJustPrompt() {
         assertTrue(MentorContext.system(content, null, progress).startsWith("MENTOR PROMPT"))
     }
